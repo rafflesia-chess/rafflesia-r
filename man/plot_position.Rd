@@ -25,7 +25,9 @@ wanted. Drawing needs the ggplot2 package.
 \details{
 The plot has alt text for screen readers that lists the pieces, the side
 to move and the arrows. It can be changed with \code{\link[ggplot2:labs]{ggplot2::labs()}}. The
-pieces were drawn for this package.
+pieces were drawn for this package, and the board has the colours and
+proportions of the one on the engine's page,
+\url{https://rafflesia-chess.github.io}.
 }
 \examples{
 \dontshow{if (rlang::is_installed("ggplot2")) withAutoprint(\{ # examplesIf}

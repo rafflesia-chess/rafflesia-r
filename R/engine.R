@@ -17,7 +17,7 @@ ask_engine <- function(order, ...) {
 #' Gives the release of 'Rafflesia' that is part of the package. Results can
 #' change from one release to the next, so report it with your analysis.
 #'
-#' @return A string, such as `"0.4.0"`.
+#' @return A string, such as `"0.5.1"`.
 #'
 #' @examples
 #' engine_version()

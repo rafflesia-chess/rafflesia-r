@@ -4,7 +4,8 @@ test_that("a position is drawn with every piece and arrow", {
   p <- plot_position(start, arrows = c("e2e4", NA, "g1f3"))
   expect_s3_class(p, "ggplot")
   expect_equal(nrow(ggplot2::layer_data(p, 1)), 64)
-  expect_equal(nrow(ggplot2::layer_data(p, 3)), 2)
+  expect_equal(nrow(ggplot2::layer_data(p, 4)), 2)
+  expect_equal(nrow(ggplot2::layer_data(p, 5)), 2)
   corner <- dplyr::filter(ggplot2::layer_data(p, 1), x == 1, y == 1)
   expect_equal(corner$fill, board_colours[["dark"]], ignore_attr = TRUE)
   expect_setequal(p$layers[[2]]$data$square, c(1:16, 49:64))
@@ -18,6 +19,17 @@ test_that("the alt text tells what is shown", {
       "Black is to move. Arrows: g8f8."
     )
   )
+})
+
+test_that("coordinates stand in the edge squares, in the colour of the other squares", {
+  for (flip in c(FALSE, TRUE)) {
+    labels <- ggplot2::layer_data(plot_position(start, flip = flip), 3)
+    expect_setequal(labels$label, c(1:8, letters[1:8]))
+    on <- dplyr::mutate(labels, x = round(abs(x)), y = round(abs(y)))
+    expect_equal(unique(on$x[on$label %in% 1:8]), if (flip) 8 else 1)
+    expect_equal(unique(on$y[on$label %in% letters]), if (flip) 8 else 1)
+    expect_false(any(labels$colour == board_colours[shade_of(on$x, on$y)]))
+  }
 })
 
 test_that("the board can be turned", {
@@ -46,7 +58,7 @@ test_that("pieces stay inside their squares, in the same place seen from both si
       dplyr::mutate(x = abs(x) - round(abs(x)), y = abs(y) - round(abs(y)))
   }
   white <- reach(FALSE)
-  expect_lt(max(abs(c(white$x, white$y))), 0.4)
+  expect_lt(max(abs(c(white$x, white$y))), 0.5)
   expect_equal(range(reach(TRUE)$y), -rev(range(white$y)))
 })
 

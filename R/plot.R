@@ -5,7 +5,9 @@
 #'
 #' The plot has alt text for screen readers that lists the pieces, the side
 #' to move and the arrows. It can be changed with [ggplot2::labs()]. The
-#' pieces were drawn for this package.
+#' pieces were drawn for this package, and the board has the colours and
+#' proportions of the one on the engine's page,
+#' <https://rafflesia-chess.github.io>.
 #'
 #' @param fen One position in Forsyth-Edwards Notation.
 #' @param arrows A character vector of moves to draw as arrows, such as
@@ -46,36 +48,71 @@ plot_position <- function(fen, arrows = NULL, flip = FALSE) {
       fill = board_colours[paste(side, part, sep = "_")],
       shape = square * 100 + layer
     )
-  edge <- \(scale, labels) {
-    scale(breaks = 1:8, labels = labels, expand = c(0, 0), transform = if (flip) "reverse" else "identity")
-  }
-
-  ggplot2::ggplot(tibble::tibble(x = rep(1:8, 8), y = rep(1:8, each = 8)), ggplot2::aes(x, y)) +
-    ggplot2::geom_tile(ggplot2::aes(fill = board_colours[dplyr::if_else((x + y) %% 2 == 0, "dark", "light")])) +
-    ggplot2::geom_polygon(ggplot2::aes(group = shape, fill = fill), data = shapes) +
+  corner <- if (flip) 8L else 1L
+  inside <- 0.5 - coordinate_gap
+  coordinates <- dplyr::bind_rows(
+    tibble::tibble(x = corner, y = 1:8, label = as.character(1:8), across = -1, up = 1),
+    tibble::tibble(x = 1:8, y = corner, label = letters[1:8], across = 1, up = -1)
+  ) |>
+    dplyr::mutate(
+      colour = board_colours[shade_of(x, y + 1)],
+      x = x + across * inside * upright,
+      y = y + up * inside * upright,
+      hjust = (across + 1) / 2,
+      vjust = (up + 1) / 2
+    )
+  arrow <- \(colour, width) {
     ggplot2::geom_segment(
       ggplot2::aes(xend = x_end, yend = y_end),
-      data = arrows, colour = board_colours[["arrow"]], linewidth = 1.5, linejoin = "mitre",
+      data = arrows, colour = colour, linewidth = width, linejoin = "mitre", lineend = "square",
       arrow = ggplot2::arrow(length = ggplot2::unit(0.045, "npc"), type = "closed", angle = 28)
+    )
+  }
+  along <- \(scale) scale(transform = if (flip) "reverse" else "identity")
+
+  ggplot2::ggplot(tibble::tibble(x = rep(1:8, 8), y = rep(1:8, each = 8)), ggplot2::aes(x, y)) +
+    ggplot2::geom_tile(ggplot2::aes(fill = board_colours[shade_of(x, y)])) +
+    ggplot2::geom_polygon(ggplot2::aes(group = shape, fill = fill), data = shapes) +
+    ggplot2::geom_text(
+      ggplot2::aes(label = label, colour = colour, hjust = hjust, vjust = vjust),
+      data = coordinates, size = 2.6, fontface = "bold"
+    ) +
+    arrow(board_colours[["outline"]], 2.6) +
+    arrow(board_colours[["arrow"]], 1.4) +
+    ggplot2::annotate(
+      "rect", xmin = 0.5, xmax = 8.5, ymin = 0.5, ymax = 8.5,
+      fill = NA, colour = board_colours[["outline"]], linewidth = 0.4
     ) +
     ggplot2::scale_fill_identity() +
-    edge(ggplot2::scale_x_continuous, letters[1:8]) +
-    edge(ggplot2::scale_y_continuous, 1:8) +
-    ggplot2::coord_fixed() +
-    ggplot2::labs(x = NULL, y = NULL, alt = describe_board(fen, board, arrows)) +
-    ggplot2::theme_minimal() +
-    ggplot2::theme(panel.grid = ggplot2::element_blank())
+    ggplot2::scale_colour_identity() +
+    along(ggplot2::scale_x_continuous) +
+    along(ggplot2::scale_y_continuous) +
+    ggplot2::coord_fixed(expand = FALSE, clip = "off") +
+    ggplot2::labs(alt = describe_board(fen, board, arrows)) +
+    ggplot2::theme_void()
 }
 
-piece_size <- 0.75
+piece_size <- 0.82
+
+coordinate_gap <- 0.05
 
 piece_names <- c(k = "king", q = "queen", r = "rook", b = "bishop", n = "knight", p = "pawn")
 
-board_colours <- c(
-  light = "#f3ead0", dark = "#cf8f84", arrow = "#1f5f8b",
-  White_rim = "#0b0b0a", White_body = "#ffffff", White_shade = "#c9cbbd", White_detail = "#0b0b0a",
-  Black_rim = "#ffffff", Black_body = "#573f43", Black_shade = "#1d1214", Black_detail = "#f3ead0"
+page_colours <- c(
+  pale = "#e4e7d8", moss = "#356b45", spot = "#f3ead0", sap = "#b3b5a6", soot = "#2b2823", char = "#0b0b0a",
+  pollen = "#e3ad72"
 )
+
+board_colours <- c(
+  light = "pale", dark = "moss", arrow = "pollen", outline = "char",
+  White_rim = "char", White_body = "spot", White_shade = "sap", White_detail = "sap",
+  Black_rim = "char", Black_body = "soot", Black_shade = "char", Black_detail = "char"
+) |>
+  purrr::map_chr(\(name) page_colours[[name]])
+
+shade_of <- function(x, y) {
+  dplyr::if_else((x + y) %% 2 == 0, "dark", "light")
+}
 
 read_board <- function(fen) {
   letters_on <- fen |>

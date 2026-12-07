@@ -13,6 +13,6 @@
 "_PACKAGE"
 
 utils::globalVariables(c(
-  "fill", "layer", "letter", "part", "piece", "pieces", "shape", "side", "square", "x", "x_end", "x_shape",
-  "y", "y_end", "y_shape"
+  "across", "colour", "fill", "hjust", "label", "layer", "letter", "part", "piece", "pieces", "shape", "side",
+  "square", "up", "vjust", "x", "x_end", "x_shape", "y", "y_end", "y_shape"
 ))

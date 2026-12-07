@@ -44,6 +44,21 @@ test_that("a position gets the same result wherever it stands", {
   expect_identical(purrr::list_rbind(purrr::map(fens, \(f) analyse_positions(f, depth = 6))), together)
 })
 
+test_that("repeated positions are searched once and keep their rows", {
+  asked <- 0
+  local_mocked_bindings(ask_engine = function(order, ...) {
+    asked <<- asked + 1
+    list(error = if (..1 == "x") "Not a chess position", fen = ..1, cp = 1, line = "e2e4", depth = 1, nodes = 1)
+  })
+  expect_warning(out <- analyse_positions(c(start, "x", start, "x", start), depth = 1), "2 of 5 positions.*Row 2.*Row 4")
+  expect_equal(asked, 2)
+  expect_equal(out$fen, c(start, "x", start, "x", start))
+  expect_equal(is.na(out$move), c(FALSE, TRUE, FALSE, TRUE, FALSE))
+  asked <- 0
+  position_after(start, c("e2e4", "d2d4", "e2e4"))
+  expect_equal(asked, 2)
+})
+
 test_that("the default depth is 10 and gives way to a time limit", {
   expect_equal(analyse_positions(start)$depth, 10L)
   out <- analyse_positions(start, ms = 1)

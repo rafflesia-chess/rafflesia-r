@@ -165,17 +165,19 @@ with_moves <- function(fen, moves, call = rlang::caller_env()) {
 }
 
 ask_each <- function(positions, order, ..., as_row, missing) {
+  distinct <- vctrs::vec_unique(positions)
+  each <- vctrs::vec_match(positions, distinct)
   found <- purrr::pmap(
-    unname(as.list(positions)),
+    unname(as.list(distinct)),
     \(...) if (!anyNA(c(...))) ask_engine(order, ...),
     ...,
     .progress = "Going through positions"
   )
-  warn_unread(purrr::map_chr(found, \(x) x$error %||% NA))
+  warn_unread(purrr::map_chr(found, \(x) x$error %||% NA)[each])
   rows <- found |>
     purrr::map(\(x) if (is.null(x) || !is.null(x$error)) missing else as_row(x)) |>
     purrr::list_rbind(ptype = missing[0, ])
-  dplyr::bind_cols(positions["fen"], rows)
+  dplyr::bind_cols(positions["fen"], vctrs::vec_slice(rows, each))
 }
 
 warn_unread <- function(errors, shown = 5) {

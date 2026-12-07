@@ -33,7 +33,9 @@ A ggplot object, which can be changed with `+`.
 The plot has alt text for screen readers that lists the pieces, the side
 to move and the arrows. It can be changed with
 [`ggplot2::labs()`](https://ggplot2.tidyverse.org/reference/labs.html).
-The pieces were drawn for this package.
+The pieces were drawn for this package, and the board has the colours
+and proportions of the one on the engine's page,
+<https://rafflesia-chess.github.io>.
 
 ## Examples
 

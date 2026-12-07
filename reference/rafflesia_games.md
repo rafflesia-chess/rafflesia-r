@@ -57,7 +57,7 @@ Made by the script `data-raw/rafflesia_games.R` on
 
 Each of 12 openings was played twice, so that both settings had White
 once. The moves of the opening were given, and all later moves are the
-best moves that 'Rafflesia' 0.4.0 found at the depth of the side to
+best moves that 'Rafflesia' 0.5.1 found at the depth of the side to
 move. The games are played by the engine alone, so they show how depth
 affects its play and say nothing about how people play.
 

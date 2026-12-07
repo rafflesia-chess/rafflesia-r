@@ -1,0 +1,132 @@
+# rafflesia
+
+rafflesia evaluates a column of chess positions and returns a tibble
+with the best move, the evaluation and the expected line of play. The
+chess engine, [Rafflesia](https://github.com/rafflesia-chess/rafflesia),
+is part of the package and runs inside R through
+[V8](https://cran.r-project.org/package=V8), so no chess program has to
+be installed and nothing is sent over the internet.
+
+## Installation
+
+``` r
+
+install.packages("pak")
+pak::pak("rafflesia-chess/rafflesia-r")
+```
+
+## Analyse positions
+
+Positions are given in [Forsyth-Edwards
+Notation](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation)
+(FEN), which most chess programs and websites can copy.
+
+``` r
+
+library(rafflesia)
+
+best <- analyse_positions(c(
+  "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1"
+))
+best
+#> # A tibble: 2 x 7
+#>   fen                                                       move     cp  mate depth nodes line 
+#>   <chr>                                                     <chr> <int> <int> <int> <dbl> <lis>
+#> 1 r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQ~ b1c3     25    NA    10 30732 <chr>
+#> 2 6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1                         a1a8     NA     1     1    20 <chr>
+```
+
+`cp` is the evaluation in hundredths of a pawn and `mate` the number of
+moves to mate. Both are positive when White is better. `line` holds the
+best moves for both sides.
+
+The search goes to a fixed depth, 10 half moves by default, and the
+engine forgets everything between positions. The same position therefore
+gives the same result on every computer. `ms` sets a time limit for each
+position instead.
+
+A position that cannot be read gives a row of missing values, and one
+warning names all such rows.
+
+On a MacBook Pro with an M4 Pro, 100 positions from `rafflesia_games`
+took on average
+
+| Depth | Time per position |
+|-------|-------------------|
+| 6     | 5 ms              |
+| 8     | 18 ms             |
+| 10    | 60 ms             |
+| 12    | 169 ms            |
+
+## Add the results to a table
+
+`rafflesia_games` has the 2,817 positions of 24 games that the engine
+played against itself, with one side looking 3 half moves ahead and the
+other 6. Inside
+[`mutate()`](https://dplyr.tidyverse.org/reference/mutate.html), the
+results become columns of the table:
+
+``` r
+
+library(dplyr)
+
+rafflesia_games |>
+  filter(game == 1) |>
+  mutate(analyse_positions(fen, depth = 6)) |>
+  select(ply, played, move, cp, mate)
+#> # A tibble: 91 x 5
+#>      ply played move     cp  mate
+#>    <int> <chr>  <chr> <int> <int>
+#>  1     0 e2e4   e2e4     13    NA
+#>  2     1 e7e5   d7d5     21    NA
+#>  3     2 g1f3   b1c3     29    NA
+#>  4     3 b8c6   d7d5     25    NA
+#> # i 87 more rows
+```
+
+[`evaluate_positions()`](https://rafflesia-chess.github.io/rafflesia-r/reference/evaluate_positions.md)
+judges the pieces on the board without looking at any move. It takes
+well under a millisecond for each position, but it is only meaningful
+when nothing is about to be captured.
+
+[`position_after()`](https://rafflesia-chess.github.io/rafflesia-r/reference/position_after.md)
+gives the position after some moves. It makes them as written, even when
+the rules do not allow them, so a game recorded with a mistake can still
+be followed to its end.
+
+## Draw a position
+
+``` r
+
+plot_position(best$fen[1], arrows = best$move[1])
+```
+
+![A chess board after the moves e4 e5, Nf3 Nc6, with an arrow from b1 to
+c3](reference/figures/position.png)
+
+The result is a ggplot object with alt text that lists the pieces.
+Drawing needs the ggplot2 package.
+
+## The engine
+
+[`engine_version()`](https://rafflesia-chess.github.io/rafflesia-r/reference/engine_version.md)
+gives the release of Rafflesia inside the package. Evaluations can
+change from one release to the next, so report the version with your
+analysis. Its strength is described in the [README of the
+engine](https://github.com/rafflesia-chess/rafflesia#strength). It was
+measured at one second a move, so it does not apply to a fixed depth.
+
+## Development
+
+The scripts in `data-raw` make the parts that are not written by hand.
+`engine.R` copies a release of the engine, `pieces.R` turns the drawings
+in `pieces.svg` into polygons with rims, `rafflesia_games.R` plays the
+games and `figure.R` draws the board above. After a new release of the
+engine, change its number in `engine.R` and run `engine.R`,
+`rafflesia_games.R` and `figure.R`.
+
+MIT licence, see
+[LICENSE](https://github.com/rafflesia-chess/rafflesia-r/blob/main/LICENSE).
+The engine and the pieces were made for this project and have the same
+licence.

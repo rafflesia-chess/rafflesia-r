@@ -1,0 +1,34 @@
+url: https://rafflesia-chess.github.io/rafflesia-r/
+
+template:
+  bootstrap: 5
+  theme: a11y-dark
+  includes:
+    in_header: <link rel="stylesheet" href="https://mcanzi.de/css/pkgdown.css">
+
+navbar:
+  structure:
+    left: [reference, news]
+    right: [search, website, github]
+  components:
+    website:
+      text: mcanzi.de
+      href: https://mcanzi.de/
+      aria-label: Massimiliano Canzi's website
+
+reference:
+- title: Analysing
+  contents:
+  - analyse_positions
+  - evaluate_positions
+  - position_after
+- title: Drawing
+  contents:
+  - plot_position
+- title: Data
+  contents:
+  - rafflesia_games
+- title: Package
+  contents:
+  - engine_version
+  - rafflesia-package

@@ -1,0 +1,18 @@
+#' @details
+#' [analyse_positions()] searches positions for the best move and
+#' [evaluate_positions()] judges them without search. [plot_position()] draws
+#' a position, [rafflesia_games] has positions to try them on, and
+#' [engine_version()] names the release of the engine.
+#'
+#' The engine is started when it is first needed and runs on one processor
+#' core. It is the file `js/rafflesia.js` of the package, an unchanged copy
+#' of a release on <https://github.com/rafflesia-chess/rafflesia>.
+#'
+#' @importFrom rlang %||%
+#' @keywords internal
+"_PACKAGE"
+
+utils::globalVariables(c(
+  "fill", "layer", "letter", "part", "piece", "pieces", "shape", "side", "square", "x", "x_end", "x_shape",
+  "y", "y_end", "y_shape"
+))

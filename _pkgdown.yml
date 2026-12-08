@@ -22,9 +22,14 @@ reference:
   - analyse_positions
   - evaluate_positions
   - position_after
+  - expected_score
 - title: Drawing
   contents:
   - plot_position
+  - geom_eval
+  - scale_y_eval
+  - scale_colour_side
+  - theme_rafflesia
 - title: Data
   contents:
   - rafflesia_games

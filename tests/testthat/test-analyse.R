@@ -143,3 +143,21 @@ test_that("wrong arguments give plain errors", {
   expect_error(analyse_positions(start, moves = list(1)), "`moves` must be a character vector")
   expect_error(analyse_positions(c(start, start, start), moves = c("e2e4", "e7e5")), "3 positions and 2 sequences of moves")
 })
+
+test_that("expected scores run from Black's win to White's", {
+  expect_equal(expected_score(c(-200, 0, 200)), c(1 - expected_score(200), 0.5, 0.676), tolerance = 0.001)
+  expect_equal(expected_score(c(10, NA, 10), mate = c(NA, 3, -1)), c(expected_score(10), 1, 0))
+  expect_equal(expected_score(NA, 0, c(checkmated, white_checkmated)), c(1, 0))
+  expect_equal(expected_score(c(NA, 0), NA), c(NA, 0.5))
+  expect_equal(expected_score(integer()), numeric())
+  found <- analyse_positions(c(mate_in_1, checkmated, white_checkmated, stalemate), depth = 2)
+  expect_equal(expected_score(found$cp, found$mate, found$fen), c(1, 1, 0, 0.5))
+})
+
+test_that("expected scores need the side to move only for checkmate", {
+  expect_no_error(expected_score(c(0, NA), c(NA, 2)))
+  expect_error(expected_score(NA, 0), "`fen` is needed where `mate` is 0")
+  expect_error(expected_score("1"), "`cp` must be a numeric vector, not an object of class character")
+  expect_error(expected_score(1, mate = "1"), "`mate` must be a numeric vector")
+  expect_error(expected_score(1:3, mate = 1:2), "recycle")
+})

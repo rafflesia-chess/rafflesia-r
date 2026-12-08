@@ -1,12 +1,12 @@
 #' Draw a chess position
 #'
-#' Draws the board and the pieces with ggplot2, with arrows for moves if
-#' wanted. Drawing needs the ggplot2 package.
+#' Draws the board and the pieces with ggplot2, with arrows for moves and an
+#' evaluation bar if wanted. Drawing needs ggplot2 4.0.0 or later.
 #'
 #' The plot has alt text for screen readers that lists the pieces, the side
-#' to move and the arrows. It can be changed with [ggplot2::labs()]. The
-#' pieces were drawn for this package, and the board has the colours and
-#' proportions of the one on the engine's page,
+#' to move, the arrows and the expected score of the bar. It can be changed
+#' with [ggplot2::labs()]. The pieces were drawn for this package, and the
+#' board has the colours and proportions of the one on the engine's page,
 #' <https://rafflesia-chess.github.io>.
 #'
 #' @param fen One position in Forsyth-Edwards Notation.
@@ -14,25 +14,30 @@
 #'   `"e2e4"`. They are not checked against the rules. Missing values are
 #'   left out.
 #' @param flip If `TRUE`, the board is seen from Black's side.
+#' @param score White's expected score from [expected_score()], drawn as a
+#'   bar to the right of the board that is light from White's side up to the
+#'   score and dark above it, with the score written below. `NULL`, the
+#'   default, draws no bar.
 #'
 #' @return A ggplot object, which can be changed with `+`.
 #'
-#' @examplesIf rlang::is_installed("ggplot2")
+#' @examplesIf rlang::is_installed("ggplot2", version = "4.0.0")
 #' fen <- "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
 #' plot_position(fen)
 #'
 #' best <- analyse_positions(fen, depth = 6)
-#' plot_position(fen, arrows = best$move)
+#' plot_position(fen, arrows = best$move, score = expected_score(best$cp, best$mate, fen))
 #'
 #' @export
-plot_position <- function(fen, arrows = NULL, flip = FALSE) {
-  rlang::check_installed("ggplot2", reason = "to draw positions.")
+plot_position <- function(fen, arrows = NULL, flip = FALSE, score = NULL) {
+  check_ggplot2()
   if (!rlang::is_string(fen) || is.na(fen)) {
     rlang::abort("`fen` must be one position, given as a string.")
   }
   if (!rlang::is_bool(flip)) {
     rlang::abort("`flip` must be `TRUE` or `FALSE`.")
   }
+  check_number(score, 1, least = 0, optional = TRUE)
   problem <- ask_engine("evaluate", fen)$error
   if (!is.null(problem)) {
     rlang::abort(problem)
@@ -48,6 +53,7 @@ plot_position <- function(fen, arrows = NULL, flip = FALSE) {
       fill = board_colours[paste(side, part, sep = "_")],
       shape = square * 100 + layer
     )
+  bar_x <- 4.5 + upright * (4 + bar_gap + c(0, bar_width))
   corner <- if (flip) 8L else 1L
   inside <- 0.5 - coordinate_gap
   coordinates <- dplyr::bind_rows(
@@ -60,6 +66,14 @@ plot_position <- function(fen, arrows = NULL, flip = FALSE) {
       y = y + up * inside * upright,
       hjust = (across + 1) / 2,
       vjust = (up + 1) / 2
+    ) |>
+    dplyr::bind_rows(
+      if (!is.null(score)) {
+        tibble::tibble(
+          x = mean(bar_x), y = 4.5 - upright * (4 + bar_gap), label = format_score(score),
+          colour = board_colours[["outline"]], hjust = 0.5, vjust = 1
+        )
+      }
     )
   arrow <- \(colour, width) {
     ggplot2::geom_segment(
@@ -69,6 +83,10 @@ plot_position <- function(fen, arrows = NULL, flip = FALSE) {
     )
   }
   along <- \(scale) scale(transform = if (flip) "reverse" else "identity")
+  frames <- dplyr::bind_rows(
+    tibble::tibble(xmin = 0.5, xmax = 8.5, ymin = 0.5, ymax = 8.5, fill = NA_character_),
+    if (!is.null(score)) split_at_score(tibble::tibble(xmin = min(bar_x), xmax = max(bar_x)), score, 0.5, 8.5)
+  )
 
   ggplot2::ggplot(tibble::tibble(x = rep(1:8, 8), y = rep(1:8, each = 8)), ggplot2::aes(x, y)) +
     ggplot2::geom_tile(ggplot2::aes(fill = board_colours[shade_of(x, y)])) +
@@ -79,36 +97,63 @@ plot_position <- function(fen, arrows = NULL, flip = FALSE) {
     ) +
     arrow(board_colours[["outline"]], 2.6) +
     arrow(board_colours[["arrow"]], 1.4) +
-    ggplot2::annotate(
-      "rect", xmin = 0.5, xmax = 8.5, ymin = 0.5, ymax = 8.5,
-      fill = NA, colour = board_colours[["outline"]], linewidth = 0.4
+    ggplot2::geom_rect(
+      ggplot2::aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax, fill = fill),
+      data = frames, colour = board_colours[["outline"]], linewidth = 0.4, inherit.aes = FALSE
     ) +
     ggplot2::scale_fill_identity() +
     ggplot2::scale_colour_identity() +
     along(ggplot2::scale_x_continuous) +
     along(ggplot2::scale_y_continuous) +
     ggplot2::coord_fixed(expand = FALSE, clip = "off") +
-    ggplot2::labs(alt = describe_board(fen, board, arrows)) +
-    ggplot2::theme_void()
+    ggplot2::labs(alt = describe_board(fen, board, arrows, score)) +
+    ggplot2::theme_void() +
+    ggplot2::theme(
+      plot.title = ggplot2::element_text(margin = ggplot2::margin(b = 8)),
+      plot.margin = ggplot2::margin(8, 8, if (is.null(score)) 8 else 18, 8)
+    )
 }
 
 piece_size <- 0.82
 
 coordinate_gap <- 0.05
 
+bar_gap <- 0.12
+
+bar_width <- 0.3
+
 piece_names <- c(k = "king", q = "queen", r = "rook", b = "bishop", n = "knight", p = "pawn")
 
 page_colours <- c(
-  pale = "#e4e7d8", moss = "#356b45", spot = "#f3ead0", sap = "#b3b5a6", soot = "#2b2823", char = "#0b0b0a",
-  pollen = "#e3ad72"
+  pale = "#e4e7d8", moss = "#356b45", canopy = "#173a29", spot = "#f3ead0", sap = "#b3b5a6", soot = "#2b2823",
+  char = "#0b0b0a", pollen = "#e3ad72"
 )
 
-board_colours <- c(
+paint <- function(names) {
+  purrr::map_chr(names, \(name) page_colours[[name]])
+}
+
+board_colours <- paint(c(
   light = "pale", dark = "moss", arrow = "pollen", outline = "char",
   White_rim = "char", White_body = "spot", White_shade = "sap", White_detail = "sap",
   Black_rim = "char", Black_body = "soot", Black_shade = "char", Black_detail = "char"
-) |>
-  purrr::map_chr(\(name) page_colours[[name]])
+))
+
+side_colours <- paint(c(White = "spot", "1-0" = "spot", "1/2-1/2" = "sap", "0-1" = "char", Black = "char"))
+
+split_at_score <- function(data, score, low = 0, high = 1) {
+  at <- low + (high - low) * score
+  dplyr::bind_rows(
+    White = dplyr::mutate(data, ymin = !!low, ymax = !!at),
+    Black = dplyr::mutate(data, ymin = !!at, ymax = !!high),
+    .id = "side"
+  ) |>
+    dplyr::mutate(fill = unname(side_colours[side]))
+}
+
+format_score <- function(score) {
+  sprintf("%.2f", score)
+}
 
 shade_of <- function(x, y) {
   dplyr::if_else((x + y) %% 2 == 0, "dark", "light")
@@ -129,11 +174,11 @@ read_board <- function(fen) {
 }
 
 side_to_move <- function(fen) {
-  if (stringr::str_detect(fen, "^\\s*\\S+\\s+w")) "White" else "Black"
+  dplyr::if_else(stringr::str_detect(fen, "^\\s*\\S+\\s+w"), "White", "Black")
 }
 
 read_arrows <- function(arrows, call = rlang::caller_env()) {
-  arrows <- if (is.null(arrows)) character() else as_text(arrows, "arrows", call)
+  arrows <- if (is.null(arrows)) character() else as_vector(arrows, "arrows", call = call)
   arrows <- arrows[!is.na(arrows)]
   wrong <- stringr::str_subset(arrows, "^([a-h][1-8]){2}[nbrq]?$", negate = TRUE)
   if (length(wrong) > 0) {
@@ -148,7 +193,7 @@ read_arrows <- function(arrows, call = rlang::caller_env()) {
   )
 }
 
-describe_board <- function(fen, board, arrows) {
+describe_board <- function(fen, board, arrows, score = NULL) {
   sides <- purrr::map_chr(c("White", "Black"), \(colour) {
     own <- board |>
       dplyr::filter(side == colour) |>
@@ -157,6 +202,7 @@ describe_board <- function(fen, board, arrows) {
   })
   paste(c(
     "A chess position.", sides, paste(side_to_move(fen), "is to move."),
-    if (nrow(arrows) > 0) paste0("Arrows: ", toString(arrows$move), ".")
+    if (nrow(arrows) > 0) paste0("Arrows: ", toString(arrows$move), "."),
+    if (!is.null(score)) paste0("Evaluation bar: White's expected score is ", format_score(score), ".")
   ), collapse = " ")
 }

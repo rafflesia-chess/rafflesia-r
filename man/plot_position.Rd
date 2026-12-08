@@ -4,7 +4,7 @@
 \alias{plot_position}
 \title{Draw a chess position}
 \usage{
-plot_position(fen, arrows = NULL, flip = FALSE)
+plot_position(fen, arrows = NULL, flip = FALSE, score = NULL)
 }
 \arguments{
 \item{fen}{One position in Forsyth-Edwards Notation.}
@@ -14,27 +14,32 @@ plot_position(fen, arrows = NULL, flip = FALSE)
 left out.}
 
 \item{flip}{If \code{TRUE}, the board is seen from Black's side.}
+
+\item{score}{White's expected score from \code{\link[=expected_score]{expected_score()}}, drawn as a
+bar to the right of the board that is light from White's side up to the
+score and dark above it, with the score written below. \code{NULL}, the
+default, draws no bar.}
 }
 \value{
 A ggplot object, which can be changed with \code{+}.
 }
 \description{
-Draws the board and the pieces with ggplot2, with arrows for moves if
-wanted. Drawing needs the ggplot2 package.
+Draws the board and the pieces with ggplot2, with arrows for moves and an
+evaluation bar if wanted. Drawing needs ggplot2 4.0.0 or later.
 }
 \details{
 The plot has alt text for screen readers that lists the pieces, the side
-to move and the arrows. It can be changed with \code{\link[ggplot2:labs]{ggplot2::labs()}}. The
-pieces were drawn for this package, and the board has the colours and
-proportions of the one on the engine's page,
+to move, the arrows and the expected score of the bar. It can be changed
+with \code{\link[ggplot2:labs]{ggplot2::labs()}}. The pieces were drawn for this package, and the
+board has the colours and proportions of the one on the engine's page,
 \url{https://rafflesia-chess.github.io}.
 }
 \examples{
-\dontshow{if (rlang::is_installed("ggplot2")) withAutoprint(\{ # examplesIf}
+\dontshow{if (rlang::is_installed("ggplot2", version = "4.0.0")) withAutoprint(\{ # examplesIf}
 fen <- "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
 plot_position(fen)
 
 best <- analyse_positions(fen, depth = 6)
-plot_position(fen, arrows = best$move)
+plot_position(fen, arrows = best$move, score = expected_score(best$cp, best$mate, fen))
 \dontshow{\}) # examplesIf}
 }

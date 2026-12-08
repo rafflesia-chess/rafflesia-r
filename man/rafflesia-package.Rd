@@ -8,13 +8,16 @@
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-Evaluates many chess positions at once with 'Rafflesia', a small chess engine written in 'JavaScript' \url{https://github.com/rafflesia-chess/rafflesia}. Positions are given in Forsyth-Edwards Notation, for example as a column of a table, and the best move, the evaluation and the expected line of play are returned as a tibble with one row per position. The search goes to a fixed depth by default, so the same positions give the same results on every computer. The engine is part of the package and runs inside R through 'V8', without a separate chess program or a connection to the internet. Positions can be drawn with 'ggplot2', and a table of games that the engine played against itself is included.
+Evaluates many chess positions at once with 'Rafflesia', a small chess engine written in 'JavaScript' \url{https://github.com/rafflesia-chess/rafflesia}. Positions are given in Forsyth-Edwards Notation, for example as a column of a table, and the best move, the evaluation and the expected line of play are returned as a tibble with one row per position. The search goes to a fixed depth by default, so the same positions give the same results on every computer. The engine is part of the package and runs inside R through 'V8', without a separate chess program or a connection to the internet. Positions can be drawn with 'ggplot2', and so can the evaluation over a game. A table of games that the engine played against itself is included.
 }
 \details{
 \code{\link[=analyse_positions]{analyse_positions()}} searches positions for the best move and
-\code{\link[=evaluate_positions]{evaluate_positions()}} judges them without search. \code{\link[=plot_position]{plot_position()}} draws
-a position, \link{rafflesia_games} has positions to try them on, and
-\code{\link[=engine_version]{engine_version()}} names the release of the engine.
+\code{\link[=evaluate_positions]{evaluate_positions()}} judges them without search. \code{\link[=expected_score]{expected_score()}}
+turns evaluations into White's expected score. \code{\link[=plot_position]{plot_position()}} draws a
+position, and \code{\link[=geom_eval]{geom_eval()}}, \code{\link[=scale_y_eval]{scale_y_eval()}}, \code{\link[=scale_colour_side]{scale_colour_side()}} and
+\code{\link[=theme_rafflesia]{theme_rafflesia()}} draw games with ggplot2. \link{rafflesia_games} has
+positions to try them on, and \code{\link[=engine_version]{engine_version()}} names the release of the
+engine.
 
 The engine is started when it is first needed and runs on one processor
 core. It is the file \code{js/rafflesia.js} of the package, an unchanged copy

@@ -75,12 +75,34 @@ rafflesia_games |>
 ## Draw a position
 
 ```r
-plot_position(best$fen[1], arrows = best$move[1])
+with(best[1, ], plot_position(fen, arrows = move, score = expected_score(cp, mate, fen)))
 ```
 
-<img src="man/figures/position.png" width="400" alt="A chess board after the moves e4 e5, Nf3 Nc6, with an arrow from b1 to c3" />
+<img src="man/figures/position.png" width="400" alt="A chess board after the moves e4 e5, Nf3 Nc6, with an arrow from b1 to c3 and, to the right, an evaluation bar that is light up to just above the middle and labelled 0.52" />
 
-The result is a ggplot object with alt text that lists the pieces. Drawing needs the ggplot2 package.
+The result is a ggplot object with alt text that lists the pieces. `score` adds the evaluation bar, light from White's side up to White's expected score (see below). Drawing needs ggplot2 4.0.0 or later.
+
+## Draw games
+
+`expected_score()` turns `cp` and `mate` into <span class="hl">White's expected score</span>, from 0 when Black wins to 1 when White wins, so that mates and large advantages fit on one axis. `geom_eval()` draws it over a game like the graph on the engine's page, `scale_y_eval()` labels the axis in pawns, and `theme_rafflesia()` puts the plot on the green of the board.
+
+```r
+library(ggplot2)
+
+rafflesia_games |>
+  filter(game <= 4) |>
+  mutate(analyse_positions(fen, depth = 6)) |>
+  ggplot(aes(ply, expected_score(cp, mate, fen))) +
+  geom_eval() +
+  scale_y_eval() +
+  facet_wrap(vars(game)) +
+  labs(x = "Half move") +
+  theme_rafflesia()
+```
+
+<img src="man/figures/games.png" width="700" alt="Evaluation graphs of the first four games, light below the evaluation and dark above it. Black wins games 1 and 3 and White wins games 2 and 4, each time the side that searches 6 half moves ahead." />
+
+`scale_fill_side()` and `scale_colour_side()` give `"White"` and `"1-0"` the light colour of the pieces, `"Black"` and `"0-1"` the dark one, and a draw, `"1/2-1/2"`, grey.
 
 ## The engine
 
@@ -88,6 +110,6 @@ The result is a ggplot object with alt text that lists the pieces. Drawing needs
 
 ## Development
 
-The scripts in `data-raw` make the parts that are not written by hand. `engine.R` copies a release of the engine, `pieces.R` turns the drawings in `pieces.svg` into polygons with rims, `rafflesia_games.R` plays the games and `figure.R` draws the board above. After a new release of the engine, change its number in `engine.R` and run `engine.R`, `rafflesia_games.R` and `figure.R`.
+The scripts in `data-raw` make the parts that are not written by hand. `engine.R` copies a release of the engine, `pieces.R` turns the drawings in `pieces.svg` into polygons with rims, `rafflesia_games.R` plays the games and `figure.R` draws the figures above. After a new release of the engine, change its number in `engine.R` and run `engine.R`, `rafflesia_games.R` and `figure.R`.
 
 MIT licence, see [LICENSE](https://github.com/rafflesia-chess/rafflesia-r/blob/main/LICENSE). The engine and the pieces were made for this project and have the same licence.

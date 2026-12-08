@@ -116,7 +116,7 @@ analyse_positions <- function(fen, depth = if (is.null(ms)) 10 else 60, ms = NUL
 #' @export
 evaluate_positions <- function(fen) {
   ask_each(
-    tibble::tibble(fen = as_text(fen, "fen")), "evaluate",
+    tibble::tibble(fen = as_vector(fen, "fen")), "evaluate",
     as_row = \(found) tibble::tibble(cp_static = as.integer(found$cp)),
     missing = tibble::tibble(cp_static = NA_integer_)
   )
@@ -151,8 +151,60 @@ position_after <- function(fen, moves) {
   )$after
 }
 
+#' White's expected score
+#'
+#' Turns evaluations into the share of the points that White can expect from
+#' each position, from 0 when Black wins to 1 when White wins. Mates and
+#' large advantages fit on this scale, and a pawn more counts for more in an
+#' even position than in one that is already won.
+#'
+#' @details
+#' The score is `1 / (1 + exp(-0.00368208 * cp))`, and 1 or 0 when a side
+#' mates. Lichess fitted the constant in 2022 on 75,000 positions from rated
+#' rapid games at 2300 or more
+#' (<https://github.com/lichess-org/lila/pull/11148>). It was not fitted on
+#' evaluations by 'Rafflesia', so the score is an approximation. The
+#' evaluation graph of the engine's page uses the same score.
+#'
+#' @param cp Evaluations in hundredths of a pawn, positive when White is
+#'   better, such as `cp` from [analyse_positions()] or `cp_static` from
+#'   [evaluate_positions()].
+#' @param mate The number of moves to mate, as `mate` from
+#'   [analyse_positions()]. Where it is not missing, it is used instead of
+#'   `cp`.
+#' @param fen The positions in Forsyth-Edwards Notation. They are needed only
+#'   where `mate` is 0, which means that the side to move is checkmated.
+#'
+#' @return A numeric vector from 0 to 1, with `NA` where the evaluation is
+#'   missing.
+#'
+#' @seealso [geom_eval()] and [scale_y_eval()] to draw it.
+#'
+#' @examples
+#' expected_score(c(-200, 0, 35, 200))
+#'
+#' analyse_positions("R5k1/5ppp/8/8/8/8/8/4K3 b - - 1 1") |>
+#'   dplyr::mutate(score = expected_score(cp, mate, fen))
+#'
+#' @export
+expected_score <- function(cp, mate = NULL, fen = NULL) {
+  cp <- as_vector(cp, "cp", "numeric")
+  mate <- as_vector(mate %||% NA, "mate", "numeric")
+  if (is.null(fen) && any(mate == 0, na.rm = TRUE)) {
+    rlang::abort("`fen` is needed where `mate` is 0, which means that the side to move is checkmated.")
+  }
+  given <- vctrs::vec_recycle_common(cp = cp, mate = mate, fen = as_vector(fen %||% NA, "fen"))
+  won <- dplyr::case_when(
+    given$mate > 0 ~ 1,
+    given$mate < 0 ~ 0,
+    given$mate == 0 ~ as.numeric(side_to_move(given$fen) == "Black")
+  )
+  # https://github.com/lichess-org/lila/pull/11148
+  dplyr::coalesce(won, 1 / (1 + exp(-0.00368208 * given$cp)))
+}
+
 with_moves <- function(fen, moves, call = rlang::caller_env()) {
-  fen <- as_text(fen, "fen", call)
+  fen <- as_vector(fen, "fen", call = call)
   moves <- as_moves(moves, call)
   if (length(fen) != length(moves) && length(fen) != 1 && length(moves) != 1) {
     rlang::abort(c(

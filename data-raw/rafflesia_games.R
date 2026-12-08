@@ -6,6 +6,7 @@ library(tibble)
 library(tidyr)
 
 start <- "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+results <- c("1-0", "1/2-1/2", "0-1")
 
 openings <- tribble(
   ~opening, ~moves,
@@ -40,7 +41,8 @@ play_game <- function(moves, depth_white, depth_black) {
     played <- c(played, found$move)
     fens <- c(fens, position_after(last(fens), found$move))
   }
-  result <- if (!is.na(found$move) || is.na(found$mate)) "1/2-1/2" else if (to_move == "White") "0-1" else "1-0"
+  score <- if (is.na(found$move)) expected_score(found$cp, found$mate, last(fens)) else 0.5
+  result <- results[3 - 2 * score]
   tibble(ply = seq_along(fens) - 1L, fen = fens, played = c(played, NA), result = result)
 }
 
@@ -48,7 +50,7 @@ rafflesia_games <- openings |>
   expand_grid(tibble(depth_white = c(3L, 6L), depth_black = c(6L, 3L))) |>
   mutate(game = row_number(), positions = pmap(list(moves, depth_white, depth_black), play_game)) |>
   unnest(positions) |>
-  mutate(result = factor(result, levels = c("1-0", "1/2-1/2", "0-1"))) |>
+  mutate(result = factor(result, levels = results)) |>
   select(game, opening, depth_white, depth_black, ply, fen, played, result)
 
 usethis::use_data(rafflesia_games, overwrite = TRUE, compress = "xz", version = 3)

@@ -14,8 +14,8 @@ Description: Evaluates many chess positions at once with 'Rafflesia', a small
     default, so the same positions give the same results on every computer.
     The engine is part of the package and runs inside R through 'V8', without
     a separate chess program or a connection to the internet. Positions can
-    be drawn with 'ggplot2', and a table of games that the engine played
-    against itself is included.
+    be drawn with 'ggplot2', and so can the evaluation over a game. A table
+    of games that the engine played against itself is included.
 License: MIT + file LICENSE
 URL: https://github.com/rafflesia-chess/rafflesia-r, https://rafflesia-chess.github.io/rafflesia-r/
 BugReports: https://github.com/rafflesia-chess/rafflesia-r/issues
@@ -32,7 +32,7 @@ Imports:
     V8 (>= 4.0.0),
     vctrs
 Suggests:
-    ggplot2 (>= 3.5.0),
+    ggplot2 (>= 4.0.0),
     testthat (>= 3.1.5)
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.1

@@ -1,4 +1,4 @@
-skip_if_not_installed("ggplot2", "3.5.0")
+skip_if_not_installed("ggplot2", ggplot2_version)
 
 test_that("a position is drawn with every piece and arrow", {
   p <- plot_position(start, arrows = c("e2e4", NA, "g1f3"))
@@ -30,6 +30,22 @@ test_that("coordinates stand in the edge squares, in the colour of the other squ
     expect_equal(unique(on$y[on$label %in% letters]), if (flip) 8 else 1)
     expect_false(any(labels$colour == board_colours[shade_of(on$x, on$y)]))
   }
+})
+
+test_that("the evaluation bar stands right of the board, White's part on White's side", {
+  for (flip in c(FALSE, TRUE)) {
+    p <- plot_position(start, score = 0.25, flip = flip)
+    tiles <- ggplot2::layer_data(p, 1)
+    bar <- dplyr::filter(ggplot2::layer_data(p, 6), !is.na(fill))
+    expect_gt(min(bar$xmin, bar$xmax), max(tiles$xmin, tiles$xmax))
+    expect_equal(bar$fill, unname(side_colours[c("White", "Black")]))
+    expect_equal(sort(abs(c(bar$ymin[1], bar$ymax[1]))), c(0.5, 2.5))
+    expect_equal(sort(abs(c(bar$ymin[2], bar$ymax[2]))), c(2.5, 8.5))
+  }
+  expect_equal(nrow(ggplot2::layer_data(plot_position(start), 6)), 1)
+  expect_equal(tail(ggplot2::layer_data(plot_position(start, score = 0.25), 3)$label, 1), "0.25")
+  expect_false("0.25" %in% ggplot2::layer_data(plot_position(start), 3)$label)
+  expect_match(ggplot2::get_alt_text(plot_position(start, score = 1)), "Evaluation bar: White's expected score is 1.00.$")
 })
 
 test_that("the board can be turned", {
@@ -69,4 +85,59 @@ test_that("wrong arguments give plain errors", {
   expect_error(plot_position(start, arrows = "Nf3"), "Not a move: Nf3")
   expect_error(plot_position(start, arrows = 1), "`arrows` must be a character vector")
   expect_error(plot_position(start, flip = NA), "`flip` must be")
+  expect_error(plot_position(start, score = 1.5), "`score` must be one number from 0 to 1")
+  expect_error(plot_position(start, score = NA_real_), "`score` must be one number from 0 to 1")
+})
+
+game <- tibble::tibble(ply = 0:3, score = c(0.5, 0.7, NA, 1), game = 1)
+over_game <- ggplot2::ggplot(game, ggplot2::aes(ply, score))
+
+test_that("the evaluation fills White's share and Black's, with the even line on top", {
+  p <- over_game + geom_eval()
+  expect_warning(drawn <- ggplot2::layer_data(p), "Removed 1 row")
+  game <- dplyr::filter(game, !is.na(score))
+  expect_equal(nrow(drawn), 9)
+  white <- dplyr::filter(drawn, fill == side_colours[["White"]])
+  black <- dplyr::filter(drawn, fill == side_colours[["Black"]])
+  even <- dplyr::filter(drawn, is.na(fill))
+  expect_equal(white$ymax, game$score)
+  expect_equal(black$ymin, game$score)
+  expect_equal(c(unique(white$ymin), unique(black$ymax), unique(even$ymin), unique(even$ymax)), c(0, 1, 0.5, 0.5))
+  expect_lt(max(white$group), min(black$group))
+  expect_lt(max(black$group), min(even$group))
+})
+
+test_that("each game keeps its own bands", {
+  two <- dplyr::bind_rows(game, dplyr::mutate(game, game = 2))
+  p <- ggplot2::ggplot(two, ggplot2::aes(ply, score, group = game)) + geom_eval(na.rm = TRUE)
+  expect_length(unique(ggplot2::layer_data(p)$group), 6)
+  expect_no_warning(ggplot2::ggplotGrob(p))
+})
+
+test_that("the evaluation axis runs from mate to mate, labelled in pawns", {
+  p <- over_game + geom_eval(na.rm = TRUE) + scale_y_eval()
+  axis <- ggplot2::layer_scales(p)$y
+  expect_equal(axis$get_limits(), c(0, 1))
+  expect_equal(axis$get_labels(), c("-5", "-2", "0", "+2", "+5"))
+  expect_equal(axis$get_breaks(), expected_score(c(-500, -200, 0, 200, 500)))
+  expect_equal(axis$name, "Evaluation")
+})
+
+test_that("sides and results take the colours of the pieces", {
+  results <- tibble::tibble(result = factor(c("1-0", "0-1", "1/2-1/2", "1-0"), c("1-0", "1/2-1/2", "0-1")))
+  p <- ggplot2::ggplot(results, ggplot2::aes(result, fill = result)) + ggplot2::geom_bar() + scale_fill_side()
+  expect_equal(ggplot2::layer_data(p)$fill, unname(side_colours[c("1-0", "1/2-1/2", "0-1")]))
+  sides <- tibble::tibble(x = 1:3, side = c("White", "Black", "other"))
+  p <- ggplot2::ggplot(sides, ggplot2::aes(x, x, colour = side)) + ggplot2::geom_point() + scale_colour_side()
+  expect_equal(ggplot2::layer_data(p)$colour, c(side_colours[["White"]], side_colours[["Black"]], "grey50"))
+  expect_equal(scale_fill_side(name = "Side")$aesthetics, "fill")
+})
+
+test_that("the theme has the colours of the board and checks its size", {
+  look <- theme_rafflesia(14)
+  expect_s3_class(look, "theme")
+  expect_equal(look$panel.background$fill, page_colours[["moss"]], ignore_attr = TRUE)
+  expect_equal(look$geom$ink, page_colours[["spot"]], ignore_attr = TRUE)
+  expect_equal(look$text$size, 14)
+  expect_error(theme_rafflesia(0), "`base_size` must be one number of at least 1")
 })

@@ -37,7 +37,11 @@
 <ul><li>Release 0.5.1 of the engine, which can list the legal moves of a position. <code>rafflesia_games</code> was played again with it and has 2,817 positions.</li>
 <li>A position that occurs several times, with the same moves, is searched once, so games that share an opening take less time.</li>
 <li>
-<code><a href="../reference/plot_position.html">plot_position()</a></code> draws the board of the engine’s page (rafflesia-chess.github.io): its colours, pieces at 82% of the square, coordinates inside the squares at the edge, and arrows with an outline.</li>
+<code><a href="../reference/plot_position.html">plot_position()</a></code> draws the board of the engine’s page (<a href="https://rafflesia-chess.github.io" class="external-link uri">https://rafflesia-chess.github.io</a>): its colours, pieces at 82% of the square, coordinates inside the squares at the edge, and arrows with an outline. With <code>score</code>, it adds an evaluation bar beside the board, with the score written below.</li>
+<li>
+<code><a href="../reference/expected_score.html">expected_score()</a></code> turns evaluations and mates into White’s expected score, from 0 when Black wins to 1 when White wins.</li>
+<li>
+<code><a href="../reference/geom_eval.html">geom_eval()</a></code> draws the evaluation over a game as the engine’s page does, and <code><a href="../reference/scale_y_eval.html">scale_y_eval()</a></code> labels its axis in pawns. <code><a href="../reference/scale_colour_side.html">scale_fill_side()</a></code> and <code><a href="../reference/scale_colour_side.html">scale_colour_side()</a></code> colour White, Black and results like the pieces, and <code><a href="../reference/theme_rafflesia.html">theme_rafflesia()</a></code> puts plots on the green of the board and draws layers without colours of their own in the light colour of the pieces. Plots need ggplot2 4.0.0 or later.</li>
 <li>
 <code><a href="../reference/position_after.html">position_after()</a></code> plays moves on positions as written, also moves that the rules do not allow, and gives the positions that result.</li>
 </ul></div>

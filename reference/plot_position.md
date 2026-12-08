@@ -1,12 +1,12 @@
 # Draw a chess position
 
-Draws the board and the pieces with ggplot2, with arrows for moves if
-wanted. Drawing needs the ggplot2 package.
+Draws the board and the pieces with ggplot2, with arrows for moves and
+an evaluation bar if wanted. Drawing needs ggplot2 4.0.0 or later.
 
 ## Usage
 
 ``` r
-plot_position(fen, arrows = NULL, flip = FALSE)
+plot_position(fen, arrows = NULL, flip = FALSE, score = NULL)
 ```
 
 ## Arguments
@@ -24,6 +24,14 @@ plot_position(fen, arrows = NULL, flip = FALSE)
 
   If `TRUE`, the board is seen from Black's side.
 
+- score:
+
+  White's expected score from
+  [`expected_score()`](https://rafflesia-chess.github.io/rafflesia-r/reference/expected_score.md),
+  drawn as a bar to the right of the board that is light from White's
+  side up to the score and dark above it, with the score written below.
+  `NULL`, the default, draws no bar.
+
 ## Value
 
 A ggplot object, which can be changed with `+`.
@@ -31,7 +39,8 @@ A ggplot object, which can be changed with `+`.
 ## Details
 
 The plot has alt text for screen readers that lists the pieces, the side
-to move and the arrows. It can be changed with
+to move, the arrows and the expected score of the bar. It can be changed
+with
 [`ggplot2::labs()`](https://ggplot2.tidyverse.org/reference/labs.html).
 The pieces were drawn for this package, and the board has the colours
 and proportions of the one on the engine's page,
@@ -45,5 +54,5 @@ plot_position(fen)
 
 
 best <- analyse_positions(fen, depth = 6)
-plot_position(fen, arrows = best$move)
+plot_position(fen, arrows = best$move, score = expected_score(best$cp, best$mate, fen))
 ```

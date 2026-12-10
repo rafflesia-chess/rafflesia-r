@@ -161,3 +161,10 @@ test_that("expected scores need the side to move only for checkmate", {
   expect_error(expected_score(1, mate = "1"), "`mate` must be a numeric vector")
   expect_error(expected_score(1:3, mate = 1:2), "recycle")
 })
+
+test_that("moves can be written in SAN", {
+  expect_identical(
+    analyse_positions(start, depth = 3, moves = c("e4 e5 Nf3", "d4")),
+    analyse_positions(start, depth = 3, moves = c("e2e4 e7e5 g1f3", "d2d4"))
+  )
+})

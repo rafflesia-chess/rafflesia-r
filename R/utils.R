@@ -16,6 +16,17 @@ as_moves <- function(moves, call = rlang::caller_env()) {
   as_vector(moves, "moves", call = call)
 }
 
+fen_field <- function(fen, first, last = first) {
+  stringr::word(stringr::str_squish(fen), first, last)
+}
+
+uci_pattern <- "[a-h][1-8][a-h][1-8][nbrq]?"
+
+split_moves <- function(text) {
+  moves <- stringr::str_split_1(stringr::str_squish(dplyr::coalesce(text, "")), " ")
+  moves[moves != ""]
+}
+
 check_number <- function(x, most, least = 1, whole = FALSE, optional = FALSE, arg = rlang::caller_arg(x),
                          call = rlang::caller_env()) {
   if (optional && is.null(x)) {

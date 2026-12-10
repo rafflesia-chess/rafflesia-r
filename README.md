@@ -4,7 +4,7 @@
 [![R-CMD-check](https://github.com/rafflesia-chess/rafflesia-r/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/rafflesia-chess/rafflesia-r/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-rafflesia evaluates <span class="hl">a column of chess positions</span> and returns a tibble with the best move, the evaluation and the expected line of play. The chess engine, [Rafflesia](https://github.com/rafflesia-chess/rafflesia), is part of the package and runs inside R through [V8](https://cran.r-project.org/package=V8), so no chess program has to be installed and nothing is sent over the internet.
+rafflesia reads, analyses and draws chess games in R. Games become <span class="hl">a tibble with one row per position</span>, which dplyr and ggplot2 take as it is. Moves can be written in either notation, openings get their names, and the chess engine [Rafflesia](https://github.com/rafflesia-chess/rafflesia) analyses the positions. The engine is part of the package and runs inside R through [V8](https://cran.r-project.org/package=V8), so no chess program has to be installed and nothing is sent over the internet. An engine such as Stockfish can take its place.
 
 ## Installation
 
@@ -13,13 +13,75 @@ install.packages("pak")
 pak::pak("rafflesia-chess/rafflesia-r")
 ```
 
-## Analyse positions
+## Read games
 
-Positions are given in [Forsyth-Edwards Notation](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) (FEN), which most chess programs and websites can copy.
+Lichess, Chess.com and most chess programs export games in [Portable Game Notation](https://en.wikipedia.org/wiki/Portable_Game_Notation) (PGN). `read_pgn()` reads a file of games. The package has one with the 24 games of `rafflesia_games`, which the engine played against itself:
 
 ```r
 library(rafflesia)
+library(dplyr)
 
+games <- read_pgn(system.file("extdata", "rafflesia_games.pgn", package = "rafflesia"))
+games |>
+  select(game, white, black, ply, fen, played, san)
+#> # A tibble: 3,106 x 7
+#>    game white                    black                      ply fen                     played san  
+#>   <int> <chr>                    <chr>                    <int> <chr>                   <chr>  <chr>
+#> 1     1 Rafflesia 0.5.2, depth 3 Rafflesia 0.5.2, depth 6     0 rnbqkbnr/pppppppp/8/8/~ e2e4   e4   
+#> 2     1 Rafflesia 0.5.2, depth 3 Rafflesia 0.5.2, depth 6     1 rnbqkbnr/pppppppp/8/8/~ e7e5   e5   
+#> 3     1 Rafflesia 0.5.2, depth 3 Rafflesia 0.5.2, depth 6     2 rnbqkbnr/pppp1ppp/8/4p~ g1f3   Nf3  
+#> 4     1 Rafflesia 0.5.2, depth 3 Rafflesia 0.5.2, depth 6     3 rnbqkbnr/pppp1ppp/8/4p~ b8c6   Nc6  
+#> # i 3,102 more rows
+```
+
+Each game has a row for the position before each move and one for its final position. `fen` is the position in [Forsyth-Edwards Notation](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) (FEN), which most chess programs and websites can copy. `played` is the move in <span class="hl">UCI notation</span>, the square it starts from and the square it goes to, as engines write moves. `san` is the same move in <span class="hl">standard algebraic notation</span> (SAN), as books and websites write them. The tags of the games, such as `white_elo`, are columns too, and so are the comments, the clock times that Lichess and Chess.com write, and the evaluations of games analysed on Lichess, in `cp_pgn` and `mate_pgn`. `write_pgn()` writes such a table back to a file.
+
+## Moves and positions
+
+`to_san()` and `to_uci()` write moves in either notation, `position_after()` gives the position after some moves, and `legal_moves()` lists the moves of a position.
+
+```r
+start <- "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+to_uci(start, "e4 e5 Nf3 Nc6 Bb5")
+#> [1] "e2e4 e7e5 g1f3 b8c6 f1b5"
+
+after <- position_after(start, "e2e4 e7e5 g1f3 b8c6")
+after
+#> [1] "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+lengths(legal_moves(after))
+#> [1] 27
+```
+
+`position_after()` makes the moves as written, even when the rules do not allow them, so a game recorded with a mistake can still be followed to its end. The other functions play by the rules and name the moves that are not legal.
+
+## Name openings
+
+`opening_of()` names positions from `openings`, the 3,865 openings in [Lichess's table](https://github.com/lichess-org/chess-openings). A position is found whichever order of moves reached it. Filled down within each game, the names give the opening of every game:
+
+```r
+library(tidyr)
+
+games |>
+  mutate(opening_of(fen)) |>
+  fill(eco, opening, .by = game) |>
+  slice_tail(n = 1, by = game) |>
+  count(eco, opening, sort = TRUE)
+#> # A tibble: 19 x 3
+#>   eco   opening                                           n
+#>   <chr> <chr>                                         <int>
+#> 1 A80   Dutch Defense                                     2
+#> 2 B12   Caro-Kann Defense: Advance Variation              2
+#> 3 C10   French Defense: Hecht-Reefschläger Variation      2
+#> 4 D30   Queen's Gambit Declined                           2
+#> 5 E21   Nimzo-Indian Defense: Three Knights Variation     2
+#> # i 14 more rows
+```
+
+## Analyse positions
+
+`analyse_positions()` searches positions with the engine and returns the best move, the evaluation and the expected line of play:
+
+```r
 best <- analyse_positions(c(
   "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
   "6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1"
@@ -49,28 +111,39 @@ On a MacBook Pro with an M4 Pro, 100 positions from `rafflesia_games` took on av
 
 ## Add the results to a table
 
-`rafflesia_games` has the 3,106 positions of 24 games that the engine played against itself, with one side looking 3 half moves ahead and the other 6. Inside `mutate()`, the results become columns of the table:
+Inside `mutate()`, the results become columns of the table. In the games, one side looks 3 half moves ahead and the other 6:
 
 ```r
-library(dplyr)
-
-rafflesia_games |>
+games |>
   filter(game == 1) |>
-  mutate(analyse_positions(fen, depth = 6)) |>
-  select(ply, played, move, cp, mate)
+  mutate(analyse_positions(fen, depth = 6), best = to_san(fen, move)) |>
+  select(ply, san, best, cp, mate)
 #> # A tibble: 117 x 5
-#>      ply played move     cp  mate
-#>    <int> <chr>  <chr> <int> <int>
-#>  1     0 e2e4   d2d4     12    NA
-#>  2     1 e7e5   d7d5     18    NA
-#>  3     2 g1f3   d2d4     13    NA
-#>  4     3 b8c6   d7d5     21    NA
+#>     ply san   best     cp  mate
+#>   <int> <chr> <chr> <int> <int>
+#> 1     0 e4    d4       12    NA
+#> 2     1 e5    d5       18    NA
+#> 3     2 Nf3   d4       13    NA
+#> 4     3 Nc6   d5       21    NA
 #> # i 113 more rows
 ```
 
 `evaluate_positions()` judges the pieces on the board without looking at any move. It takes well under a millisecond for each position, but it is only meaningful when nothing is about to be captured.
 
-`position_after()` gives the position after some moves. It makes them as written, even when the rules do not allow them, so a game recorded with a mistake can still be followed to its end.
+## Another engine
+
+Any engine that speaks the [UCI protocol](https://backscattering.de/chess/uci/), such as [Stockfish](https://stockfishchess.org), can analyse the positions in place of Rafflesia, if it is installed on the computer and so is the package [processx](https://cran.r-project.org/package=processx). `uci_engine()` takes the path to its program, or its name when it is on the search path, and its options:
+
+```r
+stockfish <- uci_engine("stockfish", options = list(Hash = 64))
+analyse_positions(after, depth = 20, engine = stockfish)
+#> # A tibble: 1 x 7
+#>   fen                                                           move     cp  mate depth  nodes line 
+#>   <chr>                                                         <chr> <int> <int> <int>  <dbl> <lis>
+#> 1 r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -~ f1b5     22    NA    20 996312 <chr>
+```
+
+Each engine evaluates on its own scale, so `cp` from two engines cannot be compared directly.
 
 ## Draw a position
 
@@ -80,7 +153,7 @@ with(best[1, ], plot_position(fen, arrows = move, score = expected_score(cp, mat
 
 <img src="man/figures/position.png" width="400" alt="A chess board after the moves e4 e5, Nf3 Nc6, with an arrow from d2 to d4 and, to the right, an evaluation bar that is light up to just above the middle and labelled 0.53" />
 
-The result is a ggplot object with alt text that lists the pieces. `score` adds the evaluation bar, light from White's side up to White's expected score (see below). Drawing needs ggplot2 4.0.0 or later.
+The result is a ggplot object with alt text that lists the pieces. Arrows can be written in either notation. `score` adds the evaluation bar, light from White's side up to White's expected score (see below). Drawing needs ggplot2 4.0.0 or later.
 
 ## Draw games
 
@@ -106,10 +179,10 @@ rafflesia_games |>
 
 ## The engine
 
-`engine_version()` gives the release of Rafflesia inside the package. Evaluations can change from one release to the next, so report the version with your analysis. Its strength is described in the [README of the engine](https://github.com/rafflesia-chess/rafflesia#strength). It was measured at one second a move, so it does not apply to a fixed depth.
+`engine_version()` gives the release of Rafflesia inside the package, or the name and version of another engine. Evaluations can change from one release to the next, so report the version with your analysis. Its strength is described in the [README of the engine](https://github.com/rafflesia-chess/rafflesia#strength). It was measured at one second a move, so it does not apply to a fixed depth.
 
 ## Development
 
-The scripts in `data-raw` make the parts that are not written by hand. `engine.R` copies a release of the engine, `pieces.R` turns the drawings in `pieces.svg` into polygons with rims, `rafflesia_games.R` plays the games and `figure.R` draws the figures above. After a new release of the engine, change its number in `engine.R` and run `engine.R`, `rafflesia_games.R` and `figure.R`.
+The scripts in `data-raw` make the parts that are not written by hand. `engine.R` copies a release of the engine, `pieces.R` turns the drawings in `pieces.svg` into polygons with rims, `rafflesia_games.R` plays the games and writes them in PGN, `openings.R` adds moves and positions to Lichess's table of openings, and `figure.R` draws the figures above. After a new release of the engine, change its number in `engine.R` and run `engine.R`, `rafflesia_games.R` and `figure.R`.
 
-MIT licence, see [LICENSE](https://github.com/rafflesia-chess/rafflesia-r/blob/main/LICENSE). The engine and the pieces were made for this project and have the same licence.
+MIT licence, see [LICENSE](https://github.com/rafflesia-chess/rafflesia-r/blob/main/LICENSE). The engine and the pieces were made for this project and have the same licence. Lichess has placed its table of openings in the public domain (CC0).

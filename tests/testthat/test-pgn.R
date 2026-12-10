@@ -1,0 +1,185 @@
+example_pgn <- system.file("extdata", "rafflesia_games.pgn", package = "rafflesia")
+example <- read_pgn(example_pgn)
+# Six games from https://database.lichess.org/standard/lichess_db_standard_rated_2026-11.pgn.zst (CC0), without names and links
+lichess_pgn <- test_path("fixtures", "lichess.pgn")
+
+local_pgn <- function(text = character(), env = parent.frame()) {
+  file <- withr::local_tempfile(fileext = ".pgn", .local_envir = env)
+  writeLines(enc2utf8(text), file, useBytes = TRUE)
+  file
+}
+
+tricky <- c(
+  "\ufeff[Event \"Rated blitz\"]",
+  "[Site \"https://lichess.org/abc\"]",
+  "[Date \"2026.01.02\"]",
+  "[Round \"-\"]",
+  "[White \"Alice \\\"A\\\" \\\\ B\"]",
+  "[Black \"Bob\"]",
+  "[Result \"1-0\"]",
+  "[WhiteElo \"1500\"]",
+  "[BlackElo \"?\"]",
+  "[UTCDate \"2026.01.02\"]",
+  "[ECO \"C20\"]",
+  "",
+  "% a line for programs",
+  "1. e4 { [%clk 0:03:00] } 1... e5 { (a {comment) [%clk 0:02:59.5] } 2. Qh5?! (2. Nf3 Nc6 {inner}",
+  "(2... d6)) 2... Nc6 $6 3. Bc4 Nf6?? 4.Qxf7# { Checkmate } 1-0",
+  "",
+  "[Event \"Endgame\"]",
+  "[SetUp \"1\"]",
+  "[FEN \"4k3/8/8/8/8/8/8/R3K3 b Q - 3 40\"]",
+  "",
+  "40... Kd7 41. O-O-O+ Ke6 ; to the end of the line",
+  "*",
+  "",
+  "[Event \"Broken\"]",
+  "",
+  "1. e4 e5 2. Ke3 1/2-1/2"
+)
+
+test_that("the example file has the example games", {
+  expect_equal(nrow(example), nrow(rafflesia_games))
+  shared <- c("game", "ply", "fen", "played", "san", "result")
+  expect_identical(example[shared], rafflesia_games[shared])
+  expect_named(example, c("game", "event", "site", "date", "round", "white", "black", "result", position_columns))
+})
+
+test_that("games come back unchanged after writing", {
+  file <- local_pgn()
+  for (games in list(example, read_pgn(local_pgn(tricky[1:15][-9])), read_pgn(lichess_pgn))) {
+    expect_invisible(write_pgn(games, file))
+    expect_identical(read_pgn(file), games)
+  }
+  expect_match(readLines(file), "^1. d4 \\{ \\[%eval 0.15\\] \\[%clk 0:03:00\\] \\}", all = FALSE)
+})
+
+test_that("tags, comments, clocks and variations are read", {
+  expect_warning(games <- read_pgn(local_pgn(tricky)), "1 of 3 games could not be read.*Game 3: Not a legal move: Ke3, half move 3")
+  first <- dplyr::filter(games, game == 1)
+  expect_equal(first$san, c("e4", "e5", "Qh5", "Nc6", "Bc4", "Nf6", "Qxf7#", NA))
+  expect_equal(first$white[1], "Alice \"A\" \\ B")
+  expect_equal(first$white_elo[1], 1500L)
+  expect_equal(first$black_elo[1], NA_integer_)
+  expect_equal(first$round[1], "-")
+  expect_equal(first$clock, c(180, 179.5, rep(NA, 6)))
+  expect_equal(first$comment, c(NA, "(a {comment)", NA, NA, NA, NA, "Checkmate", NA))
+  expect_named(games, c("game", "event", "site", "date", "round", "white", "black", "result", "white_elo", "black_elo", "utc_date", "eco", position_columns))
+  second <- dplyr::filter(games, game == 2)
+  expect_equal(second$fen[1], "4k3/8/8/8/8/8/8/R3K3 b Q - 3 40")
+  expect_equal(second$san, c("Kd7", "O-O-O+", "Ke6", NA))
+  expect_equal(second$comment[3], "to the end of the line")
+  expect_equal(as.character(games$result[c(1, 9, 13)]), c("1-0", NA, "1/2-1/2"))
+  expect_equal(games$event[13], "Broken")
+  expect_true(is.na(games$fen[13]))
+})
+
+test_that("files without games, tags or moves are read", {
+  empty <- read_pgn(local_pgn(character()))
+  expect_equal(nrow(empty), 0)
+  expect_named(empty, c("game", names(seven_tags), position_columns))
+  bare <- read_pgn(local_pgn("1. d4 d5 2. c4 *"))
+  expect_equal(bare$played, c("d2d4", "d7d5", "c2c4", NA))
+  expect_equal(bare$result, factor(rep(NA, 4), levels = results))
+  tags_only <- read_pgn(local_pgn(c("[Event \"Nothing\"]", "[Result \"*\"]")))
+  expect_equal(tags_only$fen, start)
+})
+
+test_that("compressed files and connections are read", {
+  file <- withr::local_tempfile(fileext = ".pgn.gz")
+  connection <- gzfile(file, "w")
+  writeLines(readLines(example_pgn), connection)
+  close(connection)
+  expect_identical(read_pgn(file), example)
+  expect_identical(read_pgn(file(example_pgn)), example)
+  expect_error(read_pgn("no-such-file.pgn"), "`file` must be the path to a PGN file")
+  expect_error(read_pgn(1), "`file` must be the path to a PGN file")
+})
+
+test_that("games are written with tags, numbers and notes", {
+  file <- local_pgn()
+  rafflesia_games |>
+    dplyr::filter(game == 1) |>
+    dplyr::mutate(white_elo = 2000L, eco = "C65", cp = ply, comment = dplyr::if_else(ply == 1, "a note", NA), clock = 60.25) |>
+    write_pgn(file)
+  lines <- readLines(file)
+  expect_equal(lines[1:7], c("[Event \"?\"]", "[Site \"?\"]", "[Date \"????.??.??\"]", "[Round \"?\"]", "[White \"?\"]", "[Black \"?\"]", "[Result \"0-1\"]"))
+  expect_equal(lines[8:11], c("[Opening \"Ruy Lopez\"]", "[DepthWhite \"3\"]", "[DepthBlack \"6\"]", "[WhiteElo \"2000\"]"))
+  expect_true(all(nchar(lines) <= 80))
+  movetext <- paste(lines, collapse = " ")
+  expect_match(movetext, "1. e4 { [%clk 0:01:00.25] } 1... e5 { a note [%clk 0:01:00.25] } 2. Nf3", fixed = TRUE)
+  expect_no_match(movetext, "Cp|ECO \"C65\"\\]\\s*\\[Eco")
+  expect_match(movetext, "[ECO \"C65\"]", fixed = TRUE)
+})
+
+test_that("games from other positions get their position, and illegal games are left out", {
+  file <- local_pgn()
+  games <- tibble::tibble(
+    game = c(1, 1, 2, 2, 3, 3),
+    fen = c(checkmated, NA, mate_in_1, NA, start, NA),
+    played = c(NA, NA, "Ra8", NA, "e2e5", NA)
+  )
+  expect_warning(write_pgn(games[1:6, ], file), "1 of 3 games could not be read and are left out.*Game 3: Not a legal move: e2e5")
+  written <- read_pgn(file)
+  expect_equal(unique(written$game), 1:2)
+  expect_equal(written$fen[c(1, 2)], c(checkmated, mate_in_1))
+  expect_equal(written$san[2], "Ra8#")
+  expect_match(readLines(file)[8:9], "SetUp|FEN", all = TRUE)
+  expect_equal(written$result, factor(rep(NA, 3), levels = results))
+})
+
+test_that("wrong arguments for writing give plain errors", {
+  expect_error(write_pgn(rafflesia_games["fen"], tempfile()), "the columns `game`, `fen` and `played`")
+  expect_error(write_pgn(1, tempfile()), "the columns `game`, `fen` and `played`")
+  expect_error(write_pgn(rafflesia_games, NA_character_), "`file` must be the path")
+})
+
+test_that("tags and columns are named after each other", {
+  tags <- c("WhiteElo", "UTCDate", "ECO", "ECOUrl", "TimeControl", "SetUp", "WhiteRatingDiff", "PlyCount", "WhiteFideId")
+  expect_equal(tag_column(tags), c("white_elo", "utc_date", "eco", "eco_url", "time_control", "set_up", "white_rating_diff", "ply_count", "white_fide_id"))
+  expect_equal(column_tag(tag_column(tags)), tags)
+})
+
+test_that("files in Latin-1 and with Windows line endings are read", {
+  file <- local_pgn()
+  connection <- file(file, "w", encoding = "latin1")
+  writeLines(c("[White \"M\u00fcller\"]", "[Result \"1-0\"]", "", "1. e4 e5 1-0"), connection)
+  close(connection)
+  expect_equal(read_pgn(file)$white[1], "Müller")
+  writeBin(charToRaw("[Event \"A\"]\r\n[Result \"*\"]\r\n\r\n1. d4 d5 *\r\n"), file)
+  expect_equal(read_pgn(file)$played, c("d2d4", "d7d5", NA))
+})
+
+test_that("an empty table gives an empty file", {
+  file <- local_pgn()
+  write_pgn(rafflesia_games[0, ], file)
+  expect_equal(readLines(file), character())
+  expect_equal(nrow(read_pgn(file)), 0)
+})
+
+test_that("games exported by Lichess are read with their clocks and evaluations", {
+  expect_silent(games <- read_pgn(lichess_pgn))
+  expect_equal(unique(games$game), 1:6)
+  expect_equal(as.character(dplyr::distinct(games, game, result)$result), c("1-0", "0-1", "1-0", "0-1", "1-0", "1/2-1/2"))
+  expect_type(games$white_elo, "integer")
+  expect_true(all(is.na(games$white)))
+  expect_equal(games$san[games$game == 3 & games$ply == 26], "exf8=Q+")
+  expect_equal(games$san[games$game == 4 & games$ply == 12], "O-O-O")
+  mated <- dplyr::filter(games, game == 2)
+  expect_equal(utils::tail(mated$mate_pgn, 2), c(-1L, 0L))
+  expect_equal(mated$cp_pgn[1:3], c(NA, 18L, 22L))
+  expect_equal(mated$clock[1:3], c(1500, 1500, 1484))
+  expect_true(all(is.na(games$cp_pgn[games$game >= 4])))
+  expect_equal(games$comment[games$game == 6 & games$ply == 2], "White offers draw")
+  expect_equal(sum(!is.na(games$comment)), 1)
+})
+
+test_that("evaluations by Lichess are on the side and in the row of the analysis", {
+  clear <- read_pgn(lichess_pgn) |>
+    dplyr::filter(abs(cp_pgn) >= 300) |>
+    dplyr::mutate(analyse_positions(fen, depth = 6))
+  expect_gt(nrow(clear), 5)
+  expect_equal(sign(dplyr::coalesce(clear$cp, clear$mate)), sign(clear$cp_pgn))
+  mates <- dplyr::filter(read_pgn(lichess_pgn), !is.na(mate_pgn))
+  expect_equal(analyse_positions(mates$fen, depth = 4)$mate, mates$mate_pgn)
+})

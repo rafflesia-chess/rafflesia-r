@@ -11,6 +11,12 @@ test_that("a position is drawn with every piece and arrow", {
   expect_setequal(p$layers[[2]]$data$square, c(1:16, 49:64))
 })
 
+test_that("arrows can be legal moves in SAN", {
+  both <- plot_position(start, arrows = c("Nf3", "e2e4"))
+  expect_equal(ggplot2::layer_data(both, 4)[c("x", "y", "xend", "yend")], ggplot2::layer_data(plot_position(start, arrows = c("g1f3", "e2e4")), 4)[c("x", "y", "xend", "yend")])
+  expect_match(ggplot2::get_alt_text(both), "Arrows: Nf3, e2e4.", fixed = TRUE)
+})
+
 test_that("the alt text tells what is shown", {
   expect_equal(
     ggplot2::get_alt_text(plot_position(checkmated, arrows = "g8f8")),
@@ -82,7 +88,7 @@ test_that("wrong arguments give plain errors", {
   expect_error(plot_position(c(start, start)), "`fen` must be one position")
   expect_error(plot_position(NA_character_), "`fen` must be one position")
   expect_error(plot_position("nonsense"), "Not a chess position: nonsense")
-  expect_error(plot_position(start, arrows = "Nf3"), "Not a move: Nf3")
+  expect_error(plot_position(start, arrows = c("Nf6", "e2e9", "e4 e5")), "Not a move: Nf6, e2e9, e4 e5")
   expect_error(plot_position(start, arrows = 1), "`arrows` must be a character vector")
   expect_error(plot_position(start, flip = NA), "`flip` must be")
   expect_error(plot_position(start, score = 1.5), "`score` must be one number from 0 to 1")

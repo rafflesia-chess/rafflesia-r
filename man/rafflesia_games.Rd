@@ -5,7 +5,7 @@
 \alias{rafflesia_games}
 \title{Games that Rafflesia played against itself}
 \format{
-A tibble with 3,106 rows and 8 columns. Each row is a position, and
+A tibble with 3,106 rows and 9 columns. Each row is a position, and
 the last row of a game is its final position.
 \describe{
 \item{game}{The number of the game, from 1 to 24.}
@@ -17,13 +17,16 @@ at 0.}
 \item{fen}{The position in Forsyth-Edwards Notation.}
 \item{played}{The move played in the position, such as \code{"e2e4"}, or \code{NA}
 in the final position.}
+\item{san}{The same move in standard algebraic notation, such as
+\code{"e4"}.}
 \item{result}{The result of the game, a factor with the levels \code{"1-0"}
 (White won), \code{"1/2-1/2"} (a draw) and \code{"0-1"} (Black won).}
 }
 }
 \source{
 Made by the script \code{data-raw/rafflesia_games.R} on
-\url{https://github.com/rafflesia-chess/rafflesia-r}.
+\url{https://github.com/rafflesia-chess/rafflesia-r}, which also writes the
+games in PGN to the file \code{extdata/rafflesia_games.pgn} of the package.
 }
 \usage{
 rafflesia_games

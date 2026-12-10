@@ -8,7 +8,8 @@ analyse_positions(
   fen,
   depth = if (is.null(ms)) 10 else 60,
   ms = NULL,
-  moves = NULL
+  moves = NULL,
+  engine = NULL
 )
 }
 \arguments{
@@ -24,9 +25,14 @@ default is 10, or 60 when \code{ms} is given.}
 \item{moves}{The moves played since each position, so that the engine
 analyses the position after them and sees repetitions. Either a character
 vector with the moves of one position in each string, such as
-\code{"e2e4 e7e5"}, or a list of character vectors, such as
-\code{list(c("e2e4", "e7e5"))}. One position can be combined with several
-sequences of moves.}
+\code{"e2e4 e7e5"} or \code{"e4 e5"}, or a list of character vectors, such as
+\code{list(c("e2e4", "e7e5"))}. Moves can be written in UCI notation or in
+standard algebraic notation (SAN). One position can be combined with
+several sequences of moves.}
+
+\item{engine}{\code{NULL} for 'Rafflesia', or another engine from
+\code{\link[=uci_engine]{uci_engine()}}, such as 'Stockfish'. A path to the engine's program is
+also accepted.}
 }
 \value{
 A tibble with one row per position, in the order of \code{fen}:
@@ -67,6 +73,12 @@ A position without legal moves has \code{NA} as \code{move}, an empty \code{line
 Missing positions give a row of missing values. Positions that cannot be
 read, and positions with an illegal move in \code{moves}, do the same with one
 warning that names the rows.
+
+Another engine is started once for each call and gets the same positions
+and moves, after 'Rafflesia' has checked them. Its evaluations are on its
+own scale, so \code{cp} of two engines cannot be compared directly. Its results
+are the same on every computer only at a fixed depth and with one thread,
+the default of most engines.
 }
 \examples{
 analyse_positions(c(
@@ -80,6 +92,7 @@ rafflesia_games |>
 
 }
 \seealso{
-\code{\link[=evaluate_positions]{evaluate_positions()}} for an evaluation without search and
+\code{\link[=evaluate_positions]{evaluate_positions()}} for an evaluation without search,
+\code{\link[=to_san]{to_san()}} to write \code{line} in standard algebraic notation and
 \code{\link[=plot_position]{plot_position()}} to draw a position.
 }

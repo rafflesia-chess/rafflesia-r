@@ -4,14 +4,20 @@
 \alias{engine_version}
 \title{Version of the engine}
 \usage{
-engine_version()
+engine_version(engine = NULL)
+}
+\arguments{
+\item{engine}{\code{NULL} for 'Rafflesia', or another engine from
+\code{\link[=uci_engine]{uci_engine()}}.}
 }
 \value{
-A string, such as \code{"0.5.2"}.
+A string, such as \code{"0.5.2"} for 'Rafflesia' or
+\code{"Stockfish 19"} for another engine.
 }
 \description{
-Gives the release of 'Rafflesia' that is part of the package. Results can
-change from one release to the next, so report it with your analysis.
+Gives the release of 'Rafflesia' that is part of the package, or the name
+and version of another engine. Results can change from one release to the
+next, so report it with your analysis.
 }
 \examples{
 engine_version()

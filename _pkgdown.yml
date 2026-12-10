@@ -17,12 +17,26 @@ navbar:
       aria-label: Massimiliano Canzi's website
 
 reference:
+- title: Games
+  contents:
+  - read_pgn
+  - write_pgn
+- title: Moves and positions
+  contents:
+  - to_san
+  - legal_moves
+  - position_after
+- title: Openings
+  contents:
+  - opening_of
+  - openings
 - title: Analysing
   contents:
   - analyse_positions
   - evaluate_positions
-  - position_after
   - expected_score
+  - uci_engine
+  - engine_version
 - title: Drawing
   contents:
   - plot_position
@@ -35,5 +49,4 @@ reference:
   - rafflesia_games
 - title: Package
   contents:
-  - engine_version
   - rafflesia-package

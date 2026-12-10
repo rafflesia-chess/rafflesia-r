@@ -10,9 +10,11 @@
 #' <https://rafflesia-chess.github.io>.
 #'
 #' @param fen One position in Forsyth-Edwards Notation.
-#' @param arrows A character vector of moves to draw as arrows, such as
-#'   `"e2e4"`. They are not checked against the rules. Missing values are
-#'   left out.
+#' @param arrows A character vector of moves to draw as arrows. Moves in UCI
+#'   notation, such as `"e2e4"`, are not checked against the rules, so they
+#'   can show plans or threats of either side. Moves in standard algebraic
+#'   notation, such as `"e4"`, must be legal in the position. Missing values
+#'   are left out.
 #' @param flip If `TRUE`, the board is seen from Black's side.
 #' @param score White's expected score from [expected_score()], drawn as a
 #'   bar to the right of the board that is light from White's side up to the
@@ -42,7 +44,7 @@ plot_position <- function(fen, arrows = NULL, flip = FALSE, score = NULL) {
   if (!is.null(problem)) {
     rlang::abort(problem)
   }
-  arrows <- read_arrows(arrows)
+  arrows <- read_arrows(arrows, fen)
   board <- read_board(fen)
   upright <- if (flip) -1 else 1
   shapes <- board |>
@@ -161,7 +163,7 @@ shade_of <- function(x, y) {
 
 read_board <- function(fen) {
   letters_on <- fen |>
-    stringr::str_extract("\\S+") |>
+    fen_field(1) |>
     stringr::str_remove_all("/") |>
     stringr::str_replace_all("\\d", \(n) strrep(" ", as.integer(n))) |>
     stringr::str_split_1("")
@@ -174,20 +176,26 @@ read_board <- function(fen) {
 }
 
 side_to_move <- function(fen) {
-  dplyr::if_else(stringr::str_detect(fen, "^\\s*\\S+\\s+w"), "White", "Black")
+  dplyr::if_else(fen_field(fen, 2) == "w", "White", "Black")
 }
 
-read_arrows <- function(arrows, call = rlang::caller_env()) {
+read_arrows <- function(arrows, fen, call = rlang::caller_env()) {
   arrows <- if (is.null(arrows)) character() else as_vector(arrows, "arrows", call = call)
   arrows <- arrows[!is.na(arrows)]
-  wrong <- stringr::str_subset(arrows, "^([a-h][1-8]){2}[nbrq]?$", negate = TRUE)
+  uci <- dplyr::if_else(
+    stringr::str_detect(arrows, paste0("^", uci_pattern, "$")), arrows, suppressWarnings(to_uci(fen, arrows))
+  )
+  wrong <- arrows[is.na(uci) | stringr::str_detect(uci, " ")]
   if (length(wrong) > 0) {
     rlang::abort(
-      c("`arrows` must be moves such as \"e2e4\".", x = paste0("Not a move: ", toString(wrong, width = 80))),
+      c(
+        "`arrows` must be moves such as \"e2e4\", or legal moves such as \"e4\".",
+        x = paste0("Not a move: ", toString(wrong, width = 80))
+      ),
       call = call
     )
   }
-  place <- \(at, values) match(stringr::str_sub(arrows, at, at), values)
+  place <- \(at, values) match(stringr::str_sub(uci, at, at), values)
   tibble::tibble(
     move = arrows, x = place(1, letters), y = place(2, 1:8), x_end = place(3, letters), y_end = place(4, 1:8)
   )

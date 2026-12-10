@@ -4,20 +4,25 @@
 \name{rafflesia-package}
 \alias{rafflesia}
 \alias{rafflesia-package}
-\title{rafflesia: Analyse Chess Positions with the 'Rafflesia' Engine}
+\title{rafflesia: Read, Analyse and Draw Chess Games}
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-Evaluates many chess positions at once with 'Rafflesia', a small chess engine written in 'JavaScript' \url{https://github.com/rafflesia-chess/rafflesia}. Positions are given in Forsyth-Edwards Notation, for example as a column of a table, and the best move, the evaluation and the expected line of play are returned as a tibble with one row per position. The search goes to a fixed depth by default, so the same positions give the same results on every computer. The engine is part of the package and runs inside R through 'V8', without a separate chess program or a connection to the internet. Positions can be drawn with 'ggplot2', and so can the evaluation over a game. A table of games that the engine played against itself is included.
+Tools for chess games and positions in tidy tables. Games in Portable Game Notation ('PGN') are read and written with one row per position, moves are converted between standard algebraic notation and 'UCI' notation, legal moves are listed, and openings are named from the table of the 'Lichess' chess openings. Positions are analysed by 'Rafflesia', a small chess engine written in 'JavaScript' \url{https://github.com/rafflesia-chess/rafflesia} that is part of the package and runs inside R through 'V8', so no chess program has to be installed. Any engine that speaks the 'UCI' protocol, such as 'Stockfish', can be used instead. The search goes to a fixed depth by default, so the same positions give the same results on every computer. Positions and the evaluation over games are drawn with 'ggplot2'.
 }
 \details{
-\code{\link[=analyse_positions]{analyse_positions()}} searches positions for the best move and
+\code{\link[=read_pgn]{read_pgn()}} reads games into a table with one row per position, and
+\code{\link[=write_pgn]{write_pgn()}} writes them. \code{\link[=to_san]{to_san()}} and \code{\link[=to_uci]{to_uci()}} write moves in either
+notation, \code{\link[=legal_moves]{legal_moves()}} lists the moves of a position, \code{\link[=position_after]{position_after()}}
+plays moves, and \code{\link[=opening_of]{opening_of()}} names openings from \link{openings}.
+
+\code{\link[=analyse_positions]{analyse_positions()}} searches positions for the best move, with
+'Rafflesia' or another engine from \code{\link[=uci_engine]{uci_engine()}}, and
 \code{\link[=evaluate_positions]{evaluate_positions()}} judges them without search. \code{\link[=expected_score]{expected_score()}}
 turns evaluations into White's expected score. \code{\link[=plot_position]{plot_position()}} draws a
 position, and \code{\link[=geom_eval]{geom_eval()}}, \code{\link[=scale_y_eval]{scale_y_eval()}}, \code{\link[=scale_colour_side]{scale_colour_side()}} and
-\code{\link[=theme_rafflesia]{theme_rafflesia()}} draw games with ggplot2. \link{rafflesia_games} has
-positions to try them on, and \code{\link[=engine_version]{engine_version()}} names the release of the
-engine.
+\code{\link[=theme_rafflesia]{theme_rafflesia()}} draw games with ggplot2. \link{rafflesia_games} has games
+to try them on, and \code{\link[=engine_version]{engine_version()}} names the release of the engine.
 
 The engine is started when it is first needed and runs on one processor
 core. It is the file \code{js/rafflesia.js} of the package, an unchanged copy

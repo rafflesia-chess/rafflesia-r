@@ -1,15 +1,23 @@
 (() => {
   const engine = globalThis.rafflesia, CP = 0.7, HOMES = { 0: "q", 4: "kq", 7: "k", 56: "Q", 60: "KQ", 63: "K" };
+  const SAN = /^([KQRBN])?([a-h])?([1-8])?x?([a-h][1-8])(?:=?([QRBN]))?$/;
 
   const attempt = (work) => { try { return work(); } catch (e) { return { error: e.message }; } };
   const fields = (text) => text.trim().split(/\s+/).filter(Boolean);
   const square = (name) => (8 - name[1]) * 8 + "abcdefgh".indexOf(name[0]);
+  const mover = (board, move) => board[square(move)].toUpperCase();
+
+  /** The 64 squares from a8 to h1, each a piece letter or a space, and the other fields of a position. */
+  function read(fen) {
+    const [rows = "", side, rights = "-", passant = "-", half = 0, full = 1] = fields(fen);
+    const board = [...rows.replace(/\//g, "").replace(/\d/g, (n) => " ".repeat(n))];
+    if (board.length !== 64 || !/^[wb]$/.test(side)) throw new Error(`cannot read the position ${fen}`);
+    return { board, side, rights, passant, half, full };
+  }
 
   /** The position after some moves, made as written whether or not the rules allow them. */
   function after(fen, moves) {
-    let [rows, side, rights = "-", passant = "-", half = 0, full = 1] = fields(fen);
-    const board = [...rows.replace(/\//g, "").replace(/\d/g, (n) => " ".repeat(n))];
-    if (board.length !== 64 || !/^[wb]$/.test(side)) throw new Error(`cannot read the position ${fen}`);
+    let { board, side, rights, passant, half, full } = read(fen);
     for (const move of fields(moves)) {
       if (!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(move)) throw new Error(`cannot read the move ${move}`);
       if (board[square(move)] === " ") throw new Error(`no piece on ${move.slice(0, 2)} for ${move}`);
@@ -30,7 +38,7 @@
       full = +full + !white;
       side = white ? "b" : "w";
     }
-    rows = board.join("").match(/.{8}/g).map((row) => row.replace(/ +/g, (gap) => gap.length)).join("/");
+    const rows = board.join("").match(/.{8}/g).map((row) => row.replace(/ +/g, (gap) => gap.length)).join("/");
     return [rows, side, rights, passant, half, full].join(" ");
   }
 
@@ -40,18 +48,70 @@
     return "error" in Object(attempt(() => engine.evaluate(`${rows} ${side === "w" ? "b" : "w"} - -`)));
   }
 
+  /** The result of a position without legal moves: mate when the side to move is in check, a draw otherwise. */
+  const ended = (fen) => ({ ...(inCheck(fen) ? { mate: 0 } : { cp: 0 }), line: "", depth: 0, nodes: 0 });
+
+  /** The legal move, in UCI notation, that a move in UCI or standard algebraic notation stands for. */
+  function understood(board, token, legal) {
+    if (legal.includes(token)) return token;
+    const plain = token.replace(/[+#!?]+$/, "").replace(/0/g, "O");
+    const castle = { "O-O": 2, "O-O-O": -2 }[plain];
+    const [, piece = "P", file, rank, target, promotion = ""] = plain.match(SAN) ?? [];
+    const fits = legal.filter((m) => {
+      if (castle) return mover(board, m) === "K" && square(m.slice(2)) - square(m) === castle;
+      return mover(board, m) === piece && m.slice(2, 4) === target && (!file || m[0] === file) && (!rank || m[1] === rank) &&
+        (m[4] ?? "") === promotion.toLowerCase();
+    });
+    return fits.length === 1 ? fits[0] : undefined;
+  }
+
+  /** A legal move in standard algebraic notation, given the legal moves before it and after it. */
+  function written(board, move, legal, next, replies) {
+    const from = square(move), to = square(move.slice(2)), piece = mover(board, move), target = move.slice(2, 4);
+    let text;
+    if (piece === "K" && Math.abs(to - from) === 2) text = to > from ? "O-O" : "O-O-O";
+    else if (piece === "P") text = (move[0] === move[2] ? "" : `${move[0]}x`) + target + (move[4] ? `=${move[4].toUpperCase()}` : "");
+    else {
+      const rivals = legal.filter((m) => m !== move && m.slice(2, 4) === target && mover(board, m) === piece);
+      const byFile = rivals.some((m) => m[0] === move[0]), byRank = rivals.some((m) => m[1] === move[1]);
+      const which = !rivals.length ? "" : !byFile ? move[0] : !byRank ? move[1] : move.slice(0, 2);
+      text = piece + which + (board[to] === " " ? "" : "x") + target;
+    }
+    return text + (inCheck(next) ? (replies.length ? "+" : "#") : "");
+  }
+
+  /** Plays moves in UCI or standard algebraic notation by the rules, and gives each move in both notations, the
+   *  positions before the moves and after the last, and whether the last position has no legal moves. */
+  function line(fen, moves) {
+    let legal = engine.moves(fen);
+    const fens = [after(fen, "")], uci = [], san = [];
+    fields(moves).forEach((token, i) => {
+      const before = fens.at(-1), { board } = read(before), move = understood(board, token, legal);
+      if (!move) throw new Error(`Not a legal move: ${token}, half move ${i + 1}`);
+      const next = after(before, move), replies = engine.moves(next);
+      uci.push(move);
+      san.push(written(board, move, legal, next, replies));
+      fens.push(next);
+      legal = replies;
+    });
+    return { uci, san, fens, finished: !legal.length };
+  }
+
   globalThis.bridge = {
     after: (fen, moves) => attempt(() => ({ fen: after(fen, moves) })),
+    line: (fen, moves) => attempt(() => line(fen, moves)),
+    legal: (fen) => attempt(() => ({ moves: engine.moves(fen) })),
     version: () => engine.version,
     evaluate: (fen) => attempt(() => {
       const value = engine.evaluate(fen);
       return { cp: Math.round((fields(fen)[1] === "w" ? value : -value) * CP) || 0 };
     }),
     analyse: (fen, moves, depth, ms) => attempt(() => {
+      const played = line(fen, moves);
+      if (played.finished) return ended(played.fens.at(-1));
       engine.clear();
-      const found = engine.think(fen, { moves: fields(moves), depth, ms: ms || Infinity });
-      if (found) return { ...found, line: found.line.join(" ") };
-      return { ...(inCheck(after(fen, moves)) ? { mate: 0 } : { cp: 0 }), line: "", depth: 0, nodes: 0 };
+      const found = engine.think(fen, { moves: played.uci, depth, ms: ms || Infinity });
+      return { ...found, line: found.line.join(" ") };
     }),
   };
 })();

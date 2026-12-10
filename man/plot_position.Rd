@@ -9,9 +9,11 @@ plot_position(fen, arrows = NULL, flip = FALSE, score = NULL)
 \arguments{
 \item{fen}{One position in Forsyth-Edwards Notation.}
 
-\item{arrows}{A character vector of moves to draw as arrows, such as
-\code{"e2e4"}. They are not checked against the rules. Missing values are
-left out.}
+\item{arrows}{A character vector of moves to draw as arrows. Moves in UCI
+notation, such as \code{"e2e4"}, are not checked against the rules, so they
+can show plans or threats of either side. Moves in standard algebraic
+notation, such as \code{"e4"}, must be legal in the position. Missing values
+are left out.}
 
 \item{flip}{If \code{TRUE}, the board is seen from Black's side.}
 

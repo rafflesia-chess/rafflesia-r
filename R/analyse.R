@@ -21,6 +21,12 @@
 #' read, and positions with an illegal move in `moves`, do the same with one
 #' warning that names the rows.
 #'
+#' Another engine is started once for each call and gets the same positions
+#' and moves, after 'Rafflesia' has checked them. Its evaluations are on its
+#' own scale, so `cp` of two engines cannot be compared directly. Its results
+#' are the same on every computer only at a fixed depth and with one thread,
+#' the default of most engines.
+#'
 #' @param fen A character vector of positions in Forsyth-Edwards Notation.
 #'   The last two fields, which count moves, can be left out.
 #' @param depth The depth of the search in half moves, from 1 to 60. The
@@ -30,9 +36,13 @@
 #' @param moves The moves played since each position, so that the engine
 #'   analyses the position after them and sees repetitions. Either a character
 #'   vector with the moves of one position in each string, such as
-#'   `"e2e4 e7e5"`, or a list of character vectors, such as
-#'   `list(c("e2e4", "e7e5"))`. One position can be combined with several
-#'   sequences of moves.
+#'   `"e2e4 e7e5"` or `"e4 e5"`, or a list of character vectors, such as
+#'   `list(c("e2e4", "e7e5"))`. Moves can be written in UCI notation or in
+#'   standard algebraic notation (SAN). One position can be combined with
+#'   several sequences of moves.
+#' @param engine `NULL` for 'Rafflesia', or another engine from
+#'   [uci_engine()], such as 'Stockfish'. A path to the engine's program is
+#'   also accepted.
 #'
 #' @return A tibble with one row per position, in the order of `fen`:
 #' \describe{
@@ -51,7 +61,8 @@
 #'     sides, at most eight, starting with `move`.}
 #' }
 #'
-#' @seealso [evaluate_positions()] for an evaluation without search and
+#' @seealso [evaluate_positions()] for an evaluation without search,
+#'   [to_san()] to write `line` in standard algebraic notation and
 #'   [plot_position()] to draw a position.
 #'
 #' @examples
@@ -65,14 +76,21 @@
 #'   dplyr::mutate(analyse_positions(fen, depth = 4))
 #'
 #' @export
-analyse_positions <- function(fen, depth = if (is.null(ms)) 10 else 60, ms = NULL, moves = NULL) {
+analyse_positions <- function(fen, depth = if (is.null(ms)) 10 else 60, ms = NULL, moves = NULL, engine = NULL) {
   check_number(ms, Inf, optional = TRUE)
   check_number(depth, 60, whole = TRUE)
+  positions <- with_moves(fen, moves %||% "")
+  ask <- ask_engine
+  if (!is.null(engine)) {
+    session <- start_uci(engine)
+    on.exit(session$stop())
+    ask <- session$ask
+  }
   ask_each(
-    with_moves(fen, moves %||% ""), "analyse", depth, if (is.null(ms) || is.infinite(ms)) 0 else ms,
+    positions, "analyse", depth, if (is.null(ms) || is.infinite(ms)) 0 else ms,
+    ask = ask,
     as_row = \(found) {
-      line <- stringr::str_split_1(found$line, " ")
-      line <- line[line != ""]
+      line <- split_moves(found$line)
       tibble::tibble(
         move = line[1],
         cp = as.integer(found$cp %||% NA),
@@ -116,39 +134,10 @@ analyse_positions <- function(fen, depth = if (is.null(ms)) 10 else 60, ms = NUL
 #' @export
 evaluate_positions <- function(fen) {
   ask_each(
-    tibble::tibble(fen = as_vector(fen, "fen")), "evaluate",
+    with_moves(fen), "evaluate",
     as_row = \(found) tibble::tibble(cp_static = as.integer(found$cp)),
     missing = tibble::tibble(cp_static = NA_integer_)
   )
-}
-
-#' Play moves on chess positions
-#'
-#' Gives the position that results from each position and the moves played
-#' since. The moves are made as written, even when the rules do not allow
-#' them, so a game can be followed through a mistake in its record or on the
-#' board.
-#'
-#' @inheritParams analyse_positions
-#' @param moves The moves to play on each position, written as in
-#'   [analyse_positions()].
-#'
-#' @return A character vector with one position in Forsyth-Edwards Notation
-#'   for each position or sequence of moves. Missing values give `NA`, and
-#'   positions or moves that cannot be read, or moves from an empty square,
-#'   do the same with one warning that names the rows.
-#'
-#' @examples
-#' start <- "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
-#' position_after(start, c("e2e4", "e2e4 e7e5", "e2e4 e7e5 e1e3"))
-#'
-#' @export
-position_after <- function(fen, moves) {
-  ask_each(
-    with_moves(fen, moves), "after",
-    as_row = \(found) tibble::tibble(after = found$fen),
-    missing = tibble::tibble(after = NA_character_)
-  )$after
 }
 
 #' White's expected score
@@ -201,46 +190,4 @@ expected_score <- function(cp, mate = NULL, fen = NULL) {
   )
   # https://github.com/lichess-org/lila/pull/11148
   dplyr::coalesce(won, 1 / (1 + exp(-0.00368208 * given$cp)))
-}
-
-with_moves <- function(fen, moves, call = rlang::caller_env()) {
-  fen <- as_vector(fen, "fen", call = call)
-  moves <- as_moves(moves, call)
-  if (length(fen) != length(moves) && length(fen) != 1 && length(moves) != 1) {
-    rlang::abort(c(
-      "`moves` must have one element for each position.",
-      x = paste0("There are ", length(fen), " positions and ", length(moves), " sequences of moves."),
-      i = "Write the moves of one position in one string, such as \"e2e4 e7e5\"."
-    ), call = call)
-  }
-  tibble::tibble(fen = fen, moves = moves)
-}
-
-ask_each <- function(positions, order, ..., as_row, missing) {
-  distinct <- vctrs::vec_unique(positions)
-  each <- vctrs::vec_match(positions, distinct)
-  found <- purrr::pmap(
-    unname(as.list(distinct)),
-    \(...) if (!anyNA(c(...))) ask_engine(order, ...),
-    ...,
-    .progress = "Going through positions"
-  )
-  warn_unread(purrr::map_chr(found, \(x) x$error %||% NA)[each])
-  rows <- found |>
-    purrr::map(\(x) if (is.null(x) || !is.null(x$error)) missing else as_row(x)) |>
-    purrr::list_rbind(ptype = missing[0, ])
-  dplyr::bind_cols(positions["fen"], vctrs::vec_slice(rows, each))
-}
-
-warn_unread <- function(errors, shown = 5) {
-  unread <- which(!is.na(errors))
-  if (length(unread) == 0) {
-    return(invisible())
-  }
-  rows <- utils::head(unread, shown)
-  rlang::warn(c(
-    paste0(length(unread), " of ", length(errors), " positions could not be read and are `NA` in the result."),
-    rlang::set_names(paste0("Row ", rows, ": ", stringr::str_trunc(errors[rows], 120)), "x"),
-    if (length(unread) > shown) c(i = paste0("The other rows are ", toString(unread[-seq_len(shown)], width = 200), "."))
-  ))
 }

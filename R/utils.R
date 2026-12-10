@@ -20,7 +20,15 @@ fen_field <- function(fen, first, last = first) {
   stringr::word(stringr::str_squish(fen), first, last)
 }
 
+position_key <- function(fen) {
+  fen_field(fen, 1, 3)
+}
+
 uci_pattern <- "[a-h][1-8][a-h][1-8][nbrq]?"
+
+is_uci <- function(moves) {
+  stringr::str_detect(moves, paste0("^", uci_pattern, "$"))
+}
 
 split_moves <- function(text) {
   moves <- stringr::str_split_1(stringr::str_squish(dplyr::coalesce(text, "")), " ")
@@ -36,6 +44,50 @@ check_number <- function(x, most, least = 1, whole = FALSE, optional = FALSE, ar
     range <- if (is.finite(most)) paste("from", least, "to", most) else paste("of at least", least)
     rlang::abort(paste0("`", arg, "` must be one ", if (whole) "whole ", "number ", range, "."), call = call)
   }
+}
+
+check_bool <- function(x, arg = rlang::caller_arg(x), call = rlang::caller_env()) {
+  if (!rlang::is_bool(x)) {
+    rlang::abort(paste0("`", arg, "` must be `TRUE` or `FALSE`."), call = call)
+  }
+}
+
+check_columns <- function(data, columns, call = rlang::caller_env()) {
+  if (!is.data.frame(data) || !all(columns %in% names(data))) {
+    rlang::abort(paste0("`data` must be a data frame with the columns ", in_words(columns), "."), call = call)
+  }
+}
+
+in_words <- function(words, and = "and") {
+  named <- paste0("`", words, "`")
+  if (length(named) == 1) {
+    return(named)
+  }
+  paste(c(toString(utils::head(named, -1)), utils::tail(named, 1)), collapse = paste0(" ", and, " "))
+}
+
+read_per_position <- function(values, positions, fits, arg, what, call = rlang::caller_env()) {
+  if (is.null(values)) {
+    return(rep(NA, positions))
+  }
+  if (length(values) != positions || !fits(values)) {
+    rlang::abort(paste0("`", arg, "` must be ", what, if (positions > 1) " for each position", "."), call = call)
+  }
+  values
+}
+
+check_file <- function(file, call = rlang::caller_env()) {
+  if (!is_text(file)) {
+    rlang::abort("`file` must be the path of the file to write, given as a string.", call = call)
+  }
+}
+
+is_dark <- function(colour) {
+  colSums(grDevices::col2rgb(colour) * c(0.299, 0.587, 0.114)) < 128
+}
+
+is_text <- function(x) {
+  rlang::is_string(x) && !is.na(x)
 }
 
 what_is <- function(x) {

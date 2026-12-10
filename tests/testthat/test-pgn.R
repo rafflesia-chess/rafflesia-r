@@ -64,6 +64,7 @@ test_that("tags, comments, clocks and variations are read", {
   expect_equal(first$round[1], "-")
   expect_equal(first$clock, c(180, 179.5, rep(NA, 6)))
   expect_equal(first$comment, c(NA, "(a {comment)", NA, NA, NA, NA, "Checkmate", NA))
+  expect_equal(first$mark_pgn, c(NA, NA, "?!", "?!", NA, "??", NA, NA))
   expect_named(games, c("game", "event", "site", "date", "round", "white", "black", "result", "white_elo", "black_elo", "utc_date", "eco", position_columns))
   second <- dplyr::filter(games, game == 2)
   expect_equal(second$fen[1], "4k3/8/8/8/8/8/8/R3K3 b Q - 3 40")
@@ -105,11 +106,21 @@ test_that("games are written with tags, numbers and notes", {
   lines <- readLines(file)
   expect_equal(lines[1:7], c("[Event \"?\"]", "[Site \"?\"]", "[Date \"????.??.??\"]", "[Round \"?\"]", "[White \"?\"]", "[Black \"?\"]", "[Result \"0-1\"]"))
   expect_equal(lines[8:11], c("[Opening \"Ruy Lopez\"]", "[DepthWhite \"3\"]", "[DepthBlack \"6\"]", "[WhiteElo \"2000\"]"))
-  expect_true(all(nchar(lines) <= 80))
+  expect_true(all(nchar(lines) <= 79))
+  expect_no_match(lines, "\\[%\\w+$|^[^\\[]*\\]|\u00a0")
   movetext <- paste(lines, collapse = " ")
   expect_match(movetext, "1. e4 { [%clk 0:01:00.25] } 1... e5 { a note [%clk 0:01:00.25] } 2. Nf3", fixed = TRUE)
   expect_no_match(movetext, "Cp|ECO \"C65\"\\]\\s*\\[Eco")
   expect_match(movetext, "[ECO \"C65\"]", fixed = TRUE)
+})
+
+test_that("marks of moves are read in both notations and written as glyphs", {
+  games <- read_pgn(local_pgn("1. e4! e5 $2 2. Nf3 $146 Nc6!? (2... d6?? 3. d4 $3) 3. Bb5 $1 $14 *"))
+  expect_equal(games$mark_pgn, c("!", "?", NA, "!?", "!", NA))
+  file <- local_pgn()
+  write_pgn(games, file)
+  expect_equal(readLines(file)[9], "1. e4 $1 1... e5 $2 2. Nf3 Nc6 $5 3. Bb5 $1 *")
+  expect_identical(read_pgn(file), games)
 })
 
 test_that("games from other positions get their position, and illegal games are left out", {

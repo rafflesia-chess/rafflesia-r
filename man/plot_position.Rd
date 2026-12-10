@@ -4,7 +4,16 @@
 \alias{plot_position}
 \title{Draw a chess position}
 \usage{
-plot_position(fen, arrows = NULL, flip = FALSE, score = NULL)
+plot_position(
+  fen,
+  arrows = NULL,
+  flip = FALSE,
+  score = NULL,
+  white = NULL,
+  black = NULL,
+  last = NULL,
+  mark = NULL
+)
 }
 \arguments{
 \item{fen}{One position in Forsyth-Edwards Notation.}
@@ -23,17 +32,30 @@ White's side up to the score and dark above it, with the score written
 below in the colour of the theme's text, which
 \code{theme(geom = element_geom(ink = ))} changes for dark backgrounds. \code{NULL},
 the default, draws no bar.}
+
+\item{white, black}{The names of the players, written below and above the
+board from White's side, such as \code{"Gukesh D (2710)"}. \code{NULL}, the
+default, writes no name.}
+
+\item{last}{The move that led to the position, in UCI notation, such as
+\code{"e2e4"}, whose two squares are shaded. \code{NULL}, the default, shades none.}
+
+\item{mark}{The mark of \code{last}: \code{"!!"}, \code{"!"}, \code{"!?"}, \code{"?!"}, \code{"?"} or
+\code{"??"}, drawn in a circle on the corner of the square the piece moved
+to, as from \code{\link[=judge_moves]{judge_moves()}} or \code{mark_pgn} from \code{\link[=read_pgn]{read_pgn()}}. Good marks
+are green and bad ones warm. \code{NULL} or \code{NA} draws no mark.}
 }
 \value{
 A ggplot object, which can be changed with \code{+}.
 }
 \description{
-Draws the board and the pieces with ggplot2, with arrows for moves and an
-evaluation bar if wanted. Drawing needs ggplot2 4.0.0 or later.
+Draws the board and the pieces with ggplot2, with arrows for moves, the
+last move and its mark, an evaluation bar and the names of the players if
+wanted. Drawing needs ggplot2 4.0.0 or later.
 }
 \details{
 The plot has alt text for screen readers that lists the pieces, the side
-to move, the arrows and the expected score of the bar. It can be changed
+to move, the last move, the arrows and the expected score of the bar. It can be changed
 with \code{\link[ggplot2:labs]{ggplot2::labs()}}. The pieces were drawn for this package, and the
 board has the colours and proportions of the one on the engine's page,
 \url{https://rafflesia-chess.github.io}.
@@ -45,5 +67,7 @@ plot_position(fen)
 
 best <- analyse_positions(fen, depth = 6)
 plot_position(fen, arrows = best$move, score = expected_score(best$cp, best$mate, fen))
+
+plot_position(fen, last = "b8c6", mark = "!", white = "Gukesh D", black = "Sindarov, Javokhir")
 \dontshow{\}) # examplesIf}
 }

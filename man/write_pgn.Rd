@@ -10,8 +10,10 @@ write_pgn(data, file)
 \item{data}{A data frame with one row for each position, in the order of
 play, and the columns \code{game}, \code{fen} and \code{played}, the move played in
 each position in UCI or standard algebraic notation, with \code{NA} at the end
-of the game. Columns \code{comment}, \code{clock}, \code{cp_pgn} and \code{mate_pgn}, as
-from \code{\link[=read_pgn]{read_pgn()}}, are written as comments on the moves.}
+of the game. Columns \code{mark_pgn}, \code{comment}, \code{clock}, \code{cp_pgn} and
+\code{mate_pgn}, as from \code{\link[=read_pgn]{read_pgn()}}, are written with the moves: the marks as
+the glyphs \verb{$1} to \verb{$6} of the PGN standard, the rest as comments. Marks
+from \code{\link[=judge_moves]{judge_moves()}} are written with \code{dplyr::mutate(mark_pgn = mark)}.}
 
 \item{file}{The path of the file to write.}
 }

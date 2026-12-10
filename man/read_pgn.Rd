@@ -26,6 +26,9 @@ starting at 0.}
 \item{played}{The move played in the position, in UCI notation, or \code{NA}
 at the end of the game.}
 \item{san}{The same move in standard algebraic notation.}
+\item{mark_pgn}{The mark of the move: \code{"!!"}, \code{"!"}, \code{"!?"}, \code{"?!"},
+\code{"?"} or \code{"??"}, written after the move or as the glyphs \verb{$1} to \verb{$6}
+of the PGN standard, or \code{NA}.}
 \item{comment}{The comment on the move, without the clock and the
 evaluation.}
 \item{clock}{The time left on the clock of the side that played the
@@ -53,8 +56,8 @@ position at its end, as in \link{rafflesia_games}, so the positions can go
 straight into \code{\link[=analyse_positions]{analyse_positions()}}. The moves are played by the rules
 from the standard starting position, or from the tag \code{FEN} when a game has
 one. Only the moves of the game itself are read: variations in brackets,
-annotation glyphs such as \verb{$1} or \verb{!?} and comments before the first move
-are left out.
+comments before the first move and annotation glyphs other than the six
+marks of moves are left out.
 
 A game with a move that is not legal gives one row of missing values, with
 one warning that names the games. Files can be in UTF-8 or in Latin-1, the

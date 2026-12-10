@@ -11,9 +11,13 @@ best <- analyse_positions(fen)
 save_figure(plot_position(fen, arrows = best$move, score = expected_score(best$cp, best$mate, fen)), "position.png", width = 5, height = 5)
 
 readme <- readLines("README.md")
-opening <- which(readme == "```r" & seq_along(readme) > which(readme == "## Draw games"))[1]
-closing <- which(readme == "```" & seq_along(readme) > opening)[1]
-games <- eval(parse(text = readme[(opening + 1):(closing - 1)]))
+readme_code <- function(heading) {
+  opening <- which(readme == "```r" & seq_along(readme) > which(readme == heading))[1]
+  closing <- which(readme == "```" & seq_along(readme) > opening)[1]
+  parse(text = readme[(opening + 1):(closing - 1)])
+}
+
+games <- eval(readme_code("## Draw games"))
 save_figure(
   games + theme_rafflesia() + ggplot2::theme(
     panel.background = ggplot2::element_blank(),
@@ -21,3 +25,7 @@ save_figure(
   ),
   "games.png", width = 7, height = 4.5
 )
+
+site_floor <- "#0b110e"
+animate_game <- function(...) rafflesia::animate_game(..., background = site_floor)
+withr::with_dir("man/figures", eval(readme_code("## Animate a game")))

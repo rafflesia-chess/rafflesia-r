@@ -2,7 +2,7 @@ test_that("each opening is named by its own position", {
   expect_equal(dim(openings), c(3865, 5))
   expect_false(anyNA(openings))
   found <- opening_of(openings$fen)
-  key <- fen_field(openings$fen, 1, 3)
+  key <- position_key(openings$fen)
   twice <- duplicated(key) | duplicated(key, fromLast = TRUE)
   expect_equal(found$opening[!twice], openings$opening[!twice])
   expect_equal(to_uci(start_fen, openings$san), openings$uci)

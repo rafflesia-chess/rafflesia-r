@@ -35,6 +35,6 @@
 #'
 #' @export
 opening_of <- function(fen) {
-  found <- match(fen_field(as_vector(fen, "fen"), 1, 3), fen_field(rafflesia::openings$fen, 1, 3))
+  found <- match(position_key(as_vector(fen, "fen")), position_key(rafflesia::openings$fen))
   tibble::tibble(eco = rafflesia::openings$eco[found], opening = rafflesia::openings$opening[found])
 }

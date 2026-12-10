@@ -22,7 +22,7 @@
 #'
 #' @export
 uci_engine <- function(command, args = character(), options = list()) {
-  if (!rlang::is_string(command) || is.na(command) || command == "") {
+  if (!is_text(command) || command == "") {
     rlang::abort("`command` must be the path to the engine's program, given as a string.")
   }
   single <- \(value) rlang::is_scalar_atomic(value) && !is.na(value)
@@ -110,11 +110,10 @@ read_info <- function(said, side) {
     return(list(error = "The engine gave no evaluation."))
   }
   field <- \(name) as.numeric(stringr::str_match(scored, paste0("\\b", name, " (-?\\d+)"))[, 2])
-  towards_white <- if (side == "White") 1 else -1
   line <- stringr::str_match(scored, paste0("\\bpv ((?:", uci_pattern, "\\s*)+)"))[, 2]
   list(
-    cp = towards_white * field("score cp"),
-    mate = towards_white * field("score mate"),
+    cp = towards_white(side) * field("score cp"),
+    mate = towards_white(side) * field("score mate"),
     depth = field("depth"),
     nodes = field("nodes"),
     line = paste(utils::head(split_moves(line), 8), collapse = " ")

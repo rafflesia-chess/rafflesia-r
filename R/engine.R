@@ -12,6 +12,14 @@ ask_engine <- function(order, ...) {
   engine_env$context$call(paste0("bridge.", order), ...)
 }
 
+ask_strictly <- function(order, ..., call = rlang::caller_env()) {
+  found <- ask_engine(order, ...)
+  if (!is.null(found$error)) {
+    rlang::abort(found$error, call = call)
+  }
+  found
+}
+
 with_moves <- function(fen, moves = NULL, call = rlang::caller_env()) {
   fen <- as_vector(fen, "fen", call = call)
   if (is.null(moves)) {

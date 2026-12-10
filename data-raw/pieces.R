@@ -11,12 +11,14 @@ curve <- function(from, values) {
 }
 
 outline <- function(d) {
-  steps <- str_match_all(d, "([MLC])([^MLCZ]+)")[[1]]
-  values <- str_split(steps[, 3], " ") |> map(as.numeric)
-  points <- reduce2(steps[, 2], values, \(done, letter, value) {
-    rbind(done, if (letter == "C") curve(done[nrow(done), ], value) else value)
-  }, .init = NULL)
-  list(list(x = points[, 1] / 100, y = 1 - points[, 2] / 100))
+  str_extract_all(d, "M[^M]+")[[1]] |> map(\(subpath) {
+    steps <- str_match_all(subpath, "([MLC])([^MLCZ]+)")[[1]]
+    values <- str_split(steps[, 3], " ") |> map(as.numeric)
+    points <- reduce2(steps[, 2], values, \(done, letter, value) {
+      rbind(done, if (letter == "C") curve(done[nrow(done), ], value) else value)
+    }, .init = NULL)
+    list(x = points[, 1] / 100, y = 1 - points[, 2] / 100)
+  })
 }
 
 rim_width <- 0.026
@@ -24,10 +26,14 @@ rim_width <- 0.026
 grow <- \(shape, by) polyclip::polyoffset(shape, by, jointype = "round", eps = 1e-6, arctol = 5e-4)
 
 with_rim <- function(shapes, parts) {
-  inside <- map(shapes[parts == "body"], grow, by = -rim_width / 2)
-  bodies <- map2(shapes[parts == "body"], inside, \(shape, body) list(rim = grow(shape, rim_width / 2), body = body))
-  marks <- map(shapes[parts != "body"], polyclip::polyclip, B = last(inside), op = "intersection", eps = 1e-6)
-  c(list_flatten(bodies), set_names(marks, parts[parts != "body"]))
+  split(seq_along(shapes), cumsum(parts == "body")) |>
+    map(\(i) {
+      inside <- grow(shapes[[i[1]]], -rim_width / 2)
+      marks <- map(shapes[i[-1]], polyclip::polyclip, B = inside, op = "intersection", eps = 1e-6)
+      c(list(rim = grow(shapes[[i[1]]], rim_width / 2), body = inside), set_names(marks, parts[i[-1]]))
+    }) |>
+    unname() |>
+    list_flatten()
 }
 
 pieces <- xml2::read_xml("data-raw/pieces.svg") |>

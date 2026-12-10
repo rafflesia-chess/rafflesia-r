@@ -7,10 +7,12 @@
 #' [analyse_positions()] searches positions for the best move, with
 #' 'Rafflesia' or another engine from [uci_engine()], and
 #' [evaluate_positions()] judges them without search. [expected_score()]
-#' turns evaluations into White's expected score. [plot_position()] draws a
-#' position, and [geom_eval()], [scale_y_eval()], [scale_colour_side()] and
-#' [theme_rafflesia()] draw games with ggplot2. [rafflesia_games] has games
-#' to try them on, and [engine_version()] names the release of the engine.
+#' turns evaluations into White's expected score, and [judge_moves()] marks
+#' the moves that lose some of it. [plot_position()] draws a
+#' position, [animate_game()] writes a game as a GIF, and [geom_eval()],
+#' [scale_y_eval()], [scale_colour_side()] and [theme_rafflesia()] draw games
+#' with ggplot2. [rafflesia_games] has games to try them on, and
+#' [engine_version()] names the release of the engine.
 #'
 #' The engine is started when it is first needed and runs on one processor
 #' core. It is the file `js/rafflesia.js` of the package, an unchanged copy
@@ -21,8 +23,8 @@
 "_PACKAGE"
 
 utils::globalVariables(c(
-  "across", "clock", "colour", "column", "comment", "cp", "fen", "fill", "game", "group", "hjust", "kind", "label",
-  "layer", "letter", "level", "line", "mate", "move", "moves", "name", "part", "piece", "pieces", "played", "shape",
-  "side", "square", "token", "up", "value", "vjust", "x", "x_end", "x_shape", "xmax", "xmin", "y", "y_end", "y_shape",
-  "ymax", "ymin"
+  "across", "clock", "colour", "column", "comment", "cp", "fen", "fill", "frame", "game", "group", "hjust", "id",
+  "kind", "label", "landed", "layer", "least", "letter", "level", "line", "mark", "mark_pgn", "mate", "move", "moves",
+  "moving", "name", "order", "part", "piece", "pieces", "played", "score", "shape", "side", "square", "token", "up",
+  "value", "vjust", "x", "x_end", "x_shape", "x_to", "xmax", "xmin", "y", "y_end", "y_shape", "y_to", "ymax", "ymin"
 ))

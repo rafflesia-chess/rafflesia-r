@@ -10,8 +10,8 @@
 #' straight into [analyse_positions()]. The moves are played by the rules
 #' from the standard starting position, or from the tag `FEN` when a game has
 #' one. Only the moves of the game itself are read: variations in brackets,
-#' annotation glyphs such as `$1` or `!?` and comments before the first move
-#' are left out.
+#' comments before the first move and annotation glyphs other than the six
+#' marks of moves are left out.
 #'
 #' A game with a move that is not legal gives one row of missing values, with
 #' one warning that names the games. Files can be in UTF-8 or in Latin-1, the
@@ -35,6 +35,9 @@
 #'   \item{played}{The move played in the position, in UCI notation, or `NA`
 #'     at the end of the game.}
 #'   \item{san}{The same move in standard algebraic notation.}
+#'   \item{mark_pgn}{The mark of the move: `"!!"`, `"!"`, `"!?"`, `"?!"`,
+#'     `"?"` or `"??"`, written after the move or as the glyphs `$1` to `$6`
+#'     of the PGN standard, or `NA`.}
 #'   \item{comment}{The comment on the move, without the clock and the
 #'     evaluation.}
 #'   \item{clock}{The time left on the clock of the side that played the
@@ -102,6 +105,15 @@ read_pgn <- function(file) {
     comment = dplyr::na_if(stringr::str_squish(stringr::str_remove_all(notes$text, "\\[%(clk|eval)[^\\]]*\\]")), ""),
     clock = as.vector(matrix(as.numeric(clock), ncol = 3) %*% c(3600, 60, 1))
   )
+  marks <- moves |>
+    dplyr::filter(kind != "comment", move > 0) |>
+    dplyr::mutate(mark_pgn = dplyr::coalesce(
+      mark_field(stringr::str_extract(token, "[!?]+$"), "mark"),
+      mark_field(as.integer(stringr::str_match(token, "^\\$(\\d+)$")[, 2]), "mark", by = "nag")
+    )) |>
+    dplyr::filter(!is.na(mark_pgn)) |>
+    dplyr::distinct(game, move, .keep_all = TRUE) |>
+    dplyr::transmute(game, ply = move - 1L, mark_pgn)
   evaluation <- stringr::str_match(notes$text, "\\[%eval\\s+(#)?([+-]?\\d+(?:\\.\\d*)?)(?:,\\d+)?\\]")
   mates <- !is.na(evaluation[, 2])
   evaluations <- tibble::tibble(
@@ -117,8 +129,9 @@ read_pgn <- function(file) {
     played = as.character(unlist(purrr::map(replayed$uci, \(m) c(m, NA)))),
     san = as.character(unlist(purrr::map(replayed$san, \(m) c(m, NA))))
   ) |>
+    dplyr::left_join(marks, c("game", "ply")) |>
     dplyr::left_join(comments, c("game", "ply")) |>
-    dplyr::mutate(dplyr::across(c(comment, clock), \(x) dplyr::if_else(is.na(played), NA, x))) |>
+    dplyr::mutate(dplyr::across(c(mark_pgn, comment, clock), \(x) dplyr::if_else(is.na(played), NA, x))) |>
     dplyr::left_join(evaluations, c("game", "ply"))
   ended <- dplyr::filter(moves, kind == "result") |>
     dplyr::distinct(game, .keep_all = TRUE)
@@ -194,8 +207,10 @@ read_tags <- function(tags, games, ended) {
 #' @param data A data frame with one row for each position, in the order of
 #'   play, and the columns `game`, `fen` and `played`, the move played in
 #'   each position in UCI or standard algebraic notation, with `NA` at the end
-#'   of the game. Columns `comment`, `clock`, `cp_pgn` and `mate_pgn`, as
-#'   from [read_pgn()], are written as comments on the moves.
+#'   of the game. Columns `mark_pgn`, `comment`, `clock`, `cp_pgn` and
+#'   `mate_pgn`, as from [read_pgn()], are written with the moves: the marks as
+#'   the glyphs `$1` to `$6` of the PGN standard, the rest as comments. Marks
+#'   from [judge_moves()] are written with `dplyr::mutate(mark_pgn = mark)`.
 #' @param file The path of the file to write.
 #'
 #' @return `data`, invisibly.
@@ -210,21 +225,17 @@ read_tags <- function(tags, games, ended) {
 #'
 #' @export
 write_pgn <- function(data, file) {
-  if (!is.data.frame(data) || !all(c("game", "fen", "played") %in% names(data))) {
-    rlang::abort("`data` must be a data frame with the columns `game`, `fen` and `played`.")
-  }
-  if (!rlang::is_string(file) || is.na(file)) {
-    rlang::abort("`file` must be the path of the file to write, given as a string.")
-  }
+  check_columns(data, c("game", "fen", "played"))
+  check_file(file)
   data <- tibble::as_tibble(data)
   given <- \(column) data[[column]] %||% rep(NA, nrow(data))
   moves <- tibble::tibble(
-    game = data$game, played = data$played, comment = given("comment"), clock = given("clock"),
-    cp = given("cp_pgn"), mate = given("mate_pgn")
+    game = data$game, played = data$played, mark = given("mark_pgn"), comment = given("comment"),
+    clock = given("clock"), cp = given("cp_pgn"), mate = given("mate_pgn")
   ) |>
     dplyr::mutate(dplyr::across(c(cp, mate), dplyr::lead), .by = game) |>
     dplyr::filter(!is.na(played)) |>
-    dplyr::mutate(note = write_note(comment, clock, cp, mate), .keep = "none", .by = game)
+    dplyr::mutate(note = write_note(mark, comment, clock, cp, mate), .keep = "none", .by = game)
   games <- data |>
     dplyr::summarise(fen = dplyr::first(fen), moves = paste(stats::na.omit(played), collapse = " "), .by = game)
   replayed <- play_games(games[c("fen", "moves")], outcome = "are left out")
@@ -256,7 +267,8 @@ write_pgn <- function(data, file) {
       c(
         paste0("[", names(values), " \"", stringr::str_replace_all(values, "([\\\\\"])", "\\\\\\1"), "\"]"),
         "",
-        stringr::str_wrap(write_movetext(fens, san, note, tags$result[i]), width = 80, whitespace_only = TRUE) |>
+        stringr::str_wrap(write_movetext(fens, san, note, tags$result[i]), width = 79, whitespace_only = TRUE) |>
+          stringr::str_replace_all("(\\[%\\w+)\u00a0", "\\1 ") |>
           stringr::str_split_1("\n"),
         ""
       )
@@ -268,19 +280,23 @@ write_pgn <- function(data, file) {
   invisible(data)
 }
 
-write_note <- function(comment, clock, cp, mate) {
+write_note <- function(mark, comment, clock, cp, mate) {
+  nag <- mark_field(mark, "nag")
   clock <- as.numeric(clock)
   whole <- floor(clock)
   time <- sprintf(
     "%d:%02d:%02d%s", whole %/% 3600, whole %% 3600 %/% 60, whole %% 60,
     stringr::str_remove_all(sprintf("%.3f", clock - whole), "^0|\\.?0+$")
   )
-  command <- \(name, value) dplyr::if_else(is.na(value), "", paste0("[%", name, " ", value, "]"))
+  command <- \(name, value) dplyr::if_else(is.na(value), "", paste0("[%", name, "\u00a0", value, "]"))
   evaluation <- dplyr::case_when(!is.na(mate) ~ paste0("#", mate), !is.na(cp) ~ as.character(cp / 100))
-  note <- stringr::str_squish(paste(
-    dplyr::coalesce(as.character(comment), ""), command("eval", evaluation), command("clk", dplyr::if_else(is.na(clock), NA, time))
-  ))
-  dplyr::if_else(note == "", "", paste0(" { ", note, " }"))
+  note <- paste(
+    stringr::str_squish(dplyr::coalesce(as.character(comment), "")), command("eval", evaluation),
+    command("clk", dplyr::if_else(is.na(clock), NA, time))
+  ) |>
+    stringr::str_replace_all(" {2,}", " ") |>
+    trimws(whitespace = " ")
+  paste0(dplyr::if_else(is.na(nag), "", paste0(" $", nag)), dplyr::if_else(note == "", "", paste0(" { ", note, " }")))
 }
 
 write_movetext <- function(fens, san, note, result) {
@@ -300,7 +316,7 @@ results <- c("1-0", "1/2-1/2", "0-1")
 
 seven_tags <- c(event = "?", site = "?", date = "????.??.??", round = "?", white = "?", black = "?", result = "*")
 
-position_columns <- c("ply", "fen", "played", "san", "comment", "clock", "cp_pgn", "mate_pgn")
+position_columns <- c("ply", "fen", "played", "san", "mark_pgn", "comment", "clock", "cp_pgn", "mate_pgn")
 
 tag_acronyms <- c("eco", "fen", "utc")
 

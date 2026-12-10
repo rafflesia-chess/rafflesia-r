@@ -16,7 +16,8 @@ Description: Tools for chess games and positions in tidy tables. Games in
     installed. Any engine that speaks the 'UCI' protocol, such as
     'Stockfish', can be used instead. The search goes to a fixed depth by
     default, so the same positions give the same results on every computer.
-    Positions and the evaluation over games are drawn with 'ggplot2'.
+    Positions and the evaluation over games are drawn with 'ggplot2', and
+    games are animated as GIFs with 'gifski'.
 License: MIT + file LICENSE
 URL: https://github.com/rafflesia-chess/rafflesia-r, https://rafflesia-chess.github.io/rafflesia-r/
 BugReports: https://github.com/rafflesia-chess/rafflesia-r/issues
@@ -25,6 +26,8 @@ Language: en-GB
 Depends: R (>= 4.1.0)
 Imports:
     dplyr (>= 1.1.0),
+    grDevices,
+    grid,
     purrr (>= 1.0.0),
     rlang (>= 1.1.0),
     stringr (>= 1.5.0),
@@ -34,6 +37,7 @@ Imports:
     vctrs
 Suggests:
     ggplot2 (>= 4.0.0),
+    gifski,
     processx (>= 3.8.0),
     testthat (>= 3.1.5),
     tidyr,

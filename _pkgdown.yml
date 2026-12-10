@@ -35,11 +35,13 @@ reference:
   - analyse_positions
   - evaluate_positions
   - expected_score
+  - judge_moves
   - uci_engine
   - engine_version
 - title: Drawing
   contents:
   - plot_position
+  - animate_game
   - geom_eval
   - scale_y_eval
   - scale_colour_side

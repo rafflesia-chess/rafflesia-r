@@ -11,7 +11,7 @@ rafflesia_games
 
 ## Format
 
-A tibble with 3,106 rows and 8 columns. Each row is a position, and the
+A tibble with 3,106 rows and 9 columns. Each row is a position, and the
 last row of a game is its final position.
 
 - game:
@@ -43,6 +43,10 @@ last row of a game is its final position.
   The move played in the position, such as `"e2e4"`, or `NA` in the
   final position.
 
+- san:
+
+  The same move in standard algebraic notation, such as `"e4"`.
+
 - result:
 
   The result of the game, a factor with the levels `"1-0"` (White won),
@@ -51,7 +55,8 @@ last row of a game is its final position.
 ## Source
 
 Made by the script `data-raw/rafflesia_games.R` on
-<https://github.com/rafflesia-chess/rafflesia-r>.
+<https://github.com/rafflesia-chess/rafflesia-r>, which also writes the
+games in PGN to the file `extdata/rafflesia_games.pgn` of the package.
 
 ## Details
 

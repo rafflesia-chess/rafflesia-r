@@ -10,7 +10,8 @@ analyse_positions(
   fen,
   depth = if (is.null(ms)) 10 else 60,
   ms = NULL,
-  moves = NULL
+  moves = NULL,
+  engine = NULL
 )
 ```
 
@@ -35,9 +36,17 @@ analyse_positions(
 
   The moves played since each position, so that the engine analyses the
   position after them and sees repetitions. Either a character vector
-  with the moves of one position in each string, such as `"e2e4 e7e5"`,
-  or a list of character vectors, such as `list(c("e2e4", "e7e5"))`. One
-  position can be combined with several sequences of moves.
+  with the moves of one position in each string, such as `"e2e4 e7e5"`
+  or `"e4 e5"`, or a list of character vectors, such as
+  `list(c("e2e4", "e7e5"))`. Moves can be written in UCI notation or in
+  standard algebraic notation (SAN). One position can be combined with
+  several sequences of moves.
+
+- engine:
+
+  `NULL` for 'Rafflesia', or another engine from
+  [`uci_engine()`](https://rafflesia-chess.github.io/rafflesia-r/reference/uci_engine.md),
+  such as 'Stockfish'. A path to the engine's program is also accepted.
 
 ## Value
 
@@ -96,10 +105,18 @@ Missing positions give a row of missing values. Positions that cannot be
 read, and positions with an illegal move in `moves`, do the same with
 one warning that names the rows.
 
+Another engine is started once for each call and gets the same positions
+and moves, after 'Rafflesia' has checked them. Its evaluations are on
+its own scale, so `cp` of two engines cannot be compared directly. Its
+results are the same on every computer only at a fixed depth and with
+one thread, the default of most engines.
+
 ## See also
 
 [`evaluate_positions()`](https://rafflesia-chess.github.io/rafflesia-r/reference/evaluate_positions.md)
-for an evaluation without search and
+for an evaluation without search,
+[`to_san()`](https://rafflesia-chess.github.io/rafflesia-r/reference/to_san.md)
+to write `line` in standard algebraic notation and
 [`plot_position()`](https://rafflesia-chess.github.io/rafflesia-r/reference/plot_position.md)
 to draw a position.
 
@@ -119,21 +136,22 @@ analyse_positions(c(
 rafflesia_games |>
   dplyr::filter(game == 1, ply <= 12) |>
   dplyr::mutate(analyse_positions(fen, depth = 4))
-#> # A tibble: 13 × 14
-#>     game opening   depth_white depth_black   ply fen   played result move     cp
-#>    <int> <chr>           <int>       <int> <int> <chr> <chr>  <fct>  <chr> <int>
-#>  1     1 Ruy Lopez           3           6     0 rnbq… e2e4   0-1    d2d4     12
-#>  2     1 Ruy Lopez           3           6     1 rnbq… e7e5   0-1    d7d5     28
-#>  3     1 Ruy Lopez           3           6     2 rnbq… g1f3   0-1    d2d4     22
-#>  4     1 Ruy Lopez           3           6     3 rnbq… b8c6   0-1    d7d5     20
-#>  5     1 Ruy Lopez           3           6     4 r1bq… f1b5   0-1    d2d4     26
-#>  6     1 Ruy Lopez           3           6     5 r1bq… g8f6   0-1    g8f6    -24
-#>  7     1 Ruy Lopez           3           6     6 r1bq… d2d4   0-1    b1c3      0
-#>  8     1 Ruy Lopez           3           6     7 r1bq… e5d4   0-1    a7a6    -24
-#>  9     1 Ruy Lopez           3           6     8 r1bq… e1g1   0-1    e1g1    -54
-#> 10     1 Ruy Lopez           3           6     9 r1bq… a7a6   0-1    a7a6    -44
-#> 11     1 Ruy Lopez           3           6    10 r1bq… b5c4   0-1    b5c4    -47
-#> 12     1 Ruy Lopez           3           6    11 r1bq… f6e4   0-1    f6e4    -28
-#> 13     1 Ruy Lopez           3           6    12 r1bq… c4d5   0-1    c4d5    -42
-#> # ℹ 4 more variables: mate <int>, depth <int>, nodes <dbl>, line <list>
+#> # A tibble: 13 × 15
+#>     game opening   depth_white depth_black   ply fen   played san   result move 
+#>    <int> <chr>           <int>       <int> <int> <chr> <chr>  <chr> <fct>  <chr>
+#>  1     1 Ruy Lopez           3           6     0 rnbq… e2e4   e4    0-1    d2d4 
+#>  2     1 Ruy Lopez           3           6     1 rnbq… e7e5   e5    0-1    d7d5 
+#>  3     1 Ruy Lopez           3           6     2 rnbq… g1f3   Nf3   0-1    d2d4 
+#>  4     1 Ruy Lopez           3           6     3 rnbq… b8c6   Nc6   0-1    d7d5 
+#>  5     1 Ruy Lopez           3           6     4 r1bq… f1b5   Bb5   0-1    d2d4 
+#>  6     1 Ruy Lopez           3           6     5 r1bq… g8f6   Nf6   0-1    g8f6 
+#>  7     1 Ruy Lopez           3           6     6 r1bq… d2d4   d4    0-1    b1c3 
+#>  8     1 Ruy Lopez           3           6     7 r1bq… e5d4   exd4  0-1    a7a6 
+#>  9     1 Ruy Lopez           3           6     8 r1bq… e1g1   O-O   0-1    e1g1 
+#> 10     1 Ruy Lopez           3           6     9 r1bq… a7a6   a6    0-1    a7a6 
+#> 11     1 Ruy Lopez           3           6    10 r1bq… b5c4   Bc4   0-1    b5c4 
+#> 12     1 Ruy Lopez           3           6    11 r1bq… f6e4   Nxe4  0-1    f6e4 
+#> 13     1 Ruy Lopez           3           6    12 r1bq… c4d5   Bd5   0-1    c4d5 
+#> # ℹ 5 more variables: cp <int>, mate <int>, depth <int>, nodes <dbl>,
+#> #   line <list>
 ```

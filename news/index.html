@@ -34,7 +34,20 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="rafflesia-development-version">rafflesia (development version)<a class="anchor" aria-label="anchor" href="#rafflesia-development-version"></a></h2>
-<ul><li>Release 0.5.2 of the engine, which can list the legal moves of a position and knows attacks on more valuable or unguarded pieces. <code>rafflesia_games</code> was played again with it and has 3,106 positions.</li>
+<ul><li>The package is now a set of tools for chess games, with the title “Read, Analyse and Draw Chess Games”.</li>
+<li>
+<code><a href="../reference/read_pgn.html">read_pgn()</a></code> reads games in PGN into a tibble with one row per position, with the tags, comments, clock times and the evaluations of games analysed on Lichess, and <code><a href="../reference/write_pgn.html">write_pgn()</a></code> writes such a table to a file.</li>
+<li>
+<code><a href="../reference/to_san.html">to_san()</a></code> and <code><a href="../reference/to_san.html">to_uci()</a></code> write moves in standard algebraic notation and in UCI notation, and <code><a href="../reference/legal_moves.html">legal_moves()</a></code> lists the legal moves of positions.</li>
+<li>
+<code><a href="../reference/opening_of.html">opening_of()</a></code> names openings from <code>openings</code>, Lichess’s table of 3,865 openings with their ECO codes.</li>
+<li>
+<code><a href="../reference/uci_engine.html">uci_engine()</a></code> describes another engine that speaks the UCI protocol, such as Stockfish, which <code>analyse_positions(engine = )</code> uses in place of Rafflesia and <code><a href="../reference/engine_version.html">engine_version()</a></code> names. Running it needs processx.</li>
+<li>
+<code><a href="../reference/analyse_positions.html">analyse_positions()</a></code> takes moves in standard algebraic notation too, and names the half move of an illegal move. <code><a href="../reference/plot_position.html">plot_position()</a></code> draws arrows for moves in standard algebraic notation too.</li>
+<li>
+<code>rafflesia_games</code> has the moves in standard algebraic notation in <code>san</code>, and the package has the games in PGN in <code>extdata/rafflesia_games.pgn</code>.</li>
+<li>Release 0.5.2 of the engine, which can list the legal moves of a position and knows attacks on more valuable or unguarded pieces. <code>rafflesia_games</code> was played again with it and has 3,106 positions.</li>
 <li>A position that occurs several times, with the same moves, is searched once, so games that share an opening take less time.</li>
 <li>
 <code><a href="../reference/plot_position.html">plot_position()</a></code> draws the board of the engine’s page (<a href="https://rafflesia-chess.github.io" class="external-link uri">https://rafflesia-chess.github.io</a>): its colours, pieces at 82% of the square, coordinates inside the squares at the edge, and arrows with an outline. With <code>score</code>, it adds an evaluation bar beside the board, with the score written below.</li>

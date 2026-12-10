@@ -46,7 +46,8 @@ evaluation and the line of play the engine expects.</p>
 <span>  <span class="va">fen</span>,</span>
 <span>  depth <span class="op">=</span> <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">ms</span><span class="op">)</span><span class="op">)</span> <span class="fl">10</span> <span class="kw">else</span> <span class="fl">60</span>,</span>
 <span>  ms <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  moves <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  moves <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  engine <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -73,9 +74,16 @@ default is 10, or 60 when <code>ms</code> is given.</p></dd>
 <dd><p>The moves played since each position, so that the engine
 analyses the position after them and sees repetitions. Either a character
 vector with the moves of one position in each string, such as
-<code>"e2e4 e7e5"</code>, or a list of character vectors, such as
-<code>list(c("e2e4", "e7e5"))</code>. One position can be combined with several
-sequences of moves.</p></dd>
+<code>"e2e4 e7e5"</code> or <code>"e4 e5"</code>, or a list of character vectors, such as
+<code>list(c("e2e4", "e7e5"))</code>. Moves can be written in UCI notation or in
+standard algebraic notation (SAN). One position can be combined with
+several sequences of moves.</p></dd>
+
+
+<dt id="arg-engine">engine<a class="anchor" aria-label="anchor" href="#arg-engine"></a></dt>
+<dd><p><code>NULL</code> for 'Rafflesia', or another engine from
+<code><a href="uci_engine.html">uci_engine()</a></code>, such as 'Stockfish'. A path to the engine's program is
+also accepted.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -124,10 +132,16 @@ Try a few rows first to see how long your data will take.</p>
 <p>Missing positions give a row of missing values. Positions that cannot be
 read, and positions with an illegal move in <code>moves</code>, do the same with one
 warning that names the rows.</p>
+<p>Another engine is started once for each call and gets the same positions
+and moves, after 'Rafflesia' has checked them. Its evaluations are on its
+own scale, so <code>cp</code> of two engines cannot be compared directly. Its results
+are the same on every computer only at a fixed depth and with one thread,
+the default of most engines.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="evaluate_positions.html">evaluate_positions()</a></code> for an evaluation without search and
+    <div class="dont-index"><p><code><a href="evaluate_positions.html">evaluate_positions()</a></code> for an evaluation without search,
+<code><a href="to_san.html">to_san()</a></code> to write <code>line</code> in standard algebraic notation and
 <code><a href="plot_position.html">plot_position()</a></code> to draw a position.</p></div>
     </div>
 
@@ -146,23 +160,24 @@ warning that names the rows.</p>
 <span class="r-in"><span><span class="va">rafflesia_games</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">game</span> <span class="op">==</span> <span class="fl">1</span>, <span class="va">ply</span> <span class="op">&lt;=</span> <span class="fl">12</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span><span class="fu">analyse_positions</span><span class="op">(</span><span class="va">fen</span>, depth <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 13 × 14</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     game opening   depth_white depth_black   ply fen   played result move     cp</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>     1 Ruy Lopez           3           6     0 rnbq… e2e4   0-1    d2d4     12</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>     1 Ruy Lopez           3           6     1 rnbq… e7e5   0-1    d7d5     28</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>     1 Ruy Lopez           3           6     2 rnbq… g1f3   0-1    d2d4     22</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>     1 Ruy Lopez           3           6     3 rnbq… b8c6   0-1    d7d5     20</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>     1 Ruy Lopez           3           6     4 r1bq… f1b5   0-1    d2d4     26</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>     1 Ruy Lopez           3           6     5 r1bq… g8f6   0-1    g8f6    -<span style="color: #BB0000;">24</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>     1 Ruy Lopez           3           6     6 r1bq… d2d4   0-1    b1c3      0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>     1 Ruy Lopez           3           6     7 r1bq… e5d4   0-1    a7a6    -<span style="color: #BB0000;">24</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>     1 Ruy Lopez           3           6     8 r1bq… e1g1   0-1    e1g1    -<span style="color: #BB0000;">54</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>     1 Ruy Lopez           3           6     9 r1bq… a7a6   0-1    a7a6    -<span style="color: #BB0000;">44</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">11</span>     1 Ruy Lopez           3           6    10 r1bq… b5c4   0-1    b5c4    -<span style="color: #BB0000;">47</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">12</span>     1 Ruy Lopez           3           6    11 r1bq… f6e4   0-1    f6e4    -<span style="color: #BB0000;">28</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">13</span>     1 Ruy Lopez           3           6    12 r1bq… c4d5   0-1    c4d5    -<span style="color: #BB0000;">42</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 4 more variables: mate &lt;int&gt;, depth &lt;int&gt;, nodes &lt;dbl&gt;, line &lt;list&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 13 × 15</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     game opening   depth_white depth_black   ply fen   played san   result move </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>     1 Ruy Lopez           3           6     0 rnbq… e2e4   e4    0-1    d2d4 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>     1 Ruy Lopez           3           6     1 rnbq… e7e5   e5    0-1    d7d5 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>     1 Ruy Lopez           3           6     2 rnbq… g1f3   Nf3   0-1    d2d4 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>     1 Ruy Lopez           3           6     3 rnbq… b8c6   Nc6   0-1    d7d5 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>     1 Ruy Lopez           3           6     4 r1bq… f1b5   Bb5   0-1    d2d4 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>     1 Ruy Lopez           3           6     5 r1bq… g8f6   Nf6   0-1    g8f6 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>     1 Ruy Lopez           3           6     6 r1bq… d2d4   d4    0-1    b1c3 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>     1 Ruy Lopez           3           6     7 r1bq… e5d4   exd4  0-1    a7a6 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>     1 Ruy Lopez           3           6     8 r1bq… e1g1   O-O   0-1    e1g1 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>     1 Ruy Lopez           3           6     9 r1bq… a7a6   a6    0-1    a7a6 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">11</span>     1 Ruy Lopez           3           6    10 r1bq… b5c4   Bc4   0-1    b5c4 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">12</span>     1 Ruy Lopez           3           6    11 r1bq… f6e4   Nxe4  0-1    f6e4 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">13</span>     1 Ruy Lopez           3           6    12 r1bq… c4d5   Bd5   0-1    c4d5 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 5 more variables: cp &lt;int&gt;, mate &lt;int&gt;, depth &lt;int&gt;, nodes &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   line &lt;list&gt;</span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

@@ -17,8 +17,11 @@ plot_position(fen, arrows = NULL, flip = FALSE, score = NULL)
 
 - arrows:
 
-  A character vector of moves to draw as arrows, such as `"e2e4"`. They
-  are not checked against the rules. Missing values are left out.
+  A character vector of moves to draw as arrows. Moves in UCI notation,
+  such as `"e2e4"`, are not checked against the rules, so they can show
+  plans or threats of either side. Moves in standard algebraic notation,
+  such as `"e4"`, must be legal in the position. Missing values are left
+  out.
 
 - flip:
 

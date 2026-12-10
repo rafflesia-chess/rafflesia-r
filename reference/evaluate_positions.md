@@ -47,18 +47,19 @@ evaluate_positions("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1")
 
 rafflesia_games |>
   dplyr::mutate(evaluate_positions(fen))
-#> # A tibble: 3,106 × 9
-#>     game opening   depth_white depth_black   ply fen     played result cp_static
-#>    <int> <chr>           <int>       <int> <int> <chr>   <chr>  <fct>      <int>
-#>  1     1 Ruy Lopez           3           6     0 rnbqkb… e2e4   0-1           12
-#>  2     1 Ruy Lopez           3           6     1 rnbqkb… e7e5   0-1           39
-#>  3     1 Ruy Lopez           3           6     2 rnbqkb… g1f3   0-1           12
-#>  4     1 Ruy Lopez           3           6     3 rnbqkb… b8c6   0-1           13
-#>  5     1 Ruy Lopez           3           6     4 r1bqkb… f1b5   0-1            0
-#>  6     1 Ruy Lopez           3           6     5 r1bqkb… g8f6   0-1           -3
-#>  7     1 Ruy Lopez           3           6     6 r1bqkb… d2d4   0-1           -4
-#>  8     1 Ruy Lopez           3           6     7 r1bqkb… e5d4   0-1           22
-#>  9     1 Ruy Lopez           3           6     8 r1bqkb… e1g1   0-1          -27
-#> 10     1 Ruy Lopez           3           6     9 r1bqkb… a7a6   0-1           -4
+#> # A tibble: 3,106 × 10
+#>     game opening   depth_white depth_black   ply fen         played san   result
+#>    <int> <chr>           <int>       <int> <int> <chr>       <chr>  <chr> <fct> 
+#>  1     1 Ruy Lopez           3           6     0 rnbqkbnr/p… e2e4   e4    0-1   
+#>  2     1 Ruy Lopez           3           6     1 rnbqkbnr/p… e7e5   e5    0-1   
+#>  3     1 Ruy Lopez           3           6     2 rnbqkbnr/p… g1f3   Nf3   0-1   
+#>  4     1 Ruy Lopez           3           6     3 rnbqkbnr/p… b8c6   Nc6   0-1   
+#>  5     1 Ruy Lopez           3           6     4 r1bqkbnr/p… f1b5   Bb5   0-1   
+#>  6     1 Ruy Lopez           3           6     5 r1bqkbnr/p… g8f6   Nf6   0-1   
+#>  7     1 Ruy Lopez           3           6     6 r1bqkb1r/p… d2d4   d4    0-1   
+#>  8     1 Ruy Lopez           3           6     7 r1bqkb1r/p… e5d4   exd4  0-1   
+#>  9     1 Ruy Lopez           3           6     8 r1bqkb1r/p… e1g1   O-O   0-1   
+#> 10     1 Ruy Lopez           3           6     9 r1bqkb1r/p… a7a6   a6    0-1   
 #> # ℹ 3,096 more rows
+#> # ℹ 1 more variable: cp_static <int>
 ```

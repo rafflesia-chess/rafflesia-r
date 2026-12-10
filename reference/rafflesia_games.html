@@ -47,7 +47,7 @@ looks 3 half moves ahead and one that looks 6 half moves ahead.</p>
 
     <div class="section level2">
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
-    <p>A tibble with 3,106 rows and 8 columns. Each row is a position, and
+    <p>A tibble with 3,106 rows and 9 columns. Each row is a position, and
 the last row of a game is its final position.</p><dl><dt>game</dt>
 <dd><p>The number of the game, from 1 to 24.</p></dd>
 
@@ -71,6 +71,10 @@ at 0.</p></dd>
 <dd><p>The move played in the position, such as <code>"e2e4"</code>, or <code>NA</code>
 in the final position.</p></dd>
 
+<dt>san</dt>
+<dd><p>The same move in standard algebraic notation, such as
+<code>"e4"</code>.</p></dd>
+
 <dt>result</dt>
 <dd><p>The result of the game, a factor with the levels <code>"1-0"</code>
 (White won), <code>"1/2-1/2"</code> (a draw) and <code>"0-1"</code> (Black won).</p></dd>
@@ -80,7 +84,8 @@ in the final position.</p></dd>
     <div class="section level2">
     <h2 id="source">Source<a class="anchor" aria-label="anchor" href="#source"></a></h2>
     <p>Made by the script <code>data-raw/rafflesia_games.R</code> on
-<a href="https://github.com/rafflesia-chess/rafflesia-r" class="external-link">https://github.com/rafflesia-chess/rafflesia-r</a>.</p>
+<a href="https://github.com/rafflesia-chess/rafflesia-r" class="external-link">https://github.com/rafflesia-chess/rafflesia-r</a>, which also writes the
+games in PGN to the file <code>extdata/rafflesia_games.pgn</code> of the package.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

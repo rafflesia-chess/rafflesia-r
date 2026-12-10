@@ -54,9 +54,11 @@ evaluation bar if wanted. Drawing needs ggplot2 4.0.0 or later.</p>
 
 
 <dt id="arg-arrows">arrows<a class="anchor" aria-label="anchor" href="#arg-arrows"></a></dt>
-<dd><p>A character vector of moves to draw as arrows, such as
-<code>"e2e4"</code>. They are not checked against the rules. Missing values are
-left out.</p></dd>
+<dd><p>A character vector of moves to draw as arrows. Moves in UCI
+notation, such as <code>"e2e4"</code>, are not checked against the rules, so they
+can show plans or threats of either side. Moves in standard algebraic
+notation, such as <code>"e4"</code>, must be legal in the position. Missing values
+are left out.</p></dd>
 
 
 <dt id="arg-flip">flip<a class="anchor" aria-label="anchor" href="#arg-flip"></a></dt>

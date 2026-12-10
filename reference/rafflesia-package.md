@@ -1,22 +1,41 @@
-# rafflesia: Analyse Chess Positions with the 'Rafflesia' Engine
+# rafflesia: Read, Analyse and Draw Chess Games
 
-Evaluates many chess positions at once with 'Rafflesia', a small chess
-engine written in 'JavaScript'
-<https://github.com/rafflesia-chess/rafflesia>. Positions are given in
-Forsyth-Edwards Notation, for example as a column of a table, and the
-best move, the evaluation and the expected line of play are returned as
-a tibble with one row per position. The search goes to a fixed depth by
+Tools for chess games and positions in tidy tables. Games in Portable
+Game Notation ('PGN') are read and written with one row per position,
+moves are converted between standard algebraic notation and 'UCI'
+notation, legal moves are listed, and openings are named from the table
+of the 'Lichess' chess openings. Positions are analysed by 'Rafflesia',
+a small chess engine written in 'JavaScript'
+<https://github.com/rafflesia-chess/rafflesia> that is part of the
+package and runs inside R through 'V8', so no chess program has to be
+installed. Any engine that speaks the 'UCI' protocol, such as
+'Stockfish', can be used instead. The search goes to a fixed depth by
 default, so the same positions give the same results on every computer.
-The engine is part of the package and runs inside R through 'V8',
-without a separate chess program or a connection to the internet.
-Positions can be drawn with 'ggplot2', and so can the evaluation over a
-game. A table of games that the engine played against itself is
-included.
+Positions and the evaluation over games are drawn with 'ggplot2'.
 
 ## Details
 
+[`read_pgn()`](https://rafflesia-chess.github.io/rafflesia-r/reference/read_pgn.md)
+reads games into a table with one row per position, and
+[`write_pgn()`](https://rafflesia-chess.github.io/rafflesia-r/reference/write_pgn.md)
+writes them.
+[`to_san()`](https://rafflesia-chess.github.io/rafflesia-r/reference/to_san.md)
+and
+[`to_uci()`](https://rafflesia-chess.github.io/rafflesia-r/reference/to_san.md)
+write moves in either notation,
+[`legal_moves()`](https://rafflesia-chess.github.io/rafflesia-r/reference/legal_moves.md)
+lists the moves of a position,
+[`position_after()`](https://rafflesia-chess.github.io/rafflesia-r/reference/position_after.md)
+plays moves, and
+[`opening_of()`](https://rafflesia-chess.github.io/rafflesia-r/reference/opening_of.md)
+names openings from
+[openings](https://rafflesia-chess.github.io/rafflesia-r/reference/openings.md).
+
 [`analyse_positions()`](https://rafflesia-chess.github.io/rafflesia-r/reference/analyse_positions.md)
-searches positions for the best move and
+searches positions for the best move, with 'Rafflesia' or another engine
+from
+[`uci_engine()`](https://rafflesia-chess.github.io/rafflesia-r/reference/uci_engine.md),
+and
 [`evaluate_positions()`](https://rafflesia-chess.github.io/rafflesia-r/reference/evaluate_positions.md)
 judges them without search.
 [`expected_score()`](https://rafflesia-chess.github.io/rafflesia-r/reference/expected_score.md)
@@ -30,7 +49,7 @@ and
 [`theme_rafflesia()`](https://rafflesia-chess.github.io/rafflesia-r/reference/theme_rafflesia.md)
 draw games with ggplot2.
 [rafflesia_games](https://rafflesia-chess.github.io/rafflesia-r/reference/rafflesia_games.md)
-has positions to try them on, and
+has games to try them on, and
 [`engine_version()`](https://rafflesia-chess.github.io/rafflesia-r/reference/engine_version.md)
 names the release of the engine.
 

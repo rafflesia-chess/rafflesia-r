@@ -2,6 +2,37 @@
 
 ## rafflesia (development version)
 
+- The package is now a set of tools for chess games, with the title
+  “Read, Analyse and Draw Chess Games”.
+- [`read_pgn()`](https://rafflesia-chess.github.io/rafflesia-r/reference/read_pgn.md)
+  reads games in PGN into a tibble with one row per position, with the
+  tags, comments, clock times and the evaluations of games analysed on
+  Lichess, and
+  [`write_pgn()`](https://rafflesia-chess.github.io/rafflesia-r/reference/write_pgn.md)
+  writes such a table to a file.
+- [`to_san()`](https://rafflesia-chess.github.io/rafflesia-r/reference/to_san.md)
+  and
+  [`to_uci()`](https://rafflesia-chess.github.io/rafflesia-r/reference/to_san.md)
+  write moves in standard algebraic notation and in UCI notation, and
+  [`legal_moves()`](https://rafflesia-chess.github.io/rafflesia-r/reference/legal_moves.md)
+  lists the legal moves of positions.
+- [`opening_of()`](https://rafflesia-chess.github.io/rafflesia-r/reference/opening_of.md)
+  names openings from `openings`, Lichess’s table of 3,865 openings with
+  their ECO codes.
+- [`uci_engine()`](https://rafflesia-chess.github.io/rafflesia-r/reference/uci_engine.md)
+  describes another engine that speaks the UCI protocol, such as
+  Stockfish, which `analyse_positions(engine = )` uses in place of
+  Rafflesia and
+  [`engine_version()`](https://rafflesia-chess.github.io/rafflesia-r/reference/engine_version.md)
+  names. Running it needs processx.
+- [`analyse_positions()`](https://rafflesia-chess.github.io/rafflesia-r/reference/analyse_positions.md)
+  takes moves in standard algebraic notation too, and names the half
+  move of an illegal move.
+  [`plot_position()`](https://rafflesia-chess.github.io/rafflesia-r/reference/plot_position.md)
+  draws arrows for moves in standard algebraic notation too.
+- `rafflesia_games` has the moves in standard algebraic notation in
+  `san`, and the package has the games in PGN in
+  `extdata/rafflesia_games.pgn`.
 - Release 0.5.2 of the engine, which can list the legal moves of a
   position and knows attacks on more valuable or unguarded pieces.
   `rafflesia_games` was played again with it and has 3,106 positions.

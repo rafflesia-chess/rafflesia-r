@@ -20,8 +20,10 @@ position_after(fen, moves)
 
 - moves:
 
-  The moves to play on each position, written as in
+  The moves to play on each position in UCI notation, written as in
   [`analyse_positions()`](https://rafflesia-chess.github.io/rafflesia-r/reference/analyse_positions.md).
+  [`to_uci()`](https://rafflesia-chess.github.io/rafflesia-r/reference/to_san.md)
+  converts moves in standard algebraic notation.
 
 ## Value
 

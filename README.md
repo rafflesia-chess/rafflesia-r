@@ -189,9 +189,9 @@ game |>
   )
 ```
 
-<img src="man/figures/game.gif" width="400" alt="Game 12 of the 2026 World Championship, Gukesh D (2710) with White against Sindarov, Javokhir (2782), with the pieces sliding from square to square, the squares of each move shaded and the evaluation bar beside the board moving with them. Rafflesia marks 23. Reg1, 25. Kc1, 26. Kd2 and 35. Kb1 with ?! in a yellow circle and 37. Kb2 with ?? in a red one. Black gives up the queen with 33... Qe2+ and mates with 39... Rxa2." />
+<img src="man/figures/game.gif" width="400" alt="Game 12 of the 2026 World Championship, Gukesh D (2710) with White against Sindarov, Javokhir (2782), with the pieces sliding from square to square, the squares of each move shaded and the evaluation bar beside the board moving with them. Rafflesia marks 23. Reg1, 25. Kc1 and 26. Kd2 with ?! in a yellow circle. Black gives up the queen with 33... Qe2+, and White resigns." />
 
-Each half move lasts a second by default, of which the piece slides for 0.4 seconds at 25 frames per second. A frame takes about 0.05 seconds to draw, so the 78 half moves of this game take about a minute.
+Each half move lasts a second by default, of which the piece slides for 0.4 seconds at 25 frames per second. A frame takes about 0.05 seconds to draw, so the 66 half moves of this game take less than a minute.
 
 ## Draw games
 
@@ -222,6 +222,6 @@ rafflesia_games |>
 
 ## Development
 
-The scripts in `data-raw` make the parts that are not written by hand. `engine.R` copies a release of the engine, `pieces.R` turns the drawings in `pieces.svg` into polygons with rims, `rafflesia_games.R` plays the games and writes them in PGN, `openings.R` adds moves and positions to Lichess's table of openings, and `figure.R` draws the figures above, the graphs of the games from the code shown with them. After a new release of the engine, change its number in `engine.R` and run `engine.R`, `rafflesia_games.R` and `figure.R`.
+The scripts in `data-raw` make the parts that are not written by hand. `engine.R` copies a release of the engine, `shade.R` draws the shade of each part in `pieces.svg` as a rim on the side away from the light, `pieces.R` turns the drawings into polygons with rims, both reading them with `paths.R`, `rafflesia_games.R` plays the games and writes them in PGN, `openings.R` adds moves and positions to Lichess's table of openings, and `figure.R` draws the figures above, the graphs of the games from the code shown with them. After a new release of the engine, change its number in `engine.R` and run `engine.R`, `rafflesia_games.R` and `figure.R`; after a change to a drawing, run `shade.R`, `pieces.R` and `figure.R`.
 
 MIT licence, see [`LICENSE.md`](https://github.com/rafflesia-chess/rafflesia-r/blob/main/LICENSE.md). The engine and the pieces were made for this project and have the same licence. Lichess has placed its table of openings in the public domain (CC0).

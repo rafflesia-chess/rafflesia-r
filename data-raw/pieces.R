@@ -4,26 +4,11 @@ library(stringr)
 library(tibble)
 library(tidyr)
 
-curve <- function(from, values) {
-  points <- rbind(from, matrix(values, ncol = 2, byrow = TRUE))
-  t <- seq(0.05, 1, by = 0.05)
-  cbind((1 - t)^3, 3 * t * (1 - t)^2, 3 * t^2 * (1 - t), t^3) %*% points
-}
+source("data-raw/paths.R")
 
-outline <- function(d) {
-  str_extract_all(d, "M[^M]+")[[1]] |> map(\(subpath) {
-    steps <- str_match_all(subpath, "([MLC])([^MLCZ]+)")[[1]]
-    values <- str_split(steps[, 3], " ") |> map(as.numeric)
-    points <- reduce2(steps[, 2], values, \(done, letter, value) {
-      rbind(done, if (letter == "C") curve(done[nrow(done), ], value) else value)
-    }, .init = NULL)
-    list(x = points[, 1] / 100, y = 1 - points[, 2] / 100)
-  })
-}
+outline <- \(d) path_points(d) |> map(\(p) list(x = p$x / 100, y = 1 - p$y / 100))
 
 rim_width <- 0.026
-
-grow <- \(shape, by) polyclip::polyoffset(shape, by, jointype = "round", eps = 1e-6, arctol = 5e-4)
 
 with_rim <- function(shapes, parts) {
   split(seq_along(shapes), cumsum(parts == "body")) |>

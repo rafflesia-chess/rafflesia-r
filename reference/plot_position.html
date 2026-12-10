@@ -67,9 +67,11 @@ are left out.</p></dd>
 
 <dt id="arg-score">score<a class="anchor" aria-label="anchor" href="#arg-score"></a></dt>
 <dd><p>White's expected score from <code><a href="expected_score.html">expected_score()</a></code>, drawn as a
-bar to the right of the board that is light from White's side up to the
-score and dark above it, with the score written below. <code>NULL</code>, the
-default, draws no bar.</p></dd>
+bar to the right of the board in the colours of the pieces, light from
+White's side up to the score and dark above it, with the score written
+below in the colour of the theme's text, which
+<code>theme(geom = element_geom(ink = ))</code> changes for dark backgrounds. <code>NULL</code>,
+the default, draws no bar.</p></dd>
 
 </dl></div>
     <div class="section level2">

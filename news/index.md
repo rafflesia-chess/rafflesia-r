@@ -43,7 +43,8 @@
   (<https://rafflesia-chess.github.io>): its colours, pieces at 82% of
   the square, coordinates inside the squares at the edge, and arrows
   with an outline. With `score`, it adds an evaluation bar beside the
-  board, with the score written below.
+  board in the colours of the pieces, with the score written below in
+  the colour of the theme’s text.
 - [`expected_score()`](https://rafflesia-chess.github.io/rafflesia-r/reference/expected_score.md)
   turns evaluations and mates into White’s expected score, from 0 when
   Black wins to 1 when White wins.

@@ -31,8 +31,10 @@ plot_position(fen, arrows = NULL, flip = FALSE, score = NULL)
 
   White's expected score from
   [`expected_score()`](https://rafflesia-chess.github.io/rafflesia-r/reference/expected_score.md),
-  drawn as a bar to the right of the board that is light from White's
-  side up to the score and dark above it, with the score written below.
+  drawn as a bar to the right of the board in the colours of the pieces,
+  light from White's side up to the score and dark above it, with the
+  score written below in the colour of the theme's text, which
+  `theme(geom = element_geom(ink = ))` changes for dark backgrounds.
   `NULL`, the default, draws no bar.
 
 ## Value

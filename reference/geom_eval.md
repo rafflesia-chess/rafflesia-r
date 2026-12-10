@@ -31,7 +31,10 @@ A ggplot2 layer.
 and `x` the half move or the move. Each game needs a plot, a facet or a
 `group` of its own.
 [`scale_y_eval()`](https://rafflesia-chess.github.io/rafflesia-r/reference/scale_y_eval.md)
-labels the axis in pawns.
+labels the axis in pawns. With
+`scale_x_continuous(expand = expansion())` and, in facets,
+`scales = "free_x"`, each graph fills its panel from the first half move
+to the last.
 
 ## See also
 
@@ -48,7 +51,8 @@ rafflesia_games |>
   dplyr::mutate(analyse_positions(fen, depth = 4)) |>
   ggplot(aes(ply, expected_score(cp, mate, fen))) +
   geom_eval() +
+  scale_x_continuous(expand = expansion()) +
   scale_y_eval() +
-  facet_wrap(vars(game)) +
+  facet_wrap(vars(game), scales = "free_x") +
   theme_rafflesia()
 ```

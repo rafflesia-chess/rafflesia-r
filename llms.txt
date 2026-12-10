@@ -231,11 +231,12 @@ turns `cp` and `mate` into White’s expected score, from 0 when Black
 wins to 1 when White wins, so that mates and large advantages fit on one
 axis.
 [`geom_eval()`](https://rafflesia-chess.github.io/rafflesia-r/reference/geom_eval.md)
-draws it over a game like the graph on the engine’s page,
+draws it over a game like the graph on the engine’s page, and
 [`scale_y_eval()`](https://rafflesia-chess.github.io/rafflesia-r/reference/scale_y_eval.md)
-labels the axis in pawns, and
+labels the axis in pawns. With a free x axis in each facet and no space
+added to it, each graph fills its panel.
 [`theme_rafflesia()`](https://rafflesia-chess.github.io/rafflesia-r/reference/theme_rafflesia.md)
-puts the plot on the green of the board.
+puts a plot on the green of the board.
 
 ``` r
 
@@ -246,10 +247,11 @@ rafflesia_games |>
   mutate(analyse_positions(fen, depth = 6)) |>
   ggplot(aes(ply, expected_score(cp, mate, fen))) +
   geom_eval() +
+  scale_x_continuous(expand = expansion()) +
   scale_y_eval() +
-  facet_wrap(vars(game)) +
+  facet_wrap(vars(game), scales = "free_x") +
   labs(x = "Half move") +
-  theme_rafflesia()
+  theme_minimal()
 ```
 
 ![Evaluation graphs of the first four games, light below the evaluation
@@ -279,12 +281,13 @@ The scripts in `data-raw` make the parts that are not written by hand.
 `engine.R` copies a release of the engine, `pieces.R` turns the drawings
 in `pieces.svg` into polygons with rims, `rafflesia_games.R` plays the
 games and writes them in PGN, `openings.R` adds moves and positions to
-Lichess’s table of openings, and `figure.R` draws the figures above.
-After a new release of the engine, change its number in `engine.R` and
-run `engine.R`, `rafflesia_games.R` and `figure.R`.
+Lichess’s table of openings, and `figure.R` draws the figures above, the
+graphs of the games from the code shown with them. After a new release
+of the engine, change its number in `engine.R` and run `engine.R`,
+`rafflesia_games.R` and `figure.R`.
 
 MIT licence, see
-[LICENSE](https://github.com/rafflesia-chess/rafflesia-r/blob/main/LICENSE).
+[`LICENSE.md`](https://github.com/rafflesia-chess/rafflesia-r/blob/main/LICENSE.md).
 The engine and the pieces were made for this project and have the same
 licence. Lichess has placed its table of openings in the public domain
 (CC0).

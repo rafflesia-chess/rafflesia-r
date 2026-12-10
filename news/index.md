@@ -34,7 +34,7 @@
   `san`, and the package has the games in PGN in
   `extdata/rafflesia_games.pgn`. `extdata/gukesh_sindarov.pgn` has game
   12 of the 2026 World Championship, from a Lichess study without its
-  annotations.
+  annotations and without the moves the study adds after White resigned.
 - Release 0.5.2 of the engine, which can list the legal moves of a
   position and knows attacks on more valuable or unguarded pieces.
   `rafflesia_games` was played again with it and has 3,106 positions.

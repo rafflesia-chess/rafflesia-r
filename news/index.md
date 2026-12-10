@@ -2,9 +2,9 @@
 
 ## rafflesia (development version)
 
-- Release 0.5.1 of the engine, which can list the legal moves of a
-  position. `rafflesia_games` was played again with it and has 2,817
-  positions.
+- Release 0.5.2 of the engine, which can list the legal moves of a
+  position and knows attacks on more valuable or unguarded pieces.
+  `rafflesia_games` was played again with it and has 3,106 positions.
 - A position that occurs several times, with the same moves, is searched
   once, so games that share an opening take less time.
 - [`plot_position()`](https://rafflesia-chess.github.io/rafflesia-r/reference/plot_position.md)

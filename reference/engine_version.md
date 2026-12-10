@@ -12,11 +12,11 @@ engine_version()
 
 ## Value
 
-A string, such as `"0.5.1"`.
+A string, such as `"0.5.2"`.
 
 ## Examples
 
 ``` r
 engine_version()
-#> [1] "0.5.1"
+#> [1] "0.5.2"
 ```

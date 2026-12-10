@@ -47,7 +47,7 @@ looks 3 half moves ahead and one that looks 6 half moves ahead.</p>
 
     <div class="section level2">
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
-    <p>A tibble with 2,817 rows and 8 columns. Each row is a position, and
+    <p>A tibble with 3,106 rows and 8 columns. Each row is a position, and
 the last row of a game is its final position.</p><dl><dt>game</dt>
 <dd><p>The number of the game, from 1 to 24.</p></dd>
 
@@ -86,7 +86,7 @@ in the final position.</p></dd>
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Each of 12 openings was played twice, so that both settings had White
 once. The moves of the opening were given, and all later moves are the best
-moves that 'Rafflesia' 0.5.1 found at the depth of the side to move. The
+moves that 'Rafflesia' 0.5.2 found at the depth of the side to move. The
 games are played by the engine alone, so they show how depth affects its
 play and say nothing about how people play.</p>
 <p>A game ends with checkmate, stalemate, the third repetition of a position,
@@ -102,11 +102,11 @@ against a king with at most one bishop or knight.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 5 × 4</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   depth_white depth_black result      n</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>           3           6 1-0         1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>           3           6 1/2-1/2     2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>           3           6 0-1         9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>           6           3 1-0        10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span>           6           3 1/2-1/2     2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span>           3           6 1/2-1/2     2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span>           3           6 0-1        10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span>           6           3 1-0         8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span>           6           3 1/2-1/2     3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span>           6           3 0-1         1</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -11,7 +11,7 @@ rafflesia_games
 
 ## Format
 
-A tibble with 2,817 rows and 8 columns. Each row is a position, and the
+A tibble with 3,106 rows and 8 columns. Each row is a position, and the
 last row of a game is its final position.
 
 - game:
@@ -57,7 +57,7 @@ Made by the script `data-raw/rafflesia_games.R` on
 
 Each of 12 openings was played twice, so that both settings had White
 once. The moves of the opening were given, and all later moves are the
-best moves that 'Rafflesia' 0.5.1 found at the depth of the side to
+best moves that 'Rafflesia' 0.5.2 found at the depth of the side to
 move. The games are played by the engine alone, so they show how depth
 affects its play and say nothing about how people play.
 
@@ -74,9 +74,9 @@ rafflesia_games |>
 #> # A tibble: 5 × 4
 #>   depth_white depth_black result      n
 #>         <int>       <int> <fct>   <int>
-#> 1           3           6 1-0         1
-#> 2           3           6 1/2-1/2     2
-#> 3           3           6 0-1         9
-#> 4           6           3 1-0        10
-#> 5           6           3 1/2-1/2     2
+#> 1           3           6 1/2-1/2     2
+#> 2           3           6 0-1        10
+#> 3           6           3 1-0         8
+#> 4           6           3 1/2-1/2     3
+#> 5           6           3 0-1         1
 ```

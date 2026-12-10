@@ -83,8 +83,8 @@
 <span><span class="co">#&gt; # A tibble: 2 x 7</span></span>
 <span><span class="co">#&gt;   fen                                                       move     cp  mate depth nodes line </span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;                                                     &lt;chr&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;dbl&gt; &lt;lis&gt;</span></span>
-<span><span class="co">#&gt; 1 r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQ~ b1c3     25    NA    10 30732 &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 2 6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1                         a1a8     NA     1     1    20 &lt;chr&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQ~ d2d4     28    NA    10 27373 &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 2 6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1                         a1a8     NA     1     1    21 &lt;chr&gt;</span></span></code></pre></div>
 <p><code>cp</code> is the evaluation in hundredths of a pawn and <code>mate</code> the number of moves to mate. Both are <span class="hl">positive when White is better</span>. <code>line</code> holds the best moves for both sides.</p>
 <p>The search goes to a <span class="hl">fixed depth</span>, 10 half moves by default, and the engine forgets everything between positions. The same position therefore gives the same result on every computer. <code>ms</code> sets a time limit for each position instead.</p>
 <p>A position that cannot be read gives a row of missing values, and one warning names all such rows.</p>
@@ -97,19 +97,19 @@
 <tbody>
 <tr>
 <td>6</td>
-<td>5 ms</td>
+<td>3 ms</td>
 </tr>
 <tr>
 <td>8</td>
-<td>18 ms</td>
+<td>13 ms</td>
 </tr>
 <tr>
 <td>10</td>
-<td>60 ms</td>
+<td>81 ms</td>
 </tr>
 <tr>
 <td>12</td>
-<td>169 ms</td>
+<td>279 ms</td>
 </tr>
 </tbody>
 </table>
@@ -117,7 +117,7 @@
 <div class="section level2">
 <h2 id="add-the-results-to-a-table">Add the results to a table<a class="anchor" aria-label="anchor" href="#add-the-results-to-a-table"></a>
 </h2>
-<p><code>rafflesia_games</code> has the 2,817 positions of 24 games that the engine played against itself, with one side looking 3 half moves ahead and the other 6. Inside <code><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate()</a></code>, the results become columns of the table:</p>
+<p><code>rafflesia_games</code> has the 3,106 positions of 24 games that the engine played against itself, with one side looking 3 half moves ahead and the other 6. Inside <code><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate()</a></code>, the results become columns of the table:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span></span>
@@ -125,14 +125,14 @@
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">game</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span><span class="fu"><a href="reference/analyse_positions.html">analyse_positions</a></span><span class="op">(</span><span class="va">fen</span>, depth <span class="op">=</span> <span class="fl">6</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">ply</span>, <span class="va">played</span>, <span class="va">move</span>, <span class="va">cp</span>, <span class="va">mate</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 91 x 5</span></span>
+<span><span class="co">#&gt; # A tibble: 117 x 5</span></span>
 <span><span class="co">#&gt;      ply played move     cp  mate</span></span>
 <span><span class="co">#&gt;    &lt;int&gt; &lt;chr&gt;  &lt;chr&gt; &lt;int&gt; &lt;int&gt;</span></span>
-<span><span class="co">#&gt;  1     0 e2e4   e2e4     13    NA</span></span>
-<span><span class="co">#&gt;  2     1 e7e5   d7d5     21    NA</span></span>
-<span><span class="co">#&gt;  3     2 g1f3   b1c3     29    NA</span></span>
-<span><span class="co">#&gt;  4     3 b8c6   d7d5     25    NA</span></span>
-<span><span class="co">#&gt; # i 87 more rows</span></span></code></pre></div>
+<span><span class="co">#&gt;  1     0 e2e4   d2d4     12    NA</span></span>
+<span><span class="co">#&gt;  2     1 e7e5   d7d5     18    NA</span></span>
+<span><span class="co">#&gt;  3     2 g1f3   d2d4     13    NA</span></span>
+<span><span class="co">#&gt;  4     3 b8c6   d7d5     21    NA</span></span>
+<span><span class="co">#&gt; # i 113 more rows</span></span></code></pre></div>
 <p><code><a href="reference/evaluate_positions.html">evaluate_positions()</a></code> judges the pieces on the board without looking at any move. It takes well under a millisecond for each position, but it is only meaningful when nothing is about to be captured.</p>
 <p><code><a href="reference/position_after.html">position_after()</a></code> gives the position after some moves. It makes them as written, even when the rules do not allow them, so a game recorded with a mistake can still be followed to its end.</p>
 </div>
@@ -141,7 +141,7 @@
 </h2>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/with.html" class="external-link">with</a></span><span class="op">(</span><span class="va">best</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span>, <span class="fu"><a href="reference/plot_position.html">plot_position</a></span><span class="op">(</span><span class="va">fen</span>, arrows <span class="op">=</span> <span class="va">move</span>, score <span class="op">=</span> <span class="fu"><a href="reference/expected_score.html">expected_score</a></span><span class="op">(</span><span class="va">cp</span>, <span class="va">mate</span>, <span class="va">fen</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/position.png" width="400" alt="A chess board after the moves e4 e5, Nf3 Nc6, with an arrow from b1 to c3 and, to the right, an evaluation bar that is light up to just above the middle and labelled 0.52"></p>
+<p><img src="reference/figures/position.png" width="400" alt="A chess board after the moves e4 e5, Nf3 Nc6, with an arrow from d2 to d4 and, to the right, an evaluation bar that is light up to just above the middle and labelled 0.53"></p>
 <p>The result is a ggplot object with alt text that lists the pieces. <code>score</code> adds the evaluation bar, light from White’s side up to White’s expected score (see below). Drawing needs ggplot2 4.0.0 or later.</p>
 </div>
 <div class="section level2">
@@ -160,7 +160,7 @@
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html" class="external-link">facet_wrap</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">game</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Half move"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="reference/theme_rafflesia.html">theme_rafflesia</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/games.png" width="700" alt="Evaluation graphs of the first four games, light below the evaluation and dark above it. Black wins games 1 and 3 and White wins games 2 and 4, each time the side that searches 6 half moves ahead."></p>
+<p><img src="reference/figures/games.png" width="700" alt="Evaluation graphs of the first four games, light below the evaluation and dark above it. Black wins games 1, 2 and 3 and White wins game 4. In game 2 the side that searches 3 half moves ahead wins, in the others the side that searches 6."></p>
 <p><code><a href="reference/scale_colour_side.html">scale_fill_side()</a></code> and <code><a href="reference/scale_colour_side.html">scale_colour_side()</a></code> give <code>"White"</code> and <code>"1-0"</code> the light colour of the pieces, <code>"Black"</code> and <code>"0-1"</code> the dark one, and a draw, <code>"1/2-1/2"</code>, grey.</p>
 </div>
 <div class="section level2">

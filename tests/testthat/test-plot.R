@@ -44,13 +44,15 @@ test_that("the evaluation bar stands right of the board, White's part on White's
     tiles <- ggplot2::layer_data(p, 1)
     bar <- dplyr::filter(ggplot2::layer_data(p, 6), !is.na(fill))
     expect_gt(min(bar$xmin, bar$xmax), max(tiles$xmin, tiles$xmax))
-    expect_equal(bar$fill, unname(side_colours[c("White", "Black")]))
+    expect_equal(bar$fill, unname(board_colours[c("White_body", "Black_body")]))
     expect_equal(sort(abs(c(bar$ymin[1], bar$ymax[1]))), c(0.5, 2.5))
     expect_equal(sort(abs(c(bar$ymin[2], bar$ymax[2]))), c(2.5, 8.5))
   }
   expect_equal(nrow(ggplot2::layer_data(plot_position(start), 6)), 1)
-  expect_equal(tail(ggplot2::layer_data(plot_position(start, score = 0.25), 3)$label, 1), "0.25")
-  expect_false("0.25" %in% ggplot2::layer_data(plot_position(start), 3)$label)
+  expect_equal(ggplot2::layer_data(plot_position(start, score = 0.25), 7)$label, "0.25")
+  on_dark <- plot_position(start, score = 0.25) + ggplot2::theme(geom = ggplot2::element_geom(ink = "white"))
+  expect_equal(ggplot2::layer_data(on_dark, 7)$colour, "white")
+  expect_length(plot_position(start)$layers, 6)
   expect_match(ggplot2::get_alt_text(plot_position(start, score = 1)), "Evaluation bar: White's expected score is 1.00.$")
 })
 

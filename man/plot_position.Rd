@@ -18,9 +18,11 @@ are left out.}
 \item{flip}{If \code{TRUE}, the board is seen from Black's side.}
 
 \item{score}{White's expected score from \code{\link[=expected_score]{expected_score()}}, drawn as a
-bar to the right of the board that is light from White's side up to the
-score and dark above it, with the score written below. \code{NULL}, the
-default, draws no bar.}
+bar to the right of the board in the colours of the pieces, light from
+White's side up to the score and dark above it, with the score written
+below in the colour of the theme's text, which
+\code{theme(geom = element_geom(ink = ))} changes for dark backgrounds. \code{NULL},
+the default, draws no bar.}
 }
 \value{
 A ggplot object, which can be changed with \code{+}.

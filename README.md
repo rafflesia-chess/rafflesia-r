@@ -157,7 +157,7 @@ The result is a ggplot object with alt text that lists the pieces. Arrows can be
 
 ## Draw games
 
-`expected_score()` turns `cp` and `mate` into <span class="hl">White's expected score</span>, from 0 when Black wins to 1 when White wins, so that mates and large advantages fit on one axis. `geom_eval()` draws it over a game like the graph on the engine's page, `scale_y_eval()` labels the axis in pawns, and `theme_rafflesia()` puts the plot on the green of the board.
+`expected_score()` turns `cp` and `mate` into <span class="hl">White's expected score</span>, from 0 when Black wins to 1 when White wins, so that mates and large advantages fit on one axis. `geom_eval()` draws it over a game like the graph on the engine's page, and `scale_y_eval()` labels the axis in pawns. With a free x axis in each facet and no space added to it, each graph fills its panel. `theme_rafflesia()` puts a plot on the green of the board.
 
 ```r
 library(ggplot2)
@@ -167,10 +167,11 @@ rafflesia_games |>
   mutate(analyse_positions(fen, depth = 6)) |>
   ggplot(aes(ply, expected_score(cp, mate, fen))) +
   geom_eval() +
+  scale_x_continuous(expand = expansion()) +
   scale_y_eval() +
-  facet_wrap(vars(game)) +
+  facet_wrap(vars(game), scales = "free_x") +
   labs(x = "Half move") +
-  theme_rafflesia()
+  theme_minimal()
 ```
 
 <img src="man/figures/games.png" width="700" alt="Evaluation graphs of the first four games, light below the evaluation and dark above it. Black wins games 1, 2 and 3 and White wins game 4. In game 2 the side that searches 3 half moves ahead wins, in the others the side that searches 6." />
@@ -183,6 +184,6 @@ rafflesia_games |>
 
 ## Development
 
-The scripts in `data-raw` make the parts that are not written by hand. `engine.R` copies a release of the engine, `pieces.R` turns the drawings in `pieces.svg` into polygons with rims, `rafflesia_games.R` plays the games and writes them in PGN, `openings.R` adds moves and positions to Lichess's table of openings, and `figure.R` draws the figures above. After a new release of the engine, change its number in `engine.R` and run `engine.R`, `rafflesia_games.R` and `figure.R`.
+The scripts in `data-raw` make the parts that are not written by hand. `engine.R` copies a release of the engine, `pieces.R` turns the drawings in `pieces.svg` into polygons with rims, `rafflesia_games.R` plays the games and writes them in PGN, `openings.R` adds moves and positions to Lichess's table of openings, and `figure.R` draws the figures above, the graphs of the games from the code shown with them. After a new release of the engine, change its number in `engine.R` and run `engine.R`, `rafflesia_games.R` and `figure.R`.
 
-MIT licence, see [LICENSE](https://github.com/rafflesia-chess/rafflesia-r/blob/main/LICENSE). The engine and the pieces were made for this project and have the same licence. Lichess has placed its table of openings in the public domain (CC0).
+MIT licence, see [`LICENSE.md`](https://github.com/rafflesia-chess/rafflesia-r/blob/main/LICENSE.md). The engine and the pieces were made for this project and have the same licence. Lichess has placed its table of openings in the public domain (CC0).

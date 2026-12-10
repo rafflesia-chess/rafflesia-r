@@ -7,7 +7,10 @@
 #' @details
 #' `y` must be White's expected score from [expected_score()], and `x` the
 #' half move or the move. Each game needs a plot, a facet or a `group` of its
-#' own. [scale_y_eval()] labels the axis in pawns.
+#' own. [scale_y_eval()] labels the axis in pawns. With
+#' `scale_x_continuous(expand = expansion())` and, in facets,
+#' `scales = "free_x"`, each graph fills its panel from the first half move
+#' to the last.
 #'
 #' @param mapping,data The aesthetics and the data, as in other ggplot2
 #'   layers.
@@ -25,8 +28,9 @@
 #'   dplyr::mutate(analyse_positions(fen, depth = 4)) |>
 #'   ggplot(aes(ply, expected_score(cp, mate, fen))) +
 #'   geom_eval() +
+#'   scale_x_continuous(expand = expansion()) +
 #'   scale_y_eval() +
-#'   facet_wrap(vars(game)) +
+#'   facet_wrap(vars(game), scales = "free_x") +
 #'   theme_rafflesia()
 #'
 #' @export

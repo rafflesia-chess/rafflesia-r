@@ -33,8 +33,9 @@ rafflesia_games |>
   dplyr::mutate(analyse_positions(fen, depth = 4)) |>
   ggplot(aes(ply, expected_score(cp, mate, fen))) +
   geom_eval() +
+  scale_x_continuous(expand = expansion()) +
   scale_y_eval() +
-  facet_wrap(vars(game)) +
+  facet_wrap(vars(game), scales = "free_x") +
   theme_rafflesia()
 \dontshow{\}) # examplesIf}
 }

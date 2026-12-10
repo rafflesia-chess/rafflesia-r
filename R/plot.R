@@ -17,9 +17,11 @@
 #'   are left out.
 #' @param flip If `TRUE`, the board is seen from Black's side.
 #' @param score White's expected score from [expected_score()], drawn as a
-#'   bar to the right of the board that is light from White's side up to the
-#'   score and dark above it, with the score written below. `NULL`, the
-#'   default, draws no bar.
+#'   bar to the right of the board in the colours of the pieces, light from
+#'   White's side up to the score and dark above it, with the score written
+#'   below in the colour of the theme's text, which
+#'   `theme(geom = element_geom(ink = ))` changes for dark backgrounds. `NULL`,
+#'   the default, draws no bar.
 #'
 #' @return A ggplot object, which can be changed with `+`.
 #'
@@ -68,15 +70,16 @@ plot_position <- function(fen, arrows = NULL, flip = FALSE, score = NULL) {
       y = y + up * inside * upright,
       hjust = (across + 1) / 2,
       vjust = (up + 1) / 2
-    ) |>
-    dplyr::bind_rows(
-      if (!is.null(score)) {
-        tibble::tibble(
-          x = mean(bar_x), y = 4.5 - upright * (4 + bar_gap), label = format_score(score),
-          colour = board_colours[["outline"]], hjust = 0.5, vjust = 1
-        )
-      }
     )
+  label <- \(data, ...) {
+    ggplot2::geom_text(
+      ggplot2::aes(x, y, label = label, hjust = hjust, vjust = vjust, ...),
+      data = data, size = 2.6, fontface = "bold", inherit.aes = FALSE
+    )
+  }
+  score_label <- if (!is.null(score)) {
+    label(tibble::tibble(x = mean(bar_x), y = 4.5 - upright * (4 + bar_gap), label = format_score(score), hjust = 0.5, vjust = 1))
+  }
   arrow <- \(colour, width) {
     ggplot2::geom_segment(
       ggplot2::aes(xend = x_end, yend = y_end),
@@ -87,22 +90,25 @@ plot_position <- function(fen, arrows = NULL, flip = FALSE, score = NULL) {
   along <- \(scale) scale(transform = if (flip) "reverse" else "identity")
   frames <- dplyr::bind_rows(
     tibble::tibble(xmin = 0.5, xmax = 8.5, ymin = 0.5, ymax = 8.5, fill = NA_character_),
-    if (!is.null(score)) split_at_score(tibble::tibble(xmin = min(bar_x), xmax = max(bar_x)), score, 0.5, 8.5)
+    if (!is.null(score)) {
+      split_at_score(
+        tibble::tibble(xmin = min(bar_x), xmax = max(bar_x)), score, 0.5, 8.5,
+        c(White = board_colours[["White_body"]], Black = board_colours[["Black_body"]])
+      )
+    }
   )
 
   ggplot2::ggplot(tibble::tibble(x = rep(1:8, 8), y = rep(1:8, each = 8)), ggplot2::aes(x, y)) +
     ggplot2::geom_tile(ggplot2::aes(fill = board_colours[shade_of(x, y)])) +
     ggplot2::geom_polygon(ggplot2::aes(group = shape, fill = fill), data = shapes) +
-    ggplot2::geom_text(
-      ggplot2::aes(label = label, colour = colour, hjust = hjust, vjust = vjust),
-      data = coordinates, size = 2.6, fontface = "bold"
-    ) +
+    label(coordinates, colour = colour) +
     arrow(board_colours[["outline"]], 2.6) +
     arrow(board_colours[["arrow"]], 1.4) +
     ggplot2::geom_rect(
       ggplot2::aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax, fill = fill),
       data = frames, colour = board_colours[["outline"]], linewidth = 0.4, inherit.aes = FALSE
     ) +
+    score_label +
     ggplot2::scale_fill_identity() +
     ggplot2::scale_colour_identity() +
     along(ggplot2::scale_x_continuous) +
@@ -143,14 +149,14 @@ board_colours <- paint(c(
 
 side_colours <- paint(c(White = "spot", "1-0" = "spot", "1/2-1/2" = "sap", "0-1" = "char", Black = "char"))
 
-split_at_score <- function(data, score, low = 0, high = 1) {
+split_at_score <- function(data, score, low = 0, high = 1, colours = side_colours) {
   at <- low + (high - low) * score
   dplyr::bind_rows(
     White = dplyr::mutate(data, ymin = !!low, ymax = !!at),
     Black = dplyr::mutate(data, ymin = !!at, ymax = !!high),
     .id = "side"
   ) |>
-    dplyr::mutate(fill = unname(side_colours[side]))
+    dplyr::mutate(fill = unname(colours[side]))
 }
 
 format_score <- function(score) {

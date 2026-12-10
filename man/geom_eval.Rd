@@ -23,7 +23,10 @@ the evaluation graph of the engine's page.
 \details{
 \code{y} must be White's expected score from \code{\link[=expected_score]{expected_score()}}, and \code{x} the
 half move or the move. Each game needs a plot, a facet or a \code{group} of its
-own. \code{\link[=scale_y_eval]{scale_y_eval()}} labels the axis in pawns.
+own. \code{\link[=scale_y_eval]{scale_y_eval()}} labels the axis in pawns. With
+\code{scale_x_continuous(expand = expansion())} and, in facets,
+\code{scales = "free_x"}, each graph fills its panel from the first half move
+to the last.
 }
 \examples{
 \dontshow{if (rlang::is_installed("ggplot2", version = "4.0.0")) withAutoprint(\{ # examplesIf}
@@ -34,8 +37,9 @@ rafflesia_games |>
   dplyr::mutate(analyse_positions(fen, depth = 4)) |>
   ggplot(aes(ply, expected_score(cp, mate, fen))) +
   geom_eval() +
+  scale_x_continuous(expand = expansion()) +
   scale_y_eval() +
-  facet_wrap(vars(game)) +
+  facet_wrap(vars(game), scales = "free_x") +
   theme_rafflesia()
 \dontshow{\}) # examplesIf}
 }

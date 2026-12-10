@@ -54,6 +54,12 @@ A tibble with one row for each position:
 
   The same move in standard algebraic notation.
 
+- mark_pgn:
+
+  The mark of the move: `"!!"`, `"!"`, `"!?"`, `"?!"`, `"?"` or `"??"`,
+  written after the move or as the glyphs `$1` to `$6` of the PGN
+  standard, or `NA`.
+
 - comment:
 
   The comment on the move, without the clock and the evaluation.
@@ -87,8 +93,8 @@ so the positions can go straight into
 [`analyse_positions()`](https://rafflesia-chess.github.io/rafflesia-r/reference/analyse_positions.md).
 The moves are played by the rules from the standard starting position,
 or from the tag `FEN` when a game has one. Only the moves of the game
-itself are read: variations in brackets, annotation glyphs such as `$1`
-or `!?` and comments before the first move are left out.
+itself are read: variations in brackets, comments before the first move
+and annotation glyphs other than the six marks of moves are left out.
 
 A game with a move that is not legal gives one row of missing values,
 with one warning that names the games. Files can be in UTF-8 or in
@@ -106,7 +112,7 @@ to name their openings.
 ``` r
 games <- read_pgn(system.file("extdata", "rafflesia_games.pgn", package = "rafflesia"))
 games
-#> # A tibble: 3,106 × 16
+#> # A tibble: 3,106 × 17
 #>     game event     site  date  round white black result   ply fen   played san  
 #>    <int> <chr>     <chr> <chr> <chr> <chr> <chr> <fct>  <int> <chr> <chr>  <chr>
 #>  1     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        0 rnbq… e2e4   e4   
@@ -120,12 +126,13 @@ games
 #>  9     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        8 r1bq… e1g1   O-O  
 #> 10     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        9 r1bq… a7a6   a6   
 #> # ℹ 3,096 more rows
-#> # ℹ 4 more variables: comment <chr>, clock <dbl>, cp_pgn <int>, mate_pgn <int>
+#> # ℹ 5 more variables: mark_pgn <chr>, comment <chr>, clock <dbl>, cp_pgn <int>,
+#> #   mate_pgn <int>
 
 games |>
   dplyr::filter(game == 1) |>
   dplyr::mutate(evaluate_positions(fen))
-#> # A tibble: 117 × 17
+#> # A tibble: 117 × 18
 #>     game event     site  date  round white black result   ply fen   played san  
 #>    <int> <chr>     <chr> <chr> <chr> <chr> <chr> <fct>  <int> <chr> <chr>  <chr>
 #>  1     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        0 rnbq… e2e4   e4   
@@ -139,6 +146,6 @@ games |>
 #>  9     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        8 r1bq… e1g1   O-O  
 #> 10     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        9 r1bq… a7a6   a6   
 #> # ℹ 107 more rows
-#> # ℹ 5 more variables: comment <chr>, clock <dbl>, cp_pgn <int>, mate_pgn <int>,
-#> #   cp_static <int>
+#> # ℹ 6 more variables: mark_pgn <chr>, comment <chr>, clock <dbl>, cp_pgn <int>,
+#> #   mate_pgn <int>, cp_static <int>
 ```

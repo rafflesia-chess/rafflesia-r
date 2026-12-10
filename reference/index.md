@@ -32,6 +32,8 @@
   : Evaluate chess positions without search
 - [`expected_score()`](https://rafflesia-chess.github.io/rafflesia-r/reference/expected_score.md)
   : White's expected score
+- [`judge_moves()`](https://rafflesia-chess.github.io/rafflesia-r/reference/judge_moves.md)
+  : Judge moves
 - [`uci_engine()`](https://rafflesia-chess.github.io/rafflesia-r/reference/uci_engine.md)
   : Another chess engine
 - [`engine_version()`](https://rafflesia-chess.github.io/rafflesia-r/reference/engine_version.md)
@@ -41,6 +43,8 @@
 
 - [`plot_position()`](https://rafflesia-chess.github.io/rafflesia-r/reference/plot_position.md)
   : Draw a chess position
+- [`animate_game()`](https://rafflesia-chess.github.io/rafflesia-r/reference/animate_game.md)
+  : Animate a game
 - [`geom_eval()`](https://rafflesia-chess.github.io/rafflesia-r/reference/geom_eval.md)
   : Draw the evaluation over a game
 - [`scale_y_eval()`](https://rafflesia-chess.github.io/rafflesia-r/reference/scale_y_eval.md)

@@ -52,9 +52,10 @@ Notation](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation)
 move in UCI notation, the square it starts from and the square it goes
 to, as engines write moves. `san` is the same move in standard algebraic
 notation (SAN), as books and websites write them. The tags of the games,
-such as `white_elo`, are columns too, and so are the comments, the clock
-times that Lichess and Chess.com write, and the evaluations of games
-analysed on Lichess, in `cp_pgn` and `mate_pgn`.
+such as `white_elo`, are columns too, and so are the marks of the moves
+such as `?!` in `mark_pgn`, the comments, the clock times that Lichess
+and Chess.com write, and the evaluations of games analysed on Lichess,
+in `cp_pgn` and `mate_pgn`.
 [`write_pgn()`](https://rafflesia-chess.github.io/rafflesia-r/reference/write_pgn.md)
 writes such a table back to a file.
 
@@ -184,6 +185,36 @@ judges the pieces on the board without looking at any move. It takes
 well under a millisecond for each position, but it is only meaningful
 when nothing is about to be captured.
 
+## Judge moves
+
+[`judge_moves()`](https://rafflesia-chess.github.io/rafflesia-r/reference/judge_moves.md)
+marks the moves that lose some of the expected score of the side that
+played them: `?!` from 0.05, `?` from 0.10 and `??` from 0.15, the
+limits of Lichess. The engine’s best move is not marked:
+
+``` r
+
+games |>
+  filter(game == 1) |>
+  mutate(analyse_positions(fen, depth = 6), judge_moves(fen, played, cp, mate, move)) |>
+  filter(!is.na(mark)) |>
+  select(ply, san, lost, mark)
+#> # A tibble: 3 x 4
+#>     ply san     lost mark 
+#>   <int> <chr>  <dbl> <chr>
+#> 1     4 Bb5   0.0552 ?!   
+#> 2    10 Bc4   0.0845 ?!   
+#> 3    84 Qa5   0.0589 ?!   
+```
+
+`lost` is the share of the expected score that the move lost.
+[`write_pgn()`](https://rafflesia-chess.github.io/rafflesia-r/reference/write_pgn.md)
+writes the marks as `mark_pgn`, and
+[`plot_position()`](https://rafflesia-chess.github.io/rafflesia-r/reference/plot_position.md)
+and
+[`animate_game()`](https://rafflesia-chess.github.io/rafflesia-r/reference/animate_game.md)
+draw them.
+
 ## Another engine
 
 Any engine that speaks the [UCI
@@ -220,9 +251,45 @@ d4 and, to the right, an evaluation bar that is light up to just above
 the middle and labelled 0.53](reference/figures/position.png)
 
 The result is a ggplot object with alt text that lists the pieces.
-Arrows can be written in either notation. `score` adds the evaluation
-bar, light from White’s side up to White’s expected score (see below).
-Drawing needs ggplot2 4.0.0 or later.
+Arrows can be written in either notation, and `white` and `black` write
+the names of the players. `last` shades the squares of the move that led
+to the position, and `mark` adds its mark in a circle, green for good
+moves and warm for bad ones. `score` adds the evaluation bar, light from
+White’s side up to White’s expected score (see below). Drawing needs
+ggplot2 4.0.0 or later.
+
+## Animate a game
+
+[`animate_game()`](https://rafflesia-chess.github.io/rafflesia-r/reference/animate_game.md)
+writes a game as a GIF, with the pieces sliding from square to square,
+the last move shaded, the marks of the moves, the evaluation bar
+following the game and the names of the players. It needs the gifski
+package. The package has game 12 of the 2026 World Championship, which
+Javokhir Sindarov won against Gukesh D with a queen sacrifice, without
+its annotations:
+
+``` r
+
+game <- read_pgn(system.file("extdata", "gukesh_sindarov.pgn", package = "rafflesia"))
+game |>
+  mutate(analyse_positions(fen, depth = 10), judge_moves(fen, played, cp, mate, move)) |>
+  animate_game(
+    "game.gif", score = expected_score(cp, mate, fen), mark = mark,
+    white = paste0(white, " (", white_elo, ")"), black = paste0(black, " (", black_elo, ")")
+  )
+```
+
+![Game 12 of the 2026 World Championship, Gukesh D (2710) with White
+against Sindarov, Javokhir (2782), with the pieces sliding from square
+to square, the squares of each move shaded and the evaluation bar beside
+the board moving with them. Rafflesia marks 23. Reg1, 25. Kc1, 26. Kd2
+and 35. Kb1 with ?! in a yellow circle and 37. Kb2 with ?? in a red one.
+Black gives up the queen with 33... Qe2+ and mates with 39...
+Rxa2.](reference/figures/game.gif)
+
+Each half move lasts a second by default, of which the piece slides for
+0.4 seconds at 25 frames per second. A frame takes about 0.05 seconds to
+draw, so the 78 half moves of this game take about a minute.
 
 ## Draw games
 

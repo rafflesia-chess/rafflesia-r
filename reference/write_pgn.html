@@ -56,8 +56,10 @@ Notation (PGN), which chess websites and programs can import.</p>
 <dd><p>A data frame with one row for each position, in the order of
 play, and the columns <code>game</code>, <code>fen</code> and <code>played</code>, the move played in
 each position in UCI or standard algebraic notation, with <code>NA</code> at the end
-of the game. Columns <code>comment</code>, <code>clock</code>, <code>cp_pgn</code> and <code>mate_pgn</code>, as
-from <code><a href="read_pgn.html">read_pgn()</a></code>, are written as comments on the moves.</p></dd>
+of the game. Columns <code>mark_pgn</code>, <code>comment</code>, <code>clock</code>, <code>cp_pgn</code> and
+<code>mate_pgn</code>, as from <code><a href="read_pgn.html">read_pgn()</a></code>, are written with the moves: the marks as
+the glyphs <code>$1</code> to <code>$6</code> of the PGN standard, the rest as comments. Marks
+from <code><a href="judge_moves.html">judge_moves()</a></code> are written with <code>dplyr::mutate(mark_pgn = mark)</code>.</p></dd>
 
 
 <dt id="arg-file">file<a class="anchor" aria-label="anchor" href="#arg-file"></a></dt>

@@ -11,7 +11,8 @@ package and runs inside R through 'V8', so no chess program has to be
 installed. Any engine that speaks the 'UCI' protocol, such as
 'Stockfish', can be used instead. The search goes to a fixed depth by
 default, so the same positions give the same results on every computer.
-Positions and the evaluation over games are drawn with 'ggplot2'.
+Positions and the evaluation over games are drawn with 'ggplot2', and
+games are animated as GIFs with 'gifski'.
 
 ## Details
 
@@ -39,9 +40,13 @@ and
 [`evaluate_positions()`](https://rafflesia-chess.github.io/rafflesia-r/reference/evaluate_positions.md)
 judges them without search.
 [`expected_score()`](https://rafflesia-chess.github.io/rafflesia-r/reference/expected_score.md)
-turns evaluations into White's expected score.
+turns evaluations into White's expected score, and
+[`judge_moves()`](https://rafflesia-chess.github.io/rafflesia-r/reference/judge_moves.md)
+marks the moves that lose some of it.
 [`plot_position()`](https://rafflesia-chess.github.io/rafflesia-r/reference/plot_position.md)
-draws a position, and
+draws a position,
+[`animate_game()`](https://rafflesia-chess.github.io/rafflesia-r/reference/animate_game.md)
+writes a game as a GIF, and
 [`geom_eval()`](https://rafflesia-chess.github.io/rafflesia-r/reference/geom_eval.md),
 [`scale_y_eval()`](https://rafflesia-chess.github.io/rafflesia-r/reference/scale_y_eval.md),
 [`scale_colour_side()`](https://rafflesia-chess.github.io/rafflesia-r/reference/scale_colour_side.md)

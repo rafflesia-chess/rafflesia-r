@@ -21,10 +21,13 @@ write_pgn(data, file)
   A data frame with one row for each position, in the order of play, and
   the columns `game`, `fen` and `played`, the move played in each
   position in UCI or standard algebraic notation, with `NA` at the end
-  of the game. Columns `comment`, `clock`, `cp_pgn` and `mate_pgn`, as
-  from
+  of the game. Columns `mark_pgn`, `comment`, `clock`, `cp_pgn` and
+  `mate_pgn`, as from
   [`read_pgn()`](https://rafflesia-chess.github.io/rafflesia-r/reference/read_pgn.md),
-  are written as comments on the moves.
+  are written with the moves: the marks as the glyphs `$1` to `$6` of
+  the PGN standard, the rest as comments. Marks from
+  [`judge_moves()`](https://rafflesia-chess.github.io/rafflesia-r/reference/judge_moves.md)
+  are written with `dplyr::mutate(mark_pgn = mark)`.
 
 - file:
 

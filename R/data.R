@@ -6,7 +6,7 @@
 #' @details
 #' Each of 12 openings was played twice, so that both settings had White
 #' once. The moves of the opening were given, and all later moves are the best
-#' moves that 'Rafflesia' 0.5.1 found at the depth of the side to move. The
+#' moves that 'Rafflesia' 0.5.2 found at the depth of the side to move. The
 #' games are played by the engine alone, so they show how depth affects its
 #' play and say nothing about how people play.
 #'
@@ -14,7 +14,7 @@
 #' fifty moves by each side without a capture or a pawn move, or a king alone
 #' against a king with at most one bishop or knight.
 #'
-#' @format A tibble with 2,817 rows and 8 columns. Each row is a position, and
+#' @format A tibble with 3,106 rows and 8 columns. Each row is a position, and
 #'   the last row of a game is its final position.
 #' \describe{
 #'   \item{game}{The number of the game, from 1 to 24.}

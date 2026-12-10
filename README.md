@@ -28,8 +28,8 @@ best
 #> # A tibble: 2 x 7
 #>   fen                                                       move     cp  mate depth nodes line 
 #>   <chr>                                                     <chr> <int> <int> <int> <dbl> <lis>
-#> 1 r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQ~ b1c3     25    NA    10 30732 <chr>
-#> 2 6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1                         a1a8     NA     1     1    20 <chr>
+#> 1 r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQ~ d2d4     28    NA    10 27373 <chr>
+#> 2 6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1                         a1a8     NA     1     1    21 <chr>
 ```
 
 `cp` is the evaluation in hundredths of a pawn and `mate` the number of moves to mate. Both are <span class="hl">positive when White is better</span>. `line` holds the best moves for both sides.
@@ -42,14 +42,14 @@ On a MacBook Pro with an M4 Pro, 100 positions from `rafflesia_games` took on av
 
 | Depth | Time per position |
 |---|---|
-| 6 | 5 ms |
-| 8 | 18 ms |
-| 10 | 60 ms |
-| 12 | 169 ms |
+| 6 | 3 ms |
+| 8 | 13 ms |
+| 10 | 81 ms |
+| 12 | 279 ms |
 
 ## Add the results to a table
 
-`rafflesia_games` has the 2,817 positions of 24 games that the engine played against itself, with one side looking 3 half moves ahead and the other 6. Inside `mutate()`, the results become columns of the table:
+`rafflesia_games` has the 3,106 positions of 24 games that the engine played against itself, with one side looking 3 half moves ahead and the other 6. Inside `mutate()`, the results become columns of the table:
 
 ```r
 library(dplyr)
@@ -58,14 +58,14 @@ rafflesia_games |>
   filter(game == 1) |>
   mutate(analyse_positions(fen, depth = 6)) |>
   select(ply, played, move, cp, mate)
-#> # A tibble: 91 x 5
+#> # A tibble: 117 x 5
 #>      ply played move     cp  mate
 #>    <int> <chr>  <chr> <int> <int>
-#>  1     0 e2e4   e2e4     13    NA
-#>  2     1 e7e5   d7d5     21    NA
-#>  3     2 g1f3   b1c3     29    NA
-#>  4     3 b8c6   d7d5     25    NA
-#> # i 87 more rows
+#>  1     0 e2e4   d2d4     12    NA
+#>  2     1 e7e5   d7d5     18    NA
+#>  3     2 g1f3   d2d4     13    NA
+#>  4     3 b8c6   d7d5     21    NA
+#> # i 113 more rows
 ```
 
 `evaluate_positions()` judges the pieces on the board without looking at any move. It takes well under a millisecond for each position, but it is only meaningful when nothing is about to be captured.
@@ -78,7 +78,7 @@ rafflesia_games |>
 with(best[1, ], plot_position(fen, arrows = move, score = expected_score(cp, mate, fen)))
 ```
 
-<img src="man/figures/position.png" width="400" alt="A chess board after the moves e4 e5, Nf3 Nc6, with an arrow from b1 to c3 and, to the right, an evaluation bar that is light up to just above the middle and labelled 0.52" />
+<img src="man/figures/position.png" width="400" alt="A chess board after the moves e4 e5, Nf3 Nc6, with an arrow from d2 to d4 and, to the right, an evaluation bar that is light up to just above the middle and labelled 0.53" />
 
 The result is a ggplot object with alt text that lists the pieces. `score` adds the evaluation bar, light from White's side up to White's expected score (see below). Drawing needs ggplot2 4.0.0 or later.
 
@@ -100,7 +100,7 @@ rafflesia_games |>
   theme_rafflesia()
 ```
 
-<img src="man/figures/games.png" width="700" alt="Evaluation graphs of the first four games, light below the evaluation and dark above it. Black wins games 1 and 3 and White wins games 2 and 4, each time the side that searches 6 half moves ahead." />
+<img src="man/figures/games.png" width="700" alt="Evaluation graphs of the first four games, light below the evaluation and dark above it. Black wins games 1, 2 and 3 and White wins game 4. In game 2 the side that searches 3 half moves ahead wins, in the others the side that searches 6." />
 
 `scale_fill_side()` and `scale_colour_side()` give `"White"` and `"1-0"` the light colour of the pieces, `"Black"` and `"0-1"` the dark one, and a draw, `"1/2-1/2"`, grey.
 

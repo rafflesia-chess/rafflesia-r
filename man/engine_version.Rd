@@ -7,7 +7,7 @@
 engine_version()
 }
 \value{
-A string, such as \code{"0.5.1"}.
+A string, such as \code{"0.5.2"}.
 }
 \description{
 Gives the release of 'Rafflesia' that is part of the package. Results can

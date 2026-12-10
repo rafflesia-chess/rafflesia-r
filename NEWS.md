@@ -1,6 +1,6 @@
 # rafflesia (development version)
 
-- Release 0.5.1 of the engine, which can list the legal moves of a position. `rafflesia_games` was played again with it and has 2,817 positions.
+- Release 0.5.2 of the engine, which can list the legal moves of a position and knows attacks on more valuable or unguarded pieces. `rafflesia_games` was played again with it and has 3,106 positions.
 - A position that occurs several times, with the same moves, is searched once, so games that share an opening take less time.
 - `plot_position()` draws the board of the engine's page (<https://rafflesia-chess.github.io>): its colours, pieces at 82% of the square, coordinates inside the squares at the edge, and arrows with an outline. With `score`, it adds an evaluation bar beside the board, with the score written below.
 - `expected_score()` turns evaluations and mates into White's expected score, from 0 when Black wins to 1 when White wins.

@@ -24,14 +24,14 @@ library(dplyr)
 games <- read_pgn(system.file("extdata", "rafflesia_games.pgn", package = "rafflesia"))
 games |>
   select(game, white, black, ply, fen, played, san)
-#> # A tibble: 3,106 x 7
+#> # A tibble: 2,725 x 7
 #>    game white                    black                      ply fen                     played san  
 #>   <int> <chr>                    <chr>                    <int> <chr>                   <chr>  <chr>
-#> 1     1 Rafflesia 0.5.2, depth 3 Rafflesia 0.5.2, depth 6     0 rnbqkbnr/pppppppp/8/8/~ e2e4   e4   
-#> 2     1 Rafflesia 0.5.2, depth 3 Rafflesia 0.5.2, depth 6     1 rnbqkbnr/pppppppp/8/8/~ e7e5   e5   
-#> 3     1 Rafflesia 0.5.2, depth 3 Rafflesia 0.5.2, depth 6     2 rnbqkbnr/pppp1ppp/8/4p~ g1f3   Nf3  
-#> 4     1 Rafflesia 0.5.2, depth 3 Rafflesia 0.5.2, depth 6     3 rnbqkbnr/pppp1ppp/8/4p~ b8c6   Nc6  
-#> # i 3,102 more rows
+#> 1     1 Rafflesia 0.6.0, depth 3 Rafflesia 0.6.0, depth 6     0 rnbqkbnr/pppppppp/8/8/~ e2e4   e4   
+#> 2     1 Rafflesia 0.6.0, depth 3 Rafflesia 0.6.0, depth 6     1 rnbqkbnr/pppppppp/8/8/~ e7e5   e5   
+#> 3     1 Rafflesia 0.6.0, depth 3 Rafflesia 0.6.0, depth 6     2 rnbqkbnr/pppp1ppp/8/4p~ g1f3   Nf3  
+#> 4     1 Rafflesia 0.6.0, depth 3 Rafflesia 0.6.0, depth 6     3 rnbqkbnr/pppp1ppp/8/4p~ b8c6   Nc6  
+#> # i 2,721 more rows
 ```
 
 Each game has a row for the position before each move and one for its final position. `fen` is the position in [Forsyth-Edwards Notation](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) (FEN), which most chess programs and websites can copy. `played` is the move in <span class="hl">UCI notation</span>, the square it starts from and the square it goes to, as engines write moves. `san` is the same move in <span class="hl">standard algebraic notation</span> (SAN), as books and websites write them. The tags of the games, such as `white_elo`, are columns too, and so are the marks of the moves such as `?!` in `mark_pgn`, the comments, the clock times that Lichess and Chess.com write, and the evaluations of games analysed on Lichess, in `cp_pgn` and `mate_pgn`. `write_pgn()` writes such a table back to a file.
@@ -67,14 +67,13 @@ games |>
   slice_tail(n = 1, by = game) |>
   count(eco, opening, sort = TRUE)
 #> # A tibble: 19 x 3
-#>   eco   opening                                           n
-#>   <chr> <chr>                                         <int>
-#> 1 A80   Dutch Defense                                     2
-#> 2 B12   Caro-Kann Defense: Advance Variation              2
-#> 3 C10   French Defense: Hecht-Reefschläger Variation      2
-#> 4 D30   Queen's Gambit Declined                           2
-#> 5 E21   Nimzo-Indian Defense: Three Knights Variation     2
-#> # i 14 more rows
+#>   eco   opening                                                              n
+#>   <chr> <chr>                                                            <int>
+#> 1 A22   English Opening: King's English Variation, Two Knights Variation     2
+#> 2 A80   Dutch Defense                                                        2
+#> 3 D37   Queen's Gambit Declined: Three Knights Variation                     2
+#> 4 D45   Semi-Slav Defense: Main Line                                         2
+#> # i 15 more rows
 ```
 
 ## Analyse positions
@@ -88,10 +87,10 @@ best <- analyse_positions(c(
 ))
 best
 #> # A tibble: 2 x 7
-#>   fen                                                       move     cp  mate depth nodes line 
-#>   <chr>                                                     <chr> <int> <int> <int> <dbl> <lis>
-#> 1 r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQ~ d2d4     28    NA    10 27373 <chr>
-#> 2 6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1                         a1a8     NA     1     1    21 <chr>
+#>   fen                                                            move     cp  mate depth nodes line 
+#>   <chr>                                                          <chr> <int> <int> <int> <dbl> <lis>
+#> 1 r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - ~ f1c4     25    NA    10 43169 <chr>
+#> 2 6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1                              a1a8     NA     1     1    20 <chr>
 ```
 
 `cp` is the evaluation in hundredths of a pawn and `mate` the number of moves to mate. Both are <span class="hl">positive when White is better</span>. `line` holds the best moves for both sides.
@@ -104,10 +103,10 @@ On a MacBook Pro with an M4 Pro, 100 positions from `rafflesia_games` took on av
 
 | Depth | Time per position |
 |---|---|
-| 6 | 3 ms |
-| 8 | 13 ms |
-| 10 | 81 ms |
-| 12 | 279 ms |
+| 6 | 4 ms |
+| 8 | 14 ms |
+| 10 | 50 ms |
+| 12 | 172 ms |
 
 ## Add the results to a table
 
@@ -121,10 +120,10 @@ games |>
 #> # A tibble: 117 x 5
 #>     ply san   best     cp  mate
 #>   <int> <chr> <chr> <int> <int>
-#> 1     0 e4    d4       12    NA
-#> 2     1 e5    d5       18    NA
-#> 3     2 Nf3   d4       13    NA
-#> 4     3 Nc6   d5       21    NA
+#> 1     0 e4    e4       24    NA
+#> 2     1 e5    e5       18    NA
+#> 3     2 Nf3   Nf3      18    NA
+#> 4     3 Nc6   Nc6      19    NA
 #> # i 113 more rows
 ```
 
@@ -136,16 +135,16 @@ games |>
 
 ```r
 games |>
-  filter(game == 1) |>
+  filter(game == 3) |>
   mutate(analyse_positions(fen, depth = 6), judge_moves(fen, played, cp, mate, move)) |>
   filter(!is.na(mark)) |>
   select(ply, san, lost, mark)
 #> # A tibble: 3 x 4
 #>     ply san     lost mark 
 #>   <int> <chr>  <dbl> <chr>
-#> 1     4 Bb5   0.0552 ?!   
-#> 2    10 Bc4   0.0845 ?!   
-#> 3    84 Qa5   0.0589 ?!   
+#> 1    56 Re7   0.0666 ?!   
+#> 2    58 Qg3   0.255  ??   
+#> 3    62 Qd5   0.0771 ?!   
 ```
 
 `lost` is the share of the expected score that the move lost. `write_pgn()` writes the marks as `mark_pgn`, and `plot_position()` and `animate_game()` draw them.

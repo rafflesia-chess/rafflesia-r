@@ -21,5 +21,5 @@ test_that("games are named by their last named position", {
     dplyr::mutate(opening_of(fen)) |>
     tidyr::fill(eco, opening, .by = game) |>
     dplyr::slice_tail(n = 1, by = game)
-  expect_equal(named$eco[1:2], c("C65", "C48"))
+  expect_equal(named$eco[1:2], c("C48", "C48"))
 })

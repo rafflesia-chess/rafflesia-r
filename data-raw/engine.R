@@ -1,4 +1,4 @@
-release <- "0.5.2"
+release <- "0.6.0"
 
-stringr::str_glue("https://raw.githubusercontent.com/rafflesia-chess/rafflesia/v{release}/rafflesia.js") |>
-  download.file("inst/js/rafflesia.js", mode = "wb")
+stringr::str_glue("https://github.com/rafflesia-chess/rafflesia/releases/download/v{release}/rafflesia-net.js") |>
+  download.file("inst/js/rafflesia-net.js", mode = "wb")

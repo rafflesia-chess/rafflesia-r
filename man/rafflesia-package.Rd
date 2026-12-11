@@ -27,8 +27,9 @@ with ggplot2. \link{rafflesia_games} has games to try them on, and
 \code{\link[=engine_version]{engine_version()}} names the release of the engine.
 
 The engine is started when it is first needed and runs on one processor
-core. It is the file \code{js/rafflesia.js} of the package, an unchanged copy
-of a release on \url{https://github.com/rafflesia-chess/rafflesia}.
+core. It is the file \code{js/rafflesia-net.js} of the package, the engine with
+a neural network, an unchanged copy of a release on
+\url{https://github.com/rafflesia-chess/rafflesia}.
 }
 \seealso{
 Useful links:

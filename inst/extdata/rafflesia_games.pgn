@@ -2,466 +2,436 @@
 [Site "rafflesia-r"]
 [Date "????.??.??"]
 [Round "1"]
-[White "Rafflesia 0.5.2, depth 3"]
-[Black "Rafflesia 0.5.2, depth 6"]
+[White "Rafflesia 0.6.0, depth 3"]
+[Black "Rafflesia 0.6.0, depth 6"]
 [Result "0-1"]
 
-1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. d4 exd4 5. O-O a6 6. Bc4 Nxe4 7. Bd5 Nf6 8.
-Re1+ Be7 9. Bb3 d5 10. Nxd4 O-O 11. Nxc6 bxc6 12. Nc3 Bd6 13. Qd3 Re8 14. Be3
-Ng4 15. h3 Nxe3 16. Rxe3 Rxe3 17. Qxe3 Be6 18. Re1 Qh4 19. Qd3 Bc5 20. Qf3 Re8
-21. Ba4 Bd7 22. Rxe8+ Bxe8 23. Qf5 g6 24. Qf3 a5 25. a3 Kg7 26. Bb3 Bd7 27. Ba4
-Bd4 28. Nxd5 Bxb2 29. Nc3 Qd4 30. Nd1 Bxa3 31. Nc3 Bb2 32. Nd1 Qxa4 33. Nxb2
-Qxc2 34. Nd3 Bf5 35. Ne5 Qc1+ 36. Kh2 c5 37. Qd5 Be6 38. Qe4 c4 39. Nc6 a4 40.
-Qe5+ Kh6 41. Nd8 a3 42. Nxe6 fxe6 43. Qa5 c3 44. Qa7 c2 45. Qa4 g5 46. h4 Qb2
-47. hxg5+ Kxg5 48. Qa5+ Kf6 49. Qxc7 c1=Q 50. Qd8+ Kf5 51. Qf8+ Qf6 52. g4+ Kg5
-53. Qxf6+ Kxf6 54. g5+ Qxg5 55. f4 Qxf4+ 56. Kg2 a2 57. Kh3 a1=Q 58. Kg2 Qaf1#
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. Nc3 Bd6 5. d4 exd4 6. Nxd4 a6 7. Be2 O-O 8.
+Nf5 Bb4 9. O-O Bxc3 10. bxc3 Nxe4 11. Nxg7 Kxg7 12. c4 Kg8 13. Bb2 d6 14. Bd3
+f5 15. f3 Nc5 16. Re1 Rf7 17. f4 Qf8 18. a4 Bd7 19. a5 Re8 20. Qd2 Rfe7 21.
+Rxe7 Qxe7 22. Rf1 Qe3+ 23. Qxe3 Rxe3 24. Rd1 Nxa5 25. Ra1 Nxd3 26. cxd3 Rxd3
+27. Rxa5 Rd1+ 28. Kf2 Rd2+ 29. Ke3 Rxb2 30. c5 Rxg2 31. cxd6 cxd6 32. Rd5 Bc6
+33. Rxd6 Rxh2 34. Rf6 Be4 35. Rd6 Rh3+ 36. Ke2 Kf7 37. Rd8 a5 38. Ra8 Rf3 39.
+Rxa5 Kf6 40. Ra8 Rxf4 41. Rh8 Rh4 42. Kf2 f4 43. Rb8 Rh2+ 44. Kf1 Rb2 45. Rf8+
+Ke5 46. Rxf4 Kxf4 47. Kg1 Bf3 48. Kf1 Bg4 49. Kg1 b5 50. Kh1 b4 51. Kg1 h5 52.
+Kh1 Re2 53. Kg1 b3 54. Kf1 h4 55. Kg1 h3 56. Kh1 Ke5 57. Kg1 b2 58. Kh1 b1=Q#
 0-1
 
 [Event "Rafflesia against itself"]
 [Site "rafflesia-r"]
 [Date "????.??.??"]
 [Round "2"]
-[White "Rafflesia 0.5.2, depth 6"]
-[Black "Rafflesia 0.5.2, depth 3"]
-[Result "0-1"]
+[White "Rafflesia 0.6.0, depth 6"]
+[Black "Rafflesia 0.6.0, depth 3"]
+[Result "1-0"]
 
-1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. Nc3 Nd4 5. Nxe5 Nxb5 6. Nxb5 Nxe4 7. d3 a6
-8. dxe4 axb5 9. Qd5 Qf6 10. Ng4 Qe6 11. Qxe6+ dxe6 12. Bf4 Ra4 13. Bxc7 Rxe4+
-14. Ne3 Bc5 15. O-O Bd4 16. c3 Bxe3 17. fxe3 Rxe3 18. Kf2 Rd3 19. Rad1 Rxd1 20.
-Rxd1 Ke7 21. Be5 f6 22. Bc7 e5 23. Rd5 Bd7 24. Rd2 Ra8 25. a3 Bc6 26. Kg3 Rc8
-27. Bb6 Ke6 28. Rd8 Rxd8 29. Bxd8 Kf5 30. Be7 g6 31. Bd6 e4 32. Bc5 Bd5 33. Be3
-Bb3 34. Bf2 Bc4 35. b4 h6 36. Bd4 h5 37. Kh4 Be6 38. Kg3 Bd7 39. Be3 Bc6 40.
-Bd4 Bd5 41. Bb6 Bc4 42. Bd4 Be6 43. Kf2 h4 44. Ke3 Bc4 45. Kf2 h3 46. gxh3 Be6
-47. Ke2 Kg5 48. Ke3 Bd5 49. Bc5 Kf5 50. Kd4 Bc4 51. Be7 Be6 52. h4 Bc4 53. a4
-Be2 54. a5 Bc4 55. Bc5 Kf4 56. Bf8 Kf3 57. Bh6 f5 58. Bg5 Be6 59. Ke5 Bb3 60.
-Kf6 e3 61. Bxe3 Kxe3 62. Kxg6 f4 63. h5 Bc2+ 64. Kg7 f3 65. c4 f2 66. h6 f1=Q
-67. cxb5 Qxb5 68. Kf8 Qxb4+ 69. Kg8 Qh4 70. Kf7 Qxh6 71. Ke7 Qxh2 72. Kd8 Qd2+
-73. Kc7 Be4 74. a6 bxa6 75. Kb6 a5 76. Ka7 a4 77. Kb8 a3 78. Kc8 a2 79. Kc7
-a1=Q 80. Kc8 Qa6+ 81. Kb8 Qb7# 0-1
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. Nc3 Bc5 5. Bxc6 dxc6 6. Qe2 Bd6 7. Nd1 a5 8.
+a3 Bg4 9. Ne3 h5 10. h3 Bxf3 11. Qxf3 Bc5 12. Qg3 Qe7 13. d3 O-O-O 14. Nf5 Qe6
+15. Nxg7 Qd7 16. Bg5 h4 17. Qf3 Ne8 18. Bxd8 Qxd8 19. Nf5 Nd6 20. O-O-O Qg5+
+21. Ne3 f5 22. exf5 Bd4 23. Kb1 Qf4 24. c3 Qxf3 25. gxf3 Bxe3 26. fxe3 Nxf5 27.
+Rhe1 Ng3 28. Ka2 Rh6 29. f4 e4 30. dxe4 Nxe4 31. Rd4 Re6 32. a4 Re8 33. Red1
+Nf2 34. Rf1 Ne4 35. f5 b5 36. Rf4 Nd6 37. e4 c5 38. Rd5 Rxe4 39. Rxe4 Nxe4 40.
+axb5 Kb7 41. Re5 Ng5 42. f6 Nf7 43. Rh5 Nd6 44. Rxh4 a4 45. c4 Ka7 46. Ka3 Kb7
+47. Kxa4 Nf5 48. Rh5 Nd4 49. Rxc5 Kb8 50. Kb4 Nf3 51. f7 Kb7 52. f8=Q Ng1 53.
+Qe7 Ka8 54. Qd8+ Ka7 55. Rxc7+ Kb6 56. Qb8# 1-0
 
 [Event "Rafflesia against itself"]
 [Site "rafflesia-r"]
 [Date "????.??.??"]
 [Round "3"]
-[White "Rafflesia 0.5.2, depth 3"]
-[Black "Rafflesia 0.5.2, depth 6"]
+[White "Rafflesia 0.6.0, depth 3"]
+[Black "Rafflesia 0.6.0, depth 6"]
 [Result "0-1"]
 
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Nc3 Bc5 5. a3 a6 6. b4 Bb6 7. O-O d6 8. d3
-O-O 9. h3 Nd4 10. Nd5 Nxd5 11. Bxd5 c6 12. Ba2 Qf6 13. Nxd4 Bxd4 14. Be3 Bxa1
-15. Qxa1 Be6 16. c4 a5 17. bxa5 Rxa5 18. Qc3 Rfa8 19. Bc1 b5 20. Rd1 h6 21. Bb2
-Qg5 22. d4 bxc4 23. Bxc4 Bxc4 24. Qxc4 Rb8 25. Bc3 Rxa3 26. dxe5 dxe5 27. Qxc6
-f6 28. Qc7 Rbb3 29. Qc8+ Kh7 30. Bd2 Qg6 31. Qf5 Rd3 32. Kh2 Ra2 33. Qxg6+ Kxg6
-34. f4 exf4 35. e5 fxe5 36. Bxf4 Rxd1 37. Bxe5 Rdd2 38. Kg3 Kf5 39. Bc7 Rxg2+
-40. Kh4 Ra3 41. Bd8 g5+ 42. Bxg5 hxg5+ 43. Kh5 Rxh3# 0-1
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Nc3 Bc5 5. O-O O-O 6. h3 d6 7. d3 h6 8. a3
+Nd4 9. Ba2 Nxf3+ 10. Qxf3 a5 11. Be3 Ra6 12. Qd1 Rb6 13. Rb1 Bxe3 14. fxe3 Be6
+15. a4 Bxa2 16. Nxa2 d5 17. exd5 Nxd5 18. Qd2 f5 19. c4 Nb4 20. Nxb4 Rxb4 21.
+Qc2 f4 22. Rbe1 fxe3 23. Rxf8+ Kxf8 24. Rxe3 Qd4 25. Qf2+ Kg8 26. Re2 Qxd3 27.
+Rxe5 Kh7 28. Kh2 Rxa4 29. Re7 Qd6+ 30. Qg3 Qxe7 31. Qd3+ Kh8 32. Qd5 Qd6+ 33.
+Qxd6 cxd6 34. b3 Rb4 35. h4 Rxb3 36. h5 Rc3 37. g4 Rxc4 38. g5 Rh4+ 39. Kg3
+hxg5 40. h6 Rxh6 41. Kf2 Rf6+ 42. Kg2 b5 43. Kh2 Kg8 44. Kg2 d5 45. Kh2 b4 46.
+Kg2 d4 47. Kg3 d3 48. Kh2 d2 49. Kg2 d1=Q 50. Kh2 Qc2+ 51. Kg3 Kf7 52. Kh3 Qa2
+53. Kg3 a4 54. Kh3 Qf2 55. Kg4 Qh4# 0-1
 
 [Event "Rafflesia against itself"]
 [Site "rafflesia-r"]
 [Date "????.??.??"]
 [Round "4"]
-[White "Rafflesia 0.5.2, depth 6"]
-[Black "Rafflesia 0.5.2, depth 3"]
+[White "Rafflesia 0.6.0, depth 6"]
+[Black "Rafflesia 0.6.0, depth 3"]
 [Result "1-0"]
 
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Na5 5. Be2 d5 6. d4 dxe4 7. Nxe5 Be7 8.
-O-O Nf6 9. b4 Nc6 10. Qa4 Bd7 11. b5 Nxe5 12. dxe5 Nd5 13. Qxe4 c6 14. c4 f5
-15. Qd4 Qb6 16. Qd1 Nb4 17. a3 cxb5 18. axb4 bxc4 19. Bxc4 Rc8 20. Be3 Qxb4 21.
-Bf7+ Kxf7 22. Qxd7 Qe4 23. Rxa7 Rhd8 24. Qxb7 Qxb7 25. Rxb7 Rd3 26. Nd2 Rc2 27.
-Nf3 Ke6 28. Nd4+ Rxd4 29. Bxd4 f4 30. Rb6+ Kd5 31. Rd1 Bc5 32. Rb5 Kc6 33. Rb8
-Bxd4 34. Rc8+ Kd5 35. Rxc2 Kxe5 36. Rc7 h6 37. Rxg7 h5 38. Rg5+ Ke4 39. Re1+
-Kd3 40. Rxh5 Bc3 41. Re8 Bd2 42. Rf5 Kd4 43. h4 Kd3 44. Rd5+ Kc2 45. Re2 Kc3
-46. Rexd2 Kb3 47. h5 Kc3 48. R5d4 f3 49. R2d3+ Kb2 50. Rxf3 Kc2 51. h6 Kb2 52.
-h7 Kc2 53. h8=Q Kc1 54. Qc8+ Kb1 55. Rd2 Ka1 56. Qc1# 1-0
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Nc3 Bc5 5. h3 O-O 6. O-O h6 7. a3 d6 8. d3
+Nd4 9. Nxd4 Bxd4 10. Ne2 Bb6 11. Be3 Kh7 12. Bxb6 axb6 13. f4 Ra5 14. b4 Ra8
+15. Qd2 b5 16. Bxb5 exf4 17. Nxf4 c6 18. Bc4 d5 19. exd5 cxd5 20. Bb3 Ra6 21.
+a4 Re8 22. Rae1 Rxe1 23. Qxe1 Rc6 24. a5 b5 25. Qe5 Be6 26. c3 Ra6 27. Qd4 Qe7
+28. Kh1 Rc6 29. Ra1 Ra6 30. Nxd5 Nxd5 31. Bxd5 Bxd5 32. Qxd5 Qe2 33. Qe4+ Qxe4
+34. dxe4 Kg6 35. Kg1 Kf6 36. Kf2 Ke7 37. Ke3 Rg6 38. a6 Rxg2 39. a7 Rc2 40.
+a8=Q Rxc3+ 41. Kf4 g5+ 42. Ke5 f6+ 43. Kf5 Rf3+ 44. Kg6 Rxh3 45. Ra7+ Kd6 46.
+Qd5# 1-0
 
 [Event "Rafflesia against itself"]
 [Site "rafflesia-r"]
 [Date "????.??.??"]
 [Round "5"]
-[White "Rafflesia 0.5.2, depth 3"]
-[Black "Rafflesia 0.5.2, depth 6"]
+[White "Rafflesia 0.6.0, depth 3"]
+[Black "Rafflesia 0.6.0, depth 6"]
 [Result "1/2-1/2"]
 
-1. e4 e5 2. Nf3 Nf6 3. d4 Nxe4 4. dxe5 Bc5 5. Be3 Bxe3 6. fxe3 d5 7. exd6 Nxd6
-8. Nc3 O-O 9. Bd3 Nc6 10. O-O Re8 11. Nd5 Bf5 12. Qd2 a6 13. Rad1 Ne4 14. Bxe4
-Bxe4 15. c4 Ne7 16. Qd4 Nxd5 17. cxd5 h6 18. Ne5 Qg5 19. Qxe4 Rxe5 20. Qf4 Qxf4
-21. exf4 Re2 22. Rf2 Rae8 23. Rxe2 Rxe2 24. Rc1 Rxb2 25. Rxc7 b5 26. Rc8+ Kh7
-27. a3 Ra2 28. Rc7 Rxa3 29. Rxf7 Rd3 30. Ra7 Rxd5 31. Rxa6 Rd2 32. Rb6 Rb2 33.
-Rb7 Kg6 34. Kf1 b4 35. g3 b3 36. h4 Kf6 37. Rb5 Rb1+ 38. Ke2 b2 39. Kd2 Rg1 40.
-Rxb2 Rxg3 41. Rb7 Rh3 42. Rb6+ Kf5 43. Rb7 g6 44. Rf7+ Ke4 45. Rg7 Rh2+ 46. Kc3
-h5 47. Rxg6 Rxh4 48. Rh6 Kxf4 49. Rh7 Rh1 50. Kd4 h4 51. Rh8 h3 52. Kd5 h2 53.
-Rf8+ Kg5 54. Rg8+ Kf6 55. Rh8 Rd1+ 56. Kc6 h1=Q+ 57. Rxh1 Rxh1 58. Kd7 Ke5 59.
-Ke7 Kf4 60. Kf7 Ke3 61. Ke7 Kf2 62. Kf7 Ke2 63. Kf6 Rc1 64. Ke6 Rc2 65. Ke7 Kf2
-66. Kf7 Ra2 67. Kf6 Ke2 68. Kf7 Ra7+ 69. Kf6 Rb7 70. Ke6 Rc7 71. Kf6 Rc4 72.
-Ke7 Rc2 73. Kf7 Rb2 74. Ke7 Rb3 75. Kd7 Re3 76. Kd6 Rc3 77. Kd7 Ra3 78. Ke7 Kf2
-79. Kf7 Rc3 80. Ke7 Rc4 81. Ke6 Rb4 82. Kd6 Rb7 83. Ke6 Rc7 84. Kf6 Rc6+ 85.
-Kf7 Ke3 86. Ke7 Rc2 87. Ke6 Rb2 88. Kf6 Kf2 89. Kf7 Rc2 90. Ke7 Kf3 91. Ke6 Ra2
-92. Ke7 Rd2 93. Kf7 Rb2 94. Kf6 Ke3 95. Ke7 Rb3 96. Ke6 Kd2 97. Kf6 Rh3 98. Kf7
-Rh7+ 99. Kg6 Rc7 100. Kf6 Rc4 101. Ke6 Rb4 102. Ke7 Ke2 103. Kf7 Rb3 104. Ke7
-Kf3 105. Kf7 Rc3 106. Ke7 Ke4 107. Kf7 Kd5 1/2-1/2
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. d4 d5 6. Bd3 Be7 7. c4 O-O 8.
+cxd5 Nf6 9. Nc3 Nxd5 10. O-O Nc6 11. Re1 Be6 12. a3 Rc8 13. Rb1 Nb6 14. Bc2
+Re8 15. Bf4 Bd6 16. Bxd6 Qxd6 17. Ne4 Qd8 18. Neg5 g6 19. Nxe6 Rxe6 20. Rxe6
+fxe6 21. Rc1 Qd6 22. h4 Rd8 23. Bb3 Kf8 24. h5 Ke7 25. Rc3 Nd5 26. Bxd5 Qxd5
+27. hxg6 hxg6 28. Qc2 Qh5 29. Qb3 Nxd4 30. Rxc7+ Kf6 31. Qc3 e5 32. Nxd4 Qd1+
+33. Kh2 Qh5+ 34. Kg3 Rxd4 35. Qf3+ Rf4 36. Qxh5 gxh5 37. f3 h4+ 38. Kh3 e4 39.
+fxe4 Rxe4 40. Rxb7 a5 41. Rb5 Re2 42. a4 Re3+ 43. Kxh4 Re4+ 44. g4 Rxa4 45. Kg3
+Kf7 46. Kf3 Kg7 47. Ke3 Rxg4 48. Rc5 Rb4 49. Rc2 Kf8 50. Kd2 Ke7 51. Kc3 Kd6
+52. Rh2 Kc7 53. Rh5 Kb6 54. Rh1 Rg4 55. Kb3 Rb4+ 56. Ka2 Rd4 57. Kb1 Kb5 58.
+Ka1 Ra4+ 59. Kb1 Rd4 60. Rg1 Ka4 61. Ka2 Kb4 62. Rg8 Rh4 63. Rb8+ Kc5 64. Ra8
+Kb5 65. Rc8 Ka6 66. Rc2 Kb7 67. Rc5 Ra4+ 68. Kb3 Ra1 69. Rc2 a4+ 70. Kb4 Ka8
+71. Rc5 a3 72. Ra5+ Kb7 73. Rb5+ Ka6 74. Ra5+ Kb7 75. Rxa3 Rh1 76. Rc3 Rh8 77.
+Ka4 Rh2 78. Ka3 Rh8 79. Rc5 Rh1 80. Rc2 Rh8 81. Rc4 Ra8+ 82. Kb3 Rh8 83. Ka4
+Rd8 84. Rc5 Rh8 85. b4 Kb6 86. Rf5 Ka7 87. Rd5 Kb7 88. Rd1 Rh5 89. Rc1 Kb6 90.
+Rc2 Rh8 91. Rc5 Ka6 92. Rb5 Rh1 93. Rf5 Kb6 94. Rd5 Ra1+ 95. Kb3 Rb1+ 96. Ka3
+Rh1 97. Rc5 Rh3+ 98. Kb2 Kb7 99. Rd5 Ka8 100. Rd1 Kb7 101. Ka2 Kc6 102. Kb1 Kb5
+103. Kb2 Kxb4 104. Rd5 Rh1 105. Rd6 Ka5 106. Rd2 Kb6 107. Rc2 Ka7 108. Ka3 Rh8
+109. Rc1 Rg8 110. Ka4 Ka8 111. Rh1 Rd8 112. Kb4 Re8 113. Ra1+ Kb7 114. Rh1 Re7
+115. Ka4 Ka7 116. Rh2 Re8 117. Rh1 Ka8 118. Rh6 Rd8 119. Rh1 Ka7 120. Rh6 Rc8
+121. Rh1 Kb8 122. Rd1 Rh8 123. Rc1 Kb7 124. Rd1 Ka7 125. Rc1 Kb8 126. Rd1 Rh4+
+127. Ka3 Kb7 128. Rc1 Rh8 129. Kb3 Ka8 130. Kb2 Rh2+ 131. Ka1 Rh3 132. Rd1 Re3
+133. Rh1 Re6 134. Rd1 Re8 135. Rh1 Re6 136. Rd1 Re8 137. Rh1 Re6 1/2-1/2
 
 [Event "Rafflesia against itself"]
 [Site "rafflesia-r"]
 [Date "????.??.??"]
 [Round "6"]
-[White "Rafflesia 0.5.2, depth 6"]
-[Black "Rafflesia 0.5.2, depth 3"]
+[White "Rafflesia 0.6.0, depth 6"]
+[Black "Rafflesia 0.6.0, depth 3"]
 [Result "1-0"]
 
-1. e4 e5 2. Nf3 Nf6 3. d4 d5 4. Nc3 dxe4 5. Nxe5 Be6 6. Bc4 Bxc4 7. Nxc4 Nc6 8.
-Be3 a6 9. O-O b5 10. Ne5 Qd6 11. Ng4 O-O-O 12. Nxf6 Qxf6 13. Nxe4 Qh4 14. Qd3
-Re8 15. Ng5 Bd6 16. g3 Qh5 17. Qf5+ Kb7 18. Qxf7 Qxf7 19. Nxf7 Rhf8 20. Nxd6+
-cxd6 21. a4 Rf3 22. axb5 axb5 23. Kg2 Rf5 24. Rfd1 d5 25. Re1 Re4 26. c3 b4 27.
-Bf4 Rxe1 28. Rxe1 bxc3 29. bxc3 g5 30. Bd6 Rf6 31. Bc5 g4 32. Re8 Rf3 33. Rh8
-Rxc3 34. Rxh7+ Kc8 35. Rg7 Rc4 36. Rxg4 Kd7 37. Rg7+ Kc8 38. Rg5 Nxd4 39. Rxd5
-Nb3 40. Be3 Rc2 41. h4 Kc7 42. h5 Kc6 43. Rd1 Nc5 44. h6 Ne4 45. h7 Nc3 46.
-h8=Q Nxd1 47. Qc8+ Kb5 48. Qxc2 Nxe3+ 49. fxe3 Kb6 50. g4 Kb5 51. g5 Kb4 52.
-Qc7 Kb3 53. g6 Ka2 54. g7 Kb1 55. g8=Q Kb2 56. Qgb8+ Ka3 57. Qca7# 1-0
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nxe4 4. Nc3 d5 5. Qe2 Qe7 6. d4 Nxc3 7. bxc3 f6 8.
+Nd3 Qxe2+ 9. Bxe2 Bd6 10. Nf4 c6 11. a4 Bf5 12. c4 dxc4 13. Bxc4 Kd7 14. Nh5
+Re8+ 15. Kd2 Re4 16. Kc3 Rg4 17. Ng3 Be6 18. Bxe6+ Kxe6 19. f3 Rh4 20. Re1+ Kd7
+21. Rb1 b6 22. Nf5 Rxh2 23. Nxd6 Na6 24. Bf4 Rxg2 25. Nf5 Re8 26. Rxe8 Kxe8 27.
+Rh1 h5 28. a5 b5 29. Rxh5 Kf7 30. Rh7 Kg6 31. Rxg7+ Kxf5 32. Rxg2 Kxf4 33. Rg7
+Kxf3 34. Rxa7 Nb8 35. Rf7 Ke2 36. Rxf6 Kd1 37. Re6 b4+ 38. Kxb4 Kxc2 39. Kc5
+Kb3 40. Re3+ Ka4 41. Re8 Nd7+ 42. Kxc6 Kxa5 43. Kxd7 Kb4 44. d5 Kc5 45. d6 Kd5
+46. Kc7 Kc4 47. d7 Kb3 48. d8=Q Ka2 49. Qd4 Kb1 50. Kb7 Kc2 51. Re2+ Kb3 52.
+Rb2+ Ka3 53. Qb4# 1-0
 
 [Event "Rafflesia against itself"]
 [Site "rafflesia-r"]
 [Date "????.??.??"]
 [Round "7"]
-[White "Rafflesia 0.5.2, depth 3"]
-[Black "Rafflesia 0.5.2, depth 6"]
+[White "Rafflesia 0.6.0, depth 3"]
+[Black "Rafflesia 0.6.0, depth 6"]
 [Result "0-1"]
 
-1. e4 c5 2. d4 cxd4 3. Qxd4 Nc6 4. Qd1 e5 5. Nf3 Bc5 6. Bc4 Nf6 7. Nc3 a6 8.
-O-O O-O 9. a3 b5 10. Bb3 Bb7 11. h3 Nd4 12. Nxd4 exd4 13. Ne2 Re8 14. Nxd4 Bxe4
-15. Re1 Qc7 16. c4 Qb6 17. Be3 bxc4 18. Bxc4 Qxb2 19. Rc1 Qxa3 20. f3 d5 21.
-Bb3 Bg6 22. Nf5 Bxf5 23. Bxc5 Rxe1+ 24. Qxe1 Qxb3 25. Qe5 Qd3 26. g4 Be6 27.
-Qe3 Qxe3+ 28. Bxe3 a5 29. g5 Nh5 30. Rd1 a4 31. Kf2 a3 32. Ke2 Bxh3 33. Kd3 a2
-34. Ra1 Bg2 35. f4 Ra4 36. Kc3 Bf3 37. f5 Ra3+ 38. Kd4 Be4 39. Bf2 Nf4 40. f6
-Ne6+ 41. Ke5 Nxg5 42. Bc5 Nf3+ 43. Kf4 Rc3 44. Bd6 Rc2 45. fxg7 Kxg7 46. Ke3 h5
-47. Be7 h4 48. Bd6 h3 49. Bf4 h2 50. Bd6 Kg6 51. Bf4 Kf5 52. Be5 Kxe5 53. Rd1
-d4+ 54. Rxd4 Rc3+ 55. Kf2 h1=Q 56. Rxe4+ Kxe4 57. Kg3 Ne5+ 58. Kf2 Qh2+ 59. Ke1
-a1=Q# 0-1
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. f3 Bg7 7. Be3 d5 8.
+Nb3 Be6 9. Nd4 Nxd4 10. Qxd4 O-O 11. e5 Nd7 12. f4 f6 13. Nxd5 Qa5+ 14. Nc3
+fxe5 15. Qe4 Nc5 16. Bxc5 Qxc5 17. g3 Bf7 18. Bd3 exf4 19. O-O-O Bxc3 20. bxc3
+Qa3+ 21. Kd2 Rac8 22. gxf4 Qxc3+ 23. Ke2 Bc4 24. Rd2 e5 25. Bxc4+ Rxc4 26. Qd5+
+Rf7 27. fxe5 Rc5 28. Rd3 Qxc2+ 29. Rd2 Qc3 30. Qe4 Rxe5 31. Rd8+ Kg7 32. Qxe5+
+Qxe5+ 33. Kd3 Qf5+ 34. Kc4 Qe4+ 35. Kc5 Qxh1 36. Rd5 Qxh2 37. a4 Qc2+ 38. Kd4
+Qxa4+ 39. Kd3 Qd1+ 40. Kc3 Qe2 41. Rc5 Rf3+ 42. Kb4 Qe4+ 43. Rc4 Qe5 44. Rc5
+Qd4+ 45. Rc4 Qb6+ 46. Ka4 Qb3+ 47. Ka5 Rf5+ 48. Rc5 Rxc5# 0-1
 
 [Event "Rafflesia against itself"]
 [Site "rafflesia-r"]
 [Date "????.??.??"]
 [Round "8"]
-[White "Rafflesia 0.5.2, depth 6"]
-[Black "Rafflesia 0.5.2, depth 3"]
+[White "Rafflesia 0.6.0, depth 6"]
+[Black "Rafflesia 0.6.0, depth 3"]
 [Result "1-0"]
 
-1. e4 c5 2. Nc3 e5 3. Bc4 Nc6 4. Nf3 a6 5. O-O Bd6 6. a3 Nd4 7. Nd5 b5 8. Ba2
-Nf6 9. Nxf6+ Qxf6 10. Nxd4 cxd4 11. Bd5 Rb8 12. c3 Bb7 13. Bxb7 Rxb7 14. a4 b4
-15. cxd4 O-O 16. d5 Rc8 17. d3 Rbc7 18. Qg4 Rc2 19. Bg5 Qg6 20. Qxd7 h6 21. Be3
-b3 22. Rac1 Rb8 23. d4 Rxb2 24. Rc6 exd4 25. Bxd4 Rd2 26. Rxd6 Qxe4 27. Be3 Rd3
-28. Qa7 Re8 29. Qb7 a5 30. Qb5 Rxe3 31. fxe3 Qxe3+ 32. Kh1 Qe2 33. Qxe2 Rxe2
-34. Ra6 b2 35. Kg1 Kf8 36. Rxa5 Ke7 37. Ra7+ Kd6 38. Rb7 Kxd5 39. Rb1 Kc4 40.
-R1xb2 Rxb2 41. Rxb2 f6 42. a5 h5 43. a6 Kc3 44. a7 h4 45. a8=Q Kxb2 46. Qb7+
-Kc2 47. Qxg7 f5 48. Qh6 Kd3 49. Qxh4 Ke3 50. Qg5+ Ke4 51. Kf2 f4 52. h4 f3 53.
-g4 Kd4 54. Kxf3 Kd3 55. Qd8+ Kc3 56. h5 Kc2 57. h6 Kb2 58. h7 Kc2 59. h8=Q Kb1
-60. Qd1+ Ka2 61. Qha1# 1-0
+1. e4 c5 2. d4 cxd4 3. Nf3 Nf6 4. e5 Ng4 5. Qxd4 d6 6. exd6 Nc6 7. Bb5 Qxd6 8.
+h3 Nf6 9. Nc3 a6 10. Bxc6+ bxc6 11. Qa4 Bd7 12. O-O c5 13. Qh4 h6 14. Rd1 Qc7
+15. Bf4 Qb7 16. Ne5 Rd8 17. Bh2 e6 18. Qg3 h5 19. Nc4 h4 20. Qc7 Qxc7 21. Bxc7
+Rc8 22. Be5 Rh5 23. a4 Bc6 24. Nb6 Rd8 25. Rxd8+ Kxd8 26. Rd1+ Nd5 27. Bb8 Rf5
+28. f3 Bd6 29. Nbxd5 Bxb8 30. Ne3+ Kc8 31. Nxf5 exf5 32. Nd5 Kb7 33. b3 Be5 34.
+Ne7 Bd4+ 35. Kf1 Be8 36. Nxf5 Be5 37. Nd6+ Bxd6 38. Rxd6 a5 39. Rd5 Kb6 40. Ke1
+c4 41. Kd2 cxb3 42. cxb3 f6 43. Kd3 Bc6 44. Kc4 Bxd5+ 45. Kxd5 f5 46. f4 Kc7
+47. Ke5 g6 48. Kf6 Kc8 49. Kxg6 Kd8 50. Kxf5 Ke8 51. Kg4 Kf8 52. Kxh4 Kg8 53.
+Kg3 Kg7 54. Kf2 Kh8 55. Ke1 Kg8 56. g4 Kh8 57. Kd2 Kg8 58. Ke2 Kh8 59. Ke1 Kg8
+60. Kf2 Kh7 61. Kf1 Kg8 62. f5 Kf8 63. g5 Kg8 64. h4 Kg7 65. h5 Kg8 66. f6 Kf7
+67. Ke1 Kf8 68. g6 Kg8 69. h6 Kf8 70. f7 Ke7 71. h7 Ke6 72. h8=Q Ke7 73. f8=Q+
+Kd7 74. Qf7+ Kc6 75. Qhf6+ Kc5 76. Qc4# 1-0
 
 [Event "Rafflesia against itself"]
 [Site "rafflesia-r"]
 [Date "????.??.??"]
 [Round "9"]
-[White "Rafflesia 0.5.2, depth 3"]
-[Black "Rafflesia 0.5.2, depth 6"]
+[White "Rafflesia 0.6.0, depth 3"]
+[Black "Rafflesia 0.6.0, depth 6"]
 [Result "0-1"]
 
-1. e4 e6 2. d4 d5 3. Nc3 Nc6 4. Nf3 Nf6 5. e5 Ne4 6. a3 a6 7. Bd3 Nxc3 8. bxc3
-Be7 9. O-O O-O 10. Rb1 b5 11. h3 h6 12. Re1 Qd7 13. a4 bxa4 14. Ra1 Rb8 15. g3
-Na5 16. Qe2 Bb7 17. Bxa6 Nc4 18. Bxc4 dxc4 19. Ba3 Bxa3 20. Rxa3 Qd5 21. Kg2
-Bc6 22. Raa1 Rb2 23. h4 Ra8 24. Ra3 Qxf3+ 25. Qxf3 Bxf3+ 26. Kxf3 Rxc2 27. Rea1
-Rd8 28. Ke3 Rb8 29. h5 Rb3 30. Rxb3 axb3 31. Ra8+ Kh7 32. Rc8 b2 33. Rb8 Rxc3+
-34. Kd2 Rb3 35. Rc8 c3+ 36. Ke2 b1=Q 37. Re8 Qe4+ 38. Kd1 Rb1# 0-1
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. Nf3 Nf6 5. Bd3 Bd6 6. O-O O-O 7. Re1 Nc6 8.
+h3 Nb4 9. Bf1 Bf5 10. Na3 c6 11. c3 Na6 12. Bxa6 bxa6 13. Nh4 Be4 14. f3 Nh5
+15. fxe4 Qxh4 16. e5 Bxa3 17. bxa3 f6 18. Be3 fxe5 19. dxe5 Rae8 20. Qg4 Qxg4
+21. hxg4 Nf4 22. Bc5 Nd3 23. Bxf8 Nxe1 24. Bxg7 Nd3 25. Bf6 Kf7 26. Rf1 c5 27.
+c4 dxc4 28. Kh2 Ke6 29. Rf3 Kd5 30. Kh3 Nxe5 31. Re3 Re6 32. Bh8 Kd4 33. Re1
+c3 34. Kh4 c2 35. g5 c4 36. g3 c3 37. Kh5 a5 38. Rxe5 Rxe5 39. Bf6 c1=Q 40. Kh6
+Qc2 41. Kg7 Qe4 42. Kh8 Kd3 43. Kg7 Qg6+ 44. Kh8 Re8# 0-1
 
 [Event "Rafflesia against itself"]
 [Site "rafflesia-r"]
 [Date "????.??.??"]
 [Round "10"]
-[White "Rafflesia 0.5.2, depth 6"]
-[Black "Rafflesia 0.5.2, depth 3"]
+[White "Rafflesia 0.6.0, depth 6"]
+[Black "Rafflesia 0.6.0, depth 3"]
 [Result "1-0"]
 
-1. e4 e6 2. d4 d5 3. Nc3 Nc6 4. Nf3 a6 5. e5 h6 6. Bd3 Nb4 7. O-O Nxd3 8. Qxd3
-Bd7 9. Bd2 Ne7 10. a3 Nf5 11. g4 Nh4 12. h3 Ng6 13. g5 hxg5 14. Bxg5 Be7 15. h4
-Nxh4 16. Bxe7 Qxe7 17. a4 O-O-O 18. Rfe1 Bc6 19. a5 Nf5 20. Qd2 g6 21. Ne2 Rh3
-22. Ng5 Rh5 23. Nf3 Rhh8 24. Qg5 Qb4 25. Qf6 Qxb2 26. Qxf7 Rde8 27. Rac1 Qa3
-28. Ng5 Bd7 29. Ra1 Qb2 30. Nf4 Nxd4 31. Nxg6 Nxc2 32. Nxh8 Nxe1 33. Rxe1 Rxh8
-34. Qf6 Rg8 35. Re3 Qc1+ 36. Kh2 d4 37. Rg3 Qc4 38. Nf7 Re8 39. Qh4 Bc6 40. Rg4
-Qb5 41. Rxd4 Qxa5 42. Rd8+ Rxd8 43. Qxd8# 1-0
+1. e4 e6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Nxf6+ Qxf6 6. Nf3 Nd7 7. Bd3 g6
+8. O-O c5 9. Bg5 Qg7 10. Re1 cxd4 11. c3 Be7 12. Bxe7 Kxe7 13. cxd4 Rd8 14. Rc1
+Kf8 15. Rc7 Kg8 16. Qc1 a5 17. h4 h6 18. h5 g5 19. a4 Qf6 20. Qc3 Qf4 21. Re4
+Qd6 22. Nxg5 hxg5 23. Qc1 f6 24. h6 Kh8 25. Rg4 Rg8 26. h7 Rd8 27. Bb1 Nf8 28.
+Rxg5 fxg5 29. Qxg5 Nd7 30. Rxd7 Qxd7 31. Qf6+ Qg7 32. Qxd8+ Qf8 33. Qxf8# 1-0
 
 [Event "Rafflesia against itself"]
 [Site "rafflesia-r"]
 [Date "????.??.??"]
 [Round "11"]
-[White "Rafflesia 0.5.2, depth 3"]
-[Black "Rafflesia 0.5.2, depth 6"]
+[White "Rafflesia 0.6.0, depth 3"]
+[Black "Rafflesia 0.6.0, depth 6"]
 [Result "0-1"]
 
-1. e4 c6 2. d4 d5 3. e5 Bf5 4. Bd3 Bxd3 5. Qxd3 Nd7 6. Nf3 e6 7. O-O Ne7 8. Nc3
-Nf5 9. Bg5 Be7 10. Bxe7 Qxe7 11. g4 Nh4 12. Nxh4 Qxh4 13. Qg3 Qxg3+ 14. fxg3
-c5 15. dxc5 Nxe5 16. g5 Nc4 17. b3 Na3 18. Rac1 Rc8 19. b4 a5 20. bxa5 Rxc5
-21. Rf3 Rxa5 22. Rf4 Rc5 23. Rf3 d4 24. Ne4 Rxc2 25. Nd6+ Ke7 26. Rxc2 Nxc2 27.
-Nxf7 Ra8 28. g6 hxg6 29. Ne5 g5 30. Rf7+ Kd6 31. Ng4 b5 32. Rxg7 Rxa2 33. Rxg5
-b4 34. Kf2 b3 35. h4 Nb4+ 36. Kf3 b2 37. Ra5 Rxa5 38. Nf6 Rf5+ 39. Kg4 b1=Q 40.
-Ne8+ Ke5 41. Ng7 Qe4+ 42. Kh3 Rf1 43. g4 Qf3+ 44. Kh2 Rh1# 0-1
+1. e4 c6 2. d4 d5 3. e5 c5 4. Nf3 e6 5. c3 cxd4 6. cxd4 Nc6 7. Bd3 Nb4 8. Be2
+Nc6 9. O-O a6 10. Bd3 Nb4 11. Bg5 Be7 12. h4 Bxg5 13. hxg5 Nxd3 14. Qxd3 Ne7
+15. Nc3 h6 16. Rfe1 Bd7 17. Rac1 hxg5 18. Nxg5 Nf5 19. f4 Qb6 20. Nf3 Rb8 21.
+g4 Nh4 22. Ng5 Qxb2 23. Rc2 Qa3 24. f5 Rc8 25. f6 gxf6 26. exf6 Ng6 27. Rxe6+
+Bxe6 28. Nxe6 Rc6 29. Nc5 Kf8 30. Nd7+ Kg8 31. Ne5 Nxe5 32. dxe5 Qc5+ 33. Kg2
+d4 34. Qf5 Rh6 35. g5 Rg6 36. Rf2 Rcxf6 37. Qxf6 Rxf6 38. gxf6 dxc3 39. Rf5 Qe3
+40. Kh2 Kf8 41. Kg2 Qe4+ 42. Rf3 Qxe5 43. Kf1 b5 44. Kg1 b4 45. Kg2 a5 46. Kf1
+c2 47. Kf2 c1=Q 48. Kg2 Qd2+ 49. Kg1 Qeh2+ 50. Kf1 Qde2# 0-1
 
 [Event "Rafflesia against itself"]
 [Site "rafflesia-r"]
 [Date "????.??.??"]
 [Round "12"]
-[White "Rafflesia 0.5.2, depth 6"]
-[Black "Rafflesia 0.5.2, depth 3"]
-[Result "1/2-1/2"]
-
-1. e4 c6 2. d4 d5 3. e5 e6 4. Nf3 h6 5. Bd3 Ne7 6. O-O Ng6 7. Bxg6 fxg6 8. Qd3
-Kf7 9. Nc3 Be7 10. a4 Nd7 11. a5 Bb4 12. a6 bxa6 13. Bf4 Rb8 14. Bd2 Ba5 15. b3
-Re8 16. h3 c5 17. Ne2 Bxd2 18. Qxd2 Kg8 19. Qd3 g5 20. Qg6 Nf8 21. Qh5 Nd7 22.
-dxc5 Nxc5 23. Rfb1 Rf8 24. Ned4 Qe8 25. Qxe8 Rxe8 26. Rd1 Bd7 27. Ra3 Rf8 28.
-Ra5 Rfc8 29. Raa1 Re8 30. Ra3 Rf8 31. Ra5 Rfc8 32. Raa1 Re8 1/2-1/2
-
-[Event "Rafflesia against itself"]
-[Site "rafflesia-r"]
-[Date "????.??.??"]
-[Round "13"]
-[White "Rafflesia 0.5.2, depth 3"]
-[Black "Rafflesia 0.5.2, depth 6"]
-[Result "1/2-1/2"]
-
-1. d4 d5 2. c4 e6 3. cxd5 exd5 4. Nf3 Nf6 5. h3 Bd6 6. Nc3 O-O 7. Nb5 Bb4+ 8.
-Bd2 Bxd2+ 9. Qxd2 a6 10. Nc3 Nc6 11. Rc1 Bf5 12. e3 Ne4 13. Nxe4 dxe4 14. Ne5
-Nxe5 15. dxe5 Qxd2+ 16. Kxd2 Rfd8+ 17. Ke1 c6 18. Be2 Be6 19. Bc4 Re8 20. Bxe6
-Rxe6 21. Rc5 Rae8 22. Ke2 Rxe5 23. Rhc1 R8e6 24. Rxe5 Rxe5 25. Rc4 Rb5 26. b3
-Re5 27. h4 f6 28. g3 Kf7 29. h5 Ra5 30. a4 f5 31. Rb4 b5 32. Rd4 Ke7 33. g4 c5
-34. Rd5 bxa4 35. bxa4 Rxa4 36. Rxf5 c4 37. Re5+ Kd6 38. Rxe4 Ra2+ 39. Kd1 Kd5
-40. Re7 g5 41. Rxh7 Rxf2 42. Rd7+ Ke4 43. Rd4+ Kxe3 44. Rxc4 Rf4 45. Rc3+ Kf2
-46. Rc6 Rxg4 47. h6 a5 48. h7 Rh4 49. Rc7 g4 50. Kd2 g3 51. Rf7+ Kg2 52. Ke3
-Kh2 53. Rg7 a4 54. Kf3 a3 55. Ke3 a2 56. Ra7 g2 57. Rxa2 Rxh7 58. Rc2 Kh1 59.
-Rc1+ g1=Q+ 60. Rxg1+ Kxg1 61. Kf4 Kf2 62. Kf5 Rb7 63. Ke6 Ke2 64. Kf6 Rc7 65.
-Ke6 Rc2 66. Ke7 Rd2 67. Kf7 Rd1 68. Ke7 Rd4 69. Ke6 Rb4 70. Kf6 Ra4 71. Ke7 Ra2
-72. Kf7 Rb2 73. Ke7 Rc2 74. Kf7 Ra2 75. Kf6 Ra3 76. Ke7 Rc3 77. Ke6 Rc4 78. Ke7
-Rc1 79. Ke6 Rc3 80. Ke7 Kf2 81. Ke6 Rc2 82. Ke7 Ke3 83. Ke6 Rb2 84. Kf6 Kf2 85.
-Kf7 Ra2 86. Ke7 Rc2 87. Kf7 Rb2 88. Kf6 Ke3 89. Kf7 Kd2 90. Kf6 Ra2 91. Kf7 Ra4
-92. Ke7 Ke2 93. Kf7 Kf2 94. Ke6 Rc4 95. Ke7 Rc1 96. Ke6 Re1+ 97. Kd6 Re2 98.
-Kd7 Re3 99. Kd6 Re1 100. Kd7 Kf3 101. Kd6 Re2 102. Kd7 Rb2 103. Ke7 Ke2 104.
-Kf7 Rb1 105. Ke7 Re1 106. Kf7 Kd1 107. Kf6 Re3 108. Kf7 Kd2 109. Kf6 Re1 110.
-Kf7 Kc3 1/2-1/2
-
-[Event "Rafflesia against itself"]
-[Site "rafflesia-r"]
-[Date "????.??.??"]
-[Round "14"]
-[White "Rafflesia 0.5.2, depth 6"]
-[Black "Rafflesia 0.5.2, depth 3"]
-[Result "1/2-1/2"]
-
-1. d4 d5 2. c4 e6 3. cxd5 exd5 4. Nf3 Nf6 5. Nc3 Bd6 6. h3 O-O 7. Nb5 Bb4+ 8.
-Nc3 Ne4 9. Qc2 Ba5 10. Bf4 Re8 11. a3 Nc6 12. e3 Nxc3 13. bxc3 a6 14. Be2 h6
-15. O-O Be6 16. Rab1 Bb6 17. c4 dxc4 18. Bxc4 Bxc4 19. Qxc4 Qf6 20. d5 Na5 21.
-Qc2 Rad8 22. d6 Rxd6 23. Bxd6 Qxd6 24. Rfd1 Qxa3 25. Rd7 Nc6 26. Qc4 Re6 27.
-Kh2 Re7 28. Rd3 Qa5 29. Rd5 Qa3 30. Kh1 Re8 31. Rd7 Re6 32. Rbd1 Re7 33. Kh2
-Rxd7 34. Rxd7 Qf8 35. Qf4 Qe8 36. Qf5 g6 37. Qd5 Qe6 38. Qxe6 fxe6 39. Kg3 g5
-40. h4 gxh4+ 41. Kxh4 a5 42. Kh5 a4 43. Kxh6 a3 44. Rd2 Kf7 45. Ra2 Bc5 46.
-Ng5+ Ke7 47. Ne4 Bb4 48. Kg5 Ne5 49. Rc2 Kd7 50. Nf6+ Kc8 51. Kf4 Nd3+ 52. Ke4
-Be7 53. Kxd3 Bxf6 54. Ra2 Bb2 55. g4 Kd7 56. Kc4 Kd6 57. g5 Ke5 58. f3 Kf5 59.
-Kd3 Kxg5 60. Kc4 Kf5 61. Kb5 Ke5 62. Kc4 Kd6 63. Kb4 Kd5 64. Kb5 c5 65. e4+
-Kd4 66. f4 Kxe4 67. Kxc5 Kxf4 68. Kb6 e5 69. Kxb7 e4 70. Kc6 e3 71. Kb5 e2 72.
-Ka4 e1=Q 73. Rxa3 Bxa3 74. Kxa3 Ke3 75. Kb3 Qe2 76. Kb4 Kd2 77. Kc5 Qd1 78. Kd6
-Ke2+ 79. Ke6 Qd2 80. Ke7 Kd3 81. Kf8 Qd1 82. Ke7 Qc2 83. Ke6 Qd2 84. Kf6 Ke3
-85. Ke7 Ke2 86. Kf7 Kf2 87. Ke7 Ke3 88. Kf8 Qe2 89. Ke7 Kd2+ 90. Kd8 Qd1 91.
-Ke8 Ke2 92. Kf8 Qc2 93. Kg7 Kd2 94. Kf7 Qb2 95. Ke7 Qc1 96. Ke6 Qe1+ 97. Kf7
-Qe2 98. Kf6 Qd1 99. Ke6 Ke2 100. Ke7 Kd3 101. Ke6 Qc2 102. Ke7 Ke2 103. Kf6 Kf2
-104. Kf7 Qe2 105. Kg8 Ke3 106. Kf8 Kd2 107. Kf7 Kd3 108. Kf8 Qd2 109. Ke7 Kd4
-110. Kf8 Qd1 111. Kf7 Kd5 112. Kf6 Qd2 113. Kf7 Qd4 114. Kf8 Ke6 115. Kg8 Kf6
-116. Kh7 Qd2 117. Kg8 Qb2 118. Kh7 Ke5 119. Kg8 Qe2 120. Kf8 Ke4 121. Ke7 Qc2
-122. Kf7 Kf3 123. Ke7 Qf2 124. Kd8 1/2-1/2
-
-[Event "Rafflesia against itself"]
-[Site "rafflesia-r"]
-[Date "????.??.??"]
-[Round "15"]
-[White "Rafflesia 0.5.2, depth 3"]
-[Black "Rafflesia 0.5.2, depth 6"]
-[Result "0-1"]
-
-1. d4 d5 2. c4 c6 3. cxd5 cxd5 4. Nf3 Nc6 5. Nc3 Nf6 6. Bf4 Bf5 7. Rc1 e6 8. h3
-Bd6 9. Bxd6 Qxd6 10. e3 O-O 11. Bd3 Bxd3 12. Qxd3 Rac8 13. O-O a6 14. a3 h6 15.
-e4 dxe4 16. Nxe4 Nxe4 17. Qxe4 f5 18. Qe2 f4 19. Rfe1 Nxd4 20. Nxd4 Rxc1 21.
-Rxc1 Qxd4 22. Qxe6+ Kh7 23. Rc3 f3 24. gxf3 Rf4 25. Qb3 Qd7 26. Qc2+ Qf5 27.
-Qxf5+ Rxf5 28. Kg2 Rg5+ 29. Kh2 Rb5 30. b4 a5 31. Rc4 h5 32. Kg3 Kg6 33. Re4
-Rg5+ 34. Kf4 Rf5+ 35. Ke3 Rb5 36. h4 Kf7 37. Rc4 b6 38. Rc7+ Kf8 39. Rc8+ Ke7
-40. Rg8 Kf7 41. Rh8 axb4 42. axb4 Kg6 43. Rb8 Rxb4 44. f4 b5 45. Rb7 Rb2 46. f3
-Rb4 47. Rb8 Rb1 48. Ke4 b4 49. Rb6+ Kf7 50. Rb5 b3 51. Rxh5 Re1+ 52. Kd5 b2 53.
-Rf5+ Kg8 54. Re5 Rd1+ 55. Kc6 b1=Q 56. Re4 Qd3 57. Re8+ Kf7 58. Re5 Qxf3+ 59.
-Kb6 Qf2+ 60. Rc5 Rc1 61. Kb7 Rxc5 62. Kb6 Rc2+ 63. Kb7 Kg6 64. Ka6 Qxh4 65. Kb7
-Qxf4 66. Ka6 Kf6 67. Kb7 Qb4+ 68. Ka8 Ra2# 0-1
-
-[Event "Rafflesia against itself"]
-[Site "rafflesia-r"]
-[Date "????.??.??"]
-[Round "16"]
-[White "Rafflesia 0.5.2, depth 6"]
-[Black "Rafflesia 0.5.2, depth 3"]
-[Result "1/2-1/2"]
-
-1. d4 d5 2. c4 c6 3. e3 Nf6 4. Nf3 Bf5 5. Bd3 Bxd3 6. Qxd3 e6 7. O-O Nbd7 8.
-Nc3 Be7 9. a3 O-O 10. h3 Qc7 11. cxd5 cxd5 12. Nb5 Qc4 13. Qxc4 dxc4 14. Bd2
-Ne4 15. Rac1 a6 16. Nc7 Nxd2 17. Nxd2 Rac8 18. Rxc4 Nc5 19. dxc5 Rxc7 20. Ne4
-Rd8 21. Rd4 Rc6 22. Rb4 Rc7 23. Rb6 Rd3 24. c6 Rxc6 25. Rxb7 Bd8 26. Nc3 Rb6
-27. Rxb6 Bxb6 28. Na4 Ba7 29. Rc1 h6 30. Rc8+ Kh7 31. Kh2 Rd2 32. Ra8 Rd7 33.
-Nc3 Kg6 34. Kg3 Kf5 35. Rg8 g6 36. Ra8 h5 37. Kf3 Rb7 38. Ne4 Rd7 39. g4+ hxg4+
-40. hxg4+ Ke5 41. b4 Rc7 42. Ng5 Rd7 43. Rd8 Rc7 44. Rf8 Kf6 45. Ne4+ Ke5 46.
-g5 Kf5 47. a4 Rd7 48. b5 axb5 49. axb5 Bb6 50. Rb8 Bd8 51. b6 Bxg5 52. Nxg5
-Kxg5 53. Ke4 Rd2 54. f3 Rb2 55. b7 Kf6 56. Kd4 Kf5 57. Kc3 Rb1 58. Kc4 Ke5
-59. Kc5 Rb3 60. Kc6 Rxe3 61. Re8 Rb3 62. Rf8 Rc3+ 63. Kd7 Rd3+ 64. Ke7 Rb3 65.
-b8=Q+ Rxb8 66. Rxb8 f5 67. Rg8 Kf4 68. Kxe6 Kxf3 69. Rxg6 f4 70. Kf5 Ke3 71.
-Re6+ Kf3 72. Re4 Kf2 73. Rxf4+ Ke3 74. Rc4 Ke2 75. Rc6 Ke3 76. Ke6 Ke2 77. Ra6
-Kf2 78. Ra7 Ke2 79. Kd7 Kf2 80. Ke7 Ke2 81. Rb7 Kf2 82. Rd7 Ke2 83. Rd8 Kf2 84.
-Rc8 Ke2 85. Rc7 Kf2 86. Rb7 Ke2 87. Ra7 Kf2 88. Rc7 Ke2 89. Kf7 Kf2 90. Re7 Kf3
-91. Re8 Kf2 92. Re6 Kf3 93. Ra6 Ke2 94. Ra8 Kf2 95. Rb8 Ke2 96. Rb2+ Ke3 97.
-Rb7 Kf2 98. Rb6 Ke2 99. Rc6 Ke3 100. Ke7 Ke2 101. Rc8 Ke3 102. Rc5 Ke2 103. Rc6
-Ke3 104. Kf7 Ke2 105. Kf6 Ke3 106. Re6+ Kd2 107. Ke7 Kd3 108. Ra6 Ke2 109. Kf7
-Kf2 110. Ra2+ Ke3 111. Rh2 Kf3 112. Rh8 Ke2 113. Rc8 Ke3 114. Rc5 Ke2 115. Ke7
-Ke3 116. Kd7 Ke2 117. Rc7 Kf2 118. Rb7 Ke2 119. Ke6 Kf2 120. Re7 Ke2 121. Ra7
-Kf2 122. Ra4 Ke2 123. Kd7 1/2-1/2
-
-[Event "Rafflesia against itself"]
-[Site "rafflesia-r"]
-[Date "????.??.??"]
-[Round "17"]
-[White "Rafflesia 0.5.2, depth 3"]
-[Black "Rafflesia 0.5.2, depth 6"]
-[Result "0-1"]
-
-1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. h3 c5 7. Bd3 cxd4 8. Nxd4
-e5 9. Nf3 Nc6 10. O-O Nb4 11. Be3 Bd7 12. a3 Nxd3 13. Qxd3 Qe7 14. Rad1 Bc6 15.
-Qxd6 Qxd6 16. Rxd6 Nxe4 17. Rxc6 Nxc3 18. Rc7 Ne2+ 19. Kh2 e4 20. Bc5 Rfc8 21.
-Rxc8+ Rxc8 22. Ng1 Be5+ 23. Kh1 Nxg1 24. Bxa7 Nxh3 25. gxh3 Bxb2 26. Rb1 Bxa3
-27. Rxb7 Rxc4 28. Be3 Kg7 29. Kg2 Kf6 30. Rd7 Bc1 31. Bd4+ Ke6 32. Rd8 Bf4 33.
-h4 Rc2 34. Re8+ Kd5 35. Rd8+ Kc4 36. Rc8+ Kd3 37. Rxc2 Kxc2 38. Be3 Bxe3 39.
-fxe3 Kd3 40. Kf2 f5 41. Kg3 Kxe3 42. Kh3 Kf2 43. h5 e3 44. hxg6 hxg6 45. Kh4 e2
-46. Kg5 e1=Q 47. Kxg6 f4 48. Kf5 f3 49. Kf4 Ke2 50. Kf5 f2 51. Ke6 f1=Q 52. Kd7
-Qf5+ 53. Kc7 Qea5+ 54. Kb7 Qfd5+ 55. Kb8 Qda8# 0-1
-
-[Event "Rafflesia against itself"]
-[Site "rafflesia-r"]
-[Date "????.??.??"]
-[Round "18"]
-[White "Rafflesia 0.5.2, depth 6"]
-[Black "Rafflesia 0.5.2, depth 3"]
+[White "Rafflesia 0.6.0, depth 6"]
+[Black "Rafflesia 0.6.0, depth 3"]
 [Result "1-0"]
 
-1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Nf3 d5 5. cxd5 c6 6. dxc6 Nxc6 7. d5 Na5 8.
-e4 O-O 9. h3 e6 10. d6 Bd7 11. e5 Nd5 12. Nxd5 exd5 13. Qxd5 Rc8 14. Bd2 b6 15.
-Bg5 Qe8 16. Rc1 Rxc1+ 17. Bxc1 Qa8 18. Qxa8 Rxa8 19. Bg5 Re8 20. Be2 Bxe5 21.
-Nxe5 Rxe5 22. Bf4 Re4 23. Be3 Nc4 24. Bd3 Nxd6 25. Bxe4 Nxe4 26. Ke2 Be6 27.
-Rd1 Bxa2 28. Rd7 Be6 29. Rxa7 b5 30. Rb7 Nd6 31. Rb8+ Kg7 32. Bd4+ f6 33. Bc5
-Bc4+ 34. Ke3 Nf5+ 35. Kf4 h5 36. g4 Nh6 37. Rb7+ Nf7 38. gxh5 gxh5 39. Bd4 Bd3
-40. Rb6 Ne5 41. Bxe5 fxe5+ 42. Kxe5 h4 43. Kf4 Kf7 44. Kg4 Ke7 45. Kxh4 Bc4 46.
-Kg5 Kd7 47. h4 Kc7 48. Rh6 Kd7 49. f4 Ke7 50. Rb6 Kf7 51. h5 Bd3 52. f5 Be2 53.
-Rb7+ Kf8 54. h6 Kg8 55. Kg6 Kf8 56. h7 Bc4 57. h8=Q+ Bg8 58. Rf7+ Ke8 59. Qxg8#
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. g4 Bc8 5. Nc3 h5 6. gxh5 Nh6 7. h3 Bf5 8. Nf3 e6
+9. Rg1 Nd7 10. a3 Be7 11. Rxg7 Rc8 12. Rg3 Bh4 13. Nxh4 Bxc2 14. Qxc2 Qxh4 15.
+Bxh6 Rxh6 16. O-O-O Rxh5 17. Qd2 Kd8 18. Be2 Rh8 19. Rf3 c5 20. Rxf7 cxd4 21.
+Qxd4 Qxd4 22. Rxd4 Rxh3 23. Kb1 Nxe5 24. Rxb7 Rh2 25. Rf4 Rh8 26. Rf6 d4 27.
+Nb5 d3 28. Bd1 Nc4 29. Nd4 Rc7 30. Nxe6+ Ke7 31. Rxc7+ Kxf6 32. Rxc4 Kxe6 33.
+Rd4 Rh3 34. f3 Ke7 35. Rxd3 Rh1 36. Ka2 Rh8 37. Re3+ Kf6 38. Bb3 Kg5 39. Re7
+Rh3 40. Rxa7 Rxf3 41. a4 Rf4 42. Rc7 Kg4 43. Rc2 Kg3 44. Re2 Rh4 45. Rd2 Rh8
+46. Bd5 Rh4 47. Ka3 Rh2 48. Rd1 Rh8 49. b4 Kf2 50. a5 Ke2 51. Bb3 Ke3 52. Rd6
+Ke4 53. Ka4 Ke5 54. Rd5+ Kf6 55. Kb5 Ke7 56. Kc6 Rh6+ 57. Kc7 Rf6 58. Re5+ Kf8
+59. Bd5 Kg7 60. b5 Kf8 61. b6 Kg7 62. Kb7 Kh8 63. a6 Kg7 64. Re8 Rxb6+ 65. Kxb6
+Kh6 66. Rg8 Kh7 67. Kb7 Kh6 68. Rg1 Kh7 69. Bc4 Kh8 70. Ra1 Kg7 71. Ra4 Kf8 72.
+Bf1 Ke7 73. Ra5 Kd6 74. Rf5 Ke7 75. Rc5 Kd8 76. Rc7 Ke8 77. a7 Kf8 78. a8=Q#
 1-0
 
 [Event "Rafflesia against itself"]
 [Site "rafflesia-r"]
 [Date "????.??.??"]
-[Round "19"]
-[White "Rafflesia 0.5.2, depth 3"]
-[Black "Rafflesia 0.5.2, depth 6"]
+[Round "13"]
+[White "Rafflesia 0.6.0, depth 3"]
+[Black "Rafflesia 0.6.0, depth 6"]
 [Result "0-1"]
 
-1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Nf3 Ne4 5. Bd2 Bxc3 6. Bxc3 Nxc3 7. bxc3 d5
-8. cxd5 exd5 9. Rb1 O-O 10. e3 Nc6 11. Bd3 Re8 12. O-O h6 13. h3 a6 14. c4 dxc4
-15. Bxc4 b5 16. Bd3 Qd6 17. Qd2 Be6 18. Rfc1 Bd5 19. Qe2 Nb4 20. Bf5 g6 21. a3
-Na2 22. Rc2 gxf5 23. Rxa2 Bc4 24. Qd2 Bxa2 25. Qxa2 Rad8 26. Ne5 Rxe5 27. dxe5
-Qxe5 28. Qc2 c5 29. Rc1 c4 30. a4 f4 31. axb5 axb5 32. e4 f3 33. gxf3 Qg5+ 34.
-Kf1 Rd3 35. Ke2 Qg2 36. e5 Qxf3+ 37. Ke1 Qh1+ 38. Ke2 Qe4+ 39. Kf1 Qxe5 40. Re1
-Qd5 41. Re8+ Kg7 42. Kg1 Rd1+ 43. Kh2 Rh1+ 44. Kg3 Qg5+ 45. Kf3 Rxh3+ 46. Ke2
-Qg4+ 47. Ke1 Rh1+ 48. Kd2 Qd7+ 49. Kc3 Qxe8 50. Kb4 Qe5 51. f4 Qd5 52. Qc3+ Kg6
-53. Qe5 Rb1+ 54. Ka5 Qxe5 55. fxe5 c3 56. e6 fxe6 57. Kb6 c2 58. Kc5 c1=Q+ 59.
-Kd6 Kf5 60. Ke7 Qg5+ 61. Kd7 Rd1+ 62. Ke8 Rd8+ 63. Kf7 Qf6# 0-1
+1. d4 d5 2. c4 e6 3. Nf3 Nf6 4. Nc3 a6 5. g3 dxc4 6. Bg2 c5 7. Be3 cxd4 8. Nxd4
+e5 9. Nc2 Qxd1+ 10. Rxd1 Nc6 11. f4 Bf5 12. fxe5 Bxc2 13. exf6 Bxd1 14. Kxd1
+gxf6 15. Kc1 O-O-O 16. Nd5 Nb4 17. Rd1 Nxd5 18. Bxd5 Kc7 19. a3 h5 20. Rd4 Bc5
+21. Rxc4 Rxd5 22. Bxc5 Kb8 23. Bd4 Re8 24. e3 f5 25. Kc2 a5 26. b4 b5 27. Rc6
+Rc8 28. Ba7+ Kb7 29. Rxc8 Kxc8 30. bxa5 Kb7 31. Bd4 Rd6 32. Kb3 Ka6 33. Kb4 Rd5
+34. h4 Rd8 35. a4 bxa4 36. Kxa4 Rb8 37. Ka3 Kxa5 38. Be5 Rb1 39. Bh8 Kb5 40.
+Ka2 Rg1 41. Be5 Kc4 42. Kb2 Kd3 43. Bf4 Rg2+ 44. Kb3 Re2 45. Bh6 f6 46. Bf4 Re1
+47. Kb2 Rg1 48. Kb3 Rb1+ 49. Ka2 Rf1 50. Kb2 Ke2 51. Bh6 Kf3 52. Bg7 Kxe3 53.
+Bxf6 Kf3 54. Be5 Re1 55. Bf4 Kg4 56. Kc2 Kh3 57. Kd3 Re4 58. Bc7 Kg2 59. Bf4
+Ra4 60. Bc7 Rb4 61. Be5 Rg4 62. Bc7 Ra4 63. Bf4 Re4 64. Bc7 Re7 65. Bf4 Rd7+
+66. Ke3 Rd8 67. Bg5 Ra8 68. Kf4 Ra5 69. Bf6 Rb5 70. Kg5 Kxg3 71. Kxh5 f4+ 72.
+Kg6 Kg4 73. h5 Rxh5 74. Be7 Rd5 75. Bb4 Kg3 76. Bc3 f3 77. Kh7 f2 78. Kg8 f1=Q
+79. Bg7 Rd8+ 80. Kh7 Qf5+ 81. Kh6 Rd6+ 82. Bf6 Qxf6+ 83. Kh7 Rd7+ 84. Kg8 Qd8#
+0-1
+
+[Event "Rafflesia against itself"]
+[Site "rafflesia-r"]
+[Date "????.??.??"]
+[Round "14"]
+[White "Rafflesia 0.6.0, depth 6"]
+[Black "Rafflesia 0.6.0, depth 3"]
+[Result "1-0"]
+
+1. d4 d5 2. c4 e6 3. Nf3 Nf6 4. Nc3 a6 5. g3 dxc4 6. Bg2 c5 7. Be3 Nbd7 8. O-O
+cxd4 9. Bxd4 Be7 10. Nd2 e5 11. Be3 Qc7 12. Qa4 O-O 13. Qxc4 Qxc4 14. Nxc4 h5
+15. a4 Re8 16. a5 Bc5 17. Bxc5 Nxc5 18. Nb6 Rb8 19. b4 Ncd7 20. Nc4 Kf8 21.
+Rfd1 b5 22. Nd6 Rd8 23. Bc6 g6 24. f4 h4 25. Rac1 hxg3 26. hxg3 Ke7 27. e4 Ne8
+28. Nxe8 Kxe8 29. Nd5 Kf8 30. Kf2 Bb7 31. Bxb7 Rxb7 32. Nc7 Ke7 33. Nxa6 Nf6
+34. Rxd8 Kxd8 35. Kf3 exf4 36. gxf4 Ra7 37. Nc5 Ke7 38. Ke3 Ne8 39. Kd4 Nc7 40.
+f5 Ra8 41. fxg6 fxg6 42. Ke5 g5 43. Rg1 Rg8 44. a6 Na8 45. Kd5 Rg6 46. a7 Rd6+
+47. Ke5 Rg6 48. Rg4 Nc7 49. Rg3 Na8 50. Rg2 g4 51. Rg3 Rg7 52. Ne6 Rg6 53. Nd4
+Ra6 54. Rxg4 Kd7 55. Rg7+ Kc8 56. Nxb5 Ra4 57. Nd6+ Kd8 58. b5 Nb6 59. Rb7 Nc8
+60. Nxc8 Kxc8 61. Rb8+ Kc7 62. a8=Q Rxa8 63. Rxa8 Kb6 64. Rb8+ Kc7 65. Rg8 Kb6
+66. Rg6+ Kxb5 67. Kf5 Kc5 68. Rf6 Kd4 69. e5 Ke3 70. e6 Kf2 71. e7 Kf1 72. e8=Q
+Kf2 73. Kg4+ Kg2 74. Qe4+ Kh2 75. Qe2+ Kg1 76. Rf1# 1-0
+
+[Event "Rafflesia against itself"]
+[Site "rafflesia-r"]
+[Date "????.??.??"]
+[Round "15"]
+[White "Rafflesia 0.6.0, depth 3"]
+[Black "Rafflesia 0.6.0, depth 6"]
+[Result "0-1"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. e3 e6 5. Nc3 Be7 6. Ne5 Nbd7 7. Be2 Nxe5 8.
+dxe5 Nd7 9. f4 dxc4 10. Bxc4 b5 11. Be2 f5 12. O-O b4 13. Na4 Nb6 14. Qc2 Nd5
+15. a3 a5 16. Rd1 Qc7 17. Bd2 O-O 18. Rac1 Qa7 19. Nc5 Rd8 20. Bf3 b3 21. Qc4
+a4 22. h3 Nb6 23. Qe2 Bxc5 24. Rxc5 Ba6 25. Qf2 Nc4 26. Bb4 Rxd1+ 27. Bxd1 h6
+28. Bh5 Bb5 29. Kh2 Kh7 30. Be2 Nb6 31. Bxb5 cxb5 32. e4 Nd7 33. exf5 Nxc5 34.
+Bxc5 Qf7 35. f6 gxf6 36. exf6 Rd8 37. Qe3 Qxf6 38. Qe4+ Qf5 39. Qb7+ Kg8 40.
+Qc7 Rd1 41. Qc8+ Kg7 42. Be3 Qe4 43. Qc7+ Kg6 44. Qe7 Qxe3 45. Qf8 Qg1+ 46. Kg3
+Rd3+ 47. Kh4 Qf2+ 48. Kg4 h5# 0-1
+
+[Event "Rafflesia against itself"]
+[Site "rafflesia-r"]
+[Date "????.??.??"]
+[Round "16"]
+[White "Rafflesia 0.6.0, depth 6"]
+[Black "Rafflesia 0.6.0, depth 3"]
+[Result "1/2-1/2"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. e3 e6 5. Nc3 Bd6 6. Bd3 Bc7 7. b3 O-O 8. Ba3
+Re8 9. Rc1 Nbd7 10. O-O e5 11. cxd5 e4 12. dxc6 bxc6 13. Bxe4 Nxe4 14. Nxe4
+Rxe4 15. d5 Ne5 16. d6 Bb6 17. Nxe5 Rxe5 18. Rxc6 Bd7 19. Rc4 Rg5 20. h4 Rg6
+21. h5 Rh6 22. Qf3 Rf6 23. Qb7 Bb5 24. Rd1 Bxc4 25. bxc4 Rb8 26. Qd5 Qe8 27. c5
+Bd8 28. c6 Qe6 29. Qxe6 Rxe6 30. c7 Rc8 31. cxd8=Q+ Rxd8 32. Bc5 Re5 33. Bxa7
+Rxh5 34. Bb6 Rd7 35. a4 f5 36. g4 fxg4 37. e4 Kf7 38. a5 Rb5 39. Bc7 g3 40. a6
+gxf2+ 41. Kxf2 Ke6 42. Ke3 Rf7 43. a7 Rb3+ 44. Kd4 Ra3 45. Bb8 Rfxa7 46. Bxa7
+Rxa7 47. Kc5 h5 48. Kb6 Rf7 49. Kc6 Rf6 50. d7 Ke5+ 51. Kc5 Rf8 52. d8=Q Rxd8
+53. Rxd8 Kxe4 54. Rh8 g5 55. Kc4 h4 56. Rh5 g4 57. Rxh4 Kf3 58. Rh6 g3 59. Rg6
+Kf2 60. Kd3 g2 61. Ke4 Kf1 62. Ke3 g1=Q+ 63. Rxg1+ Kxg1 1/2-1/2
+
+[Event "Rafflesia against itself"]
+[Site "rafflesia-r"]
+[Date "????.??.??"]
+[Round "17"]
+[White "Rafflesia 0.6.0, depth 3"]
+[Black "Rafflesia 0.6.0, depth 6"]
+[Result "0-1"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. h3 e5 7. Be3 exd4 8. Nxd4
+Re8 9. Bd3 Nc6 10. Nxc6 bxc6 11. Rc1 Nd7 12. O-O Rb8 13. f4 Rxb2 14. Kh1 f5 15.
+exf5 Rxe3 16. fxg6 Nf6 17. Rf3 Qe7 18. gxh7+ Kh8 19. Bg6 Bh6 20. Rb1 Rxb1 21.
+Bxb1 Re1+ 22. Kh2 Rxd1 23. Nxd1 Nxh7 24. Nf2 Nf6 25. Ng4 Nxg4+ 26. hxg4 Bxg4
+27. Rf1 Qe2 28. Kg1 Qe3+ 29. Kh1 Bxf4 30. Bg6 Kg7 31. Be8 Be2 32. Re1 Qxe8 33.
+Kg1 Qe3+ 34. Kh1 Bg3 35. Rb1 Qh6+ 36. Kg1 Qh2# 0-1
+
+[Event "Rafflesia against itself"]
+[Site "rafflesia-r"]
+[Date "????.??.??"]
+[Round "18"]
+[White "Rafflesia 0.6.0, depth 6"]
+[Black "Rafflesia 0.6.0, depth 3"]
+[Result "1-0"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. h4 c5 7. d5 Ng4 8. h5 b5
+9. Nxb5 Nd7 10. Be2 Rb8 11. a4 a6 12. Ng5 axb5 13. Bxg4 bxc4 14. hxg6 hxg6 15.
+Ra3 Rxb2 16. Bxb2 Bxb2 17. Rah3 e6 18. dxe6 Qxg5 19. exd7 Bb7 20. O-O c3 21. f4
+Qf6 22. e5 dxe5 23. f5 Rd8 24. Qc2 Ba6 25. Re1 c4 26. fxg6 fxg6 27. Rxc3 Qb6+
+28. Kh2 e4 29. Rxe4 Qd6+ 30. Kh1 Bxc3 31. Qxc3 Rxd7 32. Bxd7 Qxd7 33. Qf6 Qd1+
+34. Kh2 Qxa4 35. Qxg6+ Kf8 36. Qf6+ Kg8 37. Rg4+ Kh7 38. Qg7# 1-0
+
+[Event "Rafflesia against itself"]
+[Site "rafflesia-r"]
+[Date "????.??.??"]
+[Round "19"]
+[White "Rafflesia 0.6.0, depth 3"]
+[Black "Rafflesia 0.6.0, depth 6"]
+[Result "0-1"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Nf3 Bxc3+ 5. bxc3 b6 6. g3 Bb7 7. Bg2 d6 8.
+O-O h6 9. Qc2 Be4 10. Qd1 O-O 11. a4 a5 12. Ra3 Re8 13. Re1 Nbd7 14. h3 Rb8 15.
+Nd2 Bxg2 16. Kxg2 d5 17. Ra2 Rc8 18. e3 c6 19. Rb2 e5 20. e4 Nxe4 21. Nxe4 dxe4
+22. g4 b5 23. axb5 cxb5 24. Rxb5 Rxc4 25. Rd5 Qc8 26. Be3 Rxc3 27. Rxa5 Rd3
+28. Qa4 Nb6 29. Qb5 Nc4 30. Ra4 Nxe3+ 31. Rxe3 exd4 32. Rxe4 Rg3+ 33. Kxg3 Rxe4
+34. Qd5 Qb8+ 35. Kg2 Qf4 36. Ra8+ Kh7 37. Rf8 Re5 38. Qxf7 Qxf7 39. Rxf7 Rd5
+40. Kg3 d3 41. Rf8 d2 42. Kh2 d1=Q 43. Kg2 Qe2 44. Kg1 h5 45. Kg2 hxg4 46. Rf4
+gxh3+ 47. Kxh3 g5 48. Rb4 Qxf2 49. Rb8 Qf3+ 50. Kh2 Rd2+ 51. Kg1 Qd1# 0-1
 
 [Event "Rafflesia against itself"]
 [Site "rafflesia-r"]
 [Date "????.??.??"]
 [Round "20"]
-[White "Rafflesia 0.5.2, depth 6"]
-[Black "Rafflesia 0.5.2, depth 3"]
+[White "Rafflesia 0.6.0, depth 6"]
+[Black "Rafflesia 0.6.0, depth 3"]
 [Result "1-0"]
 
-1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Nf3 Ne4 5. Qc2 d5 6. g3 O-O 7. Bg2 Ba5 8. O-O
-Nxc3 9. bxc3 dxc4 10. Ne5 Nd7 11. Nxc4 c5 12. Bf4 cxd4 13. cxd4 Nf6 14. Nxa5
-Qxa5 15. Rab1 Rd8 16. Bc7 Qh5 17. Bxd8 Qg6 18. Qxg6 hxg6 19. Ba5 Nd5 20. e4 Nb6
-21. Rfc1 Bd7 22. e5 Bc6 23. Bxc6 bxc6 24. Rxc6 Rd8 25. Bxb6 axb6 26. Rbxb6 Rxd4
-27. Rb8+ Kh7 28. Rc7 Ra4 29. Rxf7 Rxa2 30. Rbb7 Kh6 31. Rbe7 Re2 32. Rxe6 Kh7
-33. Ree7 Kh6 34. f4 Re1+ 35. Kf2 Rh1 36. Rxg7 Kh5 37. Re6 Rxh2+ 38. Kf3 Kh6 39.
-Rexg6+ Kh5 40. g4+ Kh4 41. Rh7# 1-0
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. g3 d5 5. Bg2 a5 6. Nf3 dxc4 7. Ne5 O-O 8. a3
+Bxc3+ 9. bxc3 Nd5 10. Nxc4 Ra6 11. Qb3 a4 12. Qc2 Rc6 13. Ne5 Rxc3 14. Qxa4 f6
+15. Nd3 Qe8 16. Qxe8 Rxe8 17. Bb2 Rc2 18. Bf3 b6 19. Kd1 Rc6 20. h4 Bb7 21. a4
+Kf8 22. e4 Ne7 23. Nf4 Rd6 24. Ke2 Nbc6 25. Rhd1 e5 26. dxe5 Rxd1 27. Rxd1 Ba6+
+28. Ke3 fxe5 29. Ne6+ Kf7 30. Nxc7 Bc4 31. Nxe8 Kxe8 32. Bh5+ Bf7 33. Bxf7+
+Kxf7 34. f4 exf4+ 35. Kxf4 h6 36. h5 Kg8 37. Rd7 Kf7 38. Rb7 Na5 39. Rxb6 Nec6
+40. g4 Kg8 41. g5 hxg5+ 42. Kxg5 Kh7 43. Bc3 g6 44. Bxa5 gxh5 45. Rxc6 h4 46.
+Kxh4 Kg8 47. Bd2 Kf7 48. Bg5 Kf8 49. Rf6+ Kg8 50. a5 Kh7 51. Rf5 Kh8 52. Kg3
+Kh7 53. a6 Kh8 54. e5 Kh7 55. e6 Kg7 56. e7 Kg6 57. e8=Q+ Kxf5 58. Qb5+ Kg6 59.
+Qd5 Kh5 60. a7 Kg6 61. a8=R Kh5 62. Qf7+ Kxg5 63. Rg8+ Kh6 64. Qg6# 1-0
 
 [Event "Rafflesia against itself"]
 [Site "rafflesia-r"]
 [Date "????.??.??"]
 [Round "21"]
-[White "Rafflesia 0.5.2, depth 3"]
-[Black "Rafflesia 0.5.2, depth 6"]
+[White "Rafflesia 0.6.0, depth 3"]
+[Black "Rafflesia 0.6.0, depth 6"]
 [Result "0-1"]
 
-1. d4 f5 2. Nf3 Nf6 3. c4 e6 4. h3 Be7 5. Bf4 Nh5 6. Bd2 Nf6 7. Nc3 O-O 8. Bf4
-Nh5 9. Bh2 d5 10. e3 f4 11. Ne5 fxe3 12. Qxh5 exf2+ 13. Kd2 dxc4 14. Bxc4 g6
-15. Qg4 Rf5 16. Kc2 c5 17. Rhd1 cxd4 18. Rxd4 Qb6 19. Rad1 Nc6 20. Nxc6 Qxc6
-21. Bd6 Bf6 22. Re4 b5 23. Be2 a5 24. a3 Bd7 25. Re3 b4 26. axb4 axb4 27. Bxb4
-Rd5 28. Rxd5 exd5 29. Qf4 d4 30. Bb5 Qxg2 31. Bc4+ Kg7 32. Re7+ Bxe7 33. Qxd4+
-Kh6 34. Kb3 Bxb4 35. Qd2+ Qg5 36. Qxd7 Qf4 37. Ne2 Qe3+ 38. Nc3 Bc5 39. Qf7 Rf8
-40. Qd7 f1=Q 41. Bxf1 Rxf1 42. Ka2 Rf3 43. h4 Bd4 44. Qc8 Qf2 45. Kb3 Qxh4 46.
-Qd7 Qe4 47. Qd8 Qd3 48. Qh4+ Kg7 49. Qe7+ Kg8 50. Qe8+ Rf8 51. Qe6+ Kh8 52. Qd6
-Ra8 53. Qd7 Rb8+ 54. Ka2 Rxb2+ 55. Kxb2 Qxc3+ 56. Ka2 Qb2# 0-1
+1. d4 f5 2. Nf3 Nf6 3. c4 g6 4. Nc3 Bg7 5. h4 d6 6. h5 Nxh5 7. e4 fxe4 8. Nxe4
+O-O 9. Neg5 h6 10. c5 Nc6 11. Nh4 Bxd4 12. Ngf3 e5 13. Nxg6 Bg4 14. Nxf8 d5 15.
+Ne6 Qf6 16. Nexd4 exd4 17. Be2 Rf8 18. Bd2 Qe6 19. Rh4 d3 20. Rxg4+ Qxg4 21.
+Bxd3 Qxg2 22. Bf1 Qxf3 23. Qxf3 Rxf3 24. O-O-O Rxf2 25. Bxh6 Nf4 26. Kb1 Kf7
+27. Bg5 Ne2 28. Bxe2 Rxe2 29. Rxd5 Re1+ 30. Bc1 Ke8 31. Rh5 Nb4 32. Rh8+ Kd7
+33. a3 Nd3 34. c6+ Kxc6 35. Rh6+ Kb5 36. a4+ Kc4 37. Rh2 Rxc1+ 38. Ka2 Nb4+ 39.
+Ka3 Ra1# 0-1
 
 [Event "Rafflesia against itself"]
 [Site "rafflesia-r"]
 [Date "????.??.??"]
 [Round "22"]
-[White "Rafflesia 0.5.2, depth 6"]
-[Black "Rafflesia 0.5.2, depth 3"]
+[White "Rafflesia 0.6.0, depth 6"]
+[Black "Rafflesia 0.6.0, depth 3"]
 [Result "1-0"]
 
-1. d4 f5 2. Nf3 Nf6 3. c4 d5 4. cxd5 Nxd5 5. Nc3 Be6 6. Qb3 Nc6 7. Qxb7 Ncb4
-8. Ng5 Nc2+ 9. Kd2 Rb8 10. Nxe6 Rxb7 11. Nxd8 Rb8 12. Nc6 Rb6 13. Kxc2 Rxc6 14.
-Bd2 Nxc3 15. Bxc3 Rb6 16. e3 Kf7 17. Bc4+ e6 18. d5 exd5 19. Bxd5+ Kg6 20. e4
-c6 21. exf5+ Kxf5 22. Bb3 Kg4 23. Rhd1 Rb5 24. Rd7 a6 25. Be6+ Kh4 26. Rad1 h6
-27. Rc7 c5 28. Rd5 Bd6 29. g3+ Bxg3 30. fxg3# 1-0
+1. d4 f5 2. Nf3 Nf6 3. c4 e6 4. Nc3 d6 5. e3 c5 6. dxc5 dxc5 7. Qxd8+ Kxd8 8.
+a3 a5 9. Bd2 h6 10. Ne5 Kc7 11. Ng6 Rg8 12. Nb5+ Kb6 13. g4 Nc6 14. gxf5 Ne4
+15. Bc3 Nxc3 16. Nxc3 Bd7 17. O-O-O Be8 18. Rg1 exf5 19. Nxf8 Rxf8 20. Rxg7 Rc8
+21. Na4+ Ka7 22. Nxc5 Rf7 23. Rxf7 Bxf7 24. Rd7 Ne5 25. Rxb7+ Ka8 26. Rb5 Nxc4
+27. Bg2+ Bd5 28. Bxd5+ Ka7 29. Rb7+ Ka8 30. Rc7+ Kb8 31. Na6# 1-0
 
 [Event "Rafflesia against itself"]
 [Site "rafflesia-r"]
 [Date "????.??.??"]
 [Round "23"]
-[White "Rafflesia 0.5.2, depth 3"]
-[Black "Rafflesia 0.5.2, depth 6"]
+[White "Rafflesia 0.6.0, depth 3"]
+[Black "Rafflesia 0.6.0, depth 6"]
 [Result "0-1"]
 
-1. c4 Nc6 2. d4 d5 3. cxd5 Qxd5 4. Nf3 Nf6 5. Nc3 Qf5 6. e3 Nb4 7. Qa4+ Nc6 8.
-Bb5 Bd7 9. Bc4 Ne5 10. Qb3 Nxf3+ 11. gxf3 O-O-O 12. Bxf7 Qxf3 13. Rg1 Ng4 14.
-Rf1 Bc6 15. Be6+ Kb8 16. d5 Bd7 17. Bxd7 Rxd7 18. Bd2 Nxh2 19. Rg1 Ng4 20. Rf1
-Ne5 21. Qb5 e6 22. Qe2 Qxe2+ 23. Kxe2 exd5 24. Nb5 Nc4 25. b3 Nxd2 26. Kxd2
-Bb4+ 27. Ke2 Rf8 28. a3 Be7 29. Nd4 Rd6 30. Rac1 Rg6 31. b4 a5 32. Rh1 Rg2 33.
-Nf3 axb4 34. axb4 Bxb4 35. Rxh7 Bd6 36. Kf1 Rg6 37. Nd4 c6 38. Rb1 Bg3 39. Rb2
-c5 40. Nb5 c4 41. Rd2 Rgf6 42. f4 Re6 43. Re2 Rfe8 44. Rxg7 Bxf4 45. Rd2 Rxe3
-46. Rxd5 c3 47. Rdd7 Re1+ 48. Kf2 Kc8 49. Nxc3 Be5 50. Nd5 Bxg7 51. Rc7+ Kb8
-52. Rxg7 R8e2+ 53. Kf3 b5 54. Rg1 Kb7 55. Rxe1 Rxe1 56. Kf4 Rb1 57. Ke5 b4 58.
-Kd4 Rd1+ 59. Ke4 b3 60. Ke5 Rd3 61. Ke4 b2 62. Kxd3 b1=Q+ 63. Kd4 Kc6 64. Ne7+
-Kd6 65. Ng8 Qg1+ 66. Ke4 Qg4+ 67. Ke3 Qxg8 68. Kf4 Qd5 69. Ke3 Ke5 70. Kf2 Ke4
-71. Kg3 Qd1 72. Kf2 Kf4 73. Kg2 Qd2+ 74. Kf1 Ke3 75. Kg1 Kf3 76. Kf1 Qf2# 0-1
+1. c4 e5 2. Nc3 Nf6 3. Nf3 e4 4. Ng5 Nc6 5. e3 Qe7 6. d4 exd3 7. Bxd3 Ne5 8.
+Be2 h6 9. Nf3 c6 10. Nd4 d6 11. f4 Ned7 12. O-O Qd8 13. e4 Be7 14. Nf5 O-O 15.
+b4 a5 16. Nxe7+ Qxe7 17. Ba3 axb4 18. Bxb4 c5 19. e5 dxe5 20. fxe5 Qxe5 21.
+Nd5 cxb4 22. Bf3 Nxd5 23. Bxd5 Nf6 24. Re1 Qg5 25. Qd4 Be6 26. Re5 Qg6 27. Bxe6
+fxe6 28. Qd6 b3 29. Qxe6+ Kh8 30. Qb6 Rxa2 31. Rxa2 Qb1+ 32. Kf2 bxa2 33. Qe6
+a1=Q 34. Kg3 Qd3+ 35. Re3 Qe1+ 36. Kf4 Ne4+ 37. Kg4 Qexe3 38. Qg6 Nf6+ 39. Qxf6
+Rxf6 40. g3 Qg5+ 41. Kh3 Qf1# 0-1
 
 [Event "Rafflesia against itself"]
 [Site "rafflesia-r"]
 [Date "????.??.??"]
 [Round "24"]
-[White "Rafflesia 0.5.2, depth 6"]
-[Black "Rafflesia 0.5.2, depth 3"]
+[White "Rafflesia 0.6.0, depth 6"]
+[Black "Rafflesia 0.6.0, depth 3"]
 [Result "1-0"]
 
-1. c4 d5 2. cxd5 Qxd5 3. Nc3 Qd6 4. Nf3 Nf6 5. e4 e5 6. d4 exd4 7. Qxd4 Qxd4 8.
-Nxd4 Nc6 9. Nxc6 bxc6 10. Bf4 Bc5 11. Bd3 O-O 12. Bxc7 Be6 13. O-O Rac8 14. Be5
-Rcd8 15. Rad1 Ng4 16. Bf4 Rfe8 17. h3 Nf6 18. Rfe1 Rd4 19. Be3 Red8 20. Bxd4
-Rxd4 21. e5 Nd5 22. Nxd5 Bxd5 23. Rc1 Bb4 24. Red1 g6 25. a3 Be7 26. b4 Kg7 27.
-Rc3 h5 28. Bc2 Rc4 29. Rxc4 Bxc4 30. Rd7 Bg5 31. Rxa7 Bf4 32. Be4 c5 33. bxc5
-Bxe5 34. c6 Kf6 35. c7 Be6 36. Bd5 Bc8 37. a4 Ke7 38. Ra8 Bxh3 39. gxh3 Bxc7
-40. a5 f5 41. a6 Be5 42. Rg8 Bd4 43. Rxg6 h4 44. Rh6 Kd8 45. Rxh4 Bc5 46. Rh7
-Kc8 47. Be6+ Kb8 48. Bxf5 Bd4 49. h4 Bc5 50. h5 Bd4 51. h6 Ka8 52. Rd7 Bb2 53.
-Be4+ Kb8 54. a7+ Kc8 55. a8=Q+ Kxd7 56. Qb7+ Kd6 57. Qxb2 Ke6 58. h7 Kf7 59.
-Qb7+ Kf6 60. h8=Q+ Kg5 61. Qd7 Kf4 62. Qf5# 1-0
+1. c4 e5 2. Nc3 Nf6 3. Nf3 e4 4. Ng5 Nc6 5. e3 Qe7 6. f3 exf3 7. Nxf3 h5 8. d4
+d6 9. Bd3 Bg4 10. O-O g6 11. Kh1 Bh6 12. a3 O-O-O 13. Qe1 d5 14. Nxd5 Nxd5 15.
+cxd5 Bxf3 16. gxf3 Rxd5 17. b4 Rhd8 18. b5 Ne5 19. Be2 Nd7 20. Bc4 Nb6 21. Bxd5
+Nxd5 22. e4 Nf4 23. Be3 Qd7 24. d5 Nd3 25. Qe2 Bxe3 26. Qxe3 Qxb5 27. Qxa7 Qc4
+28. Rab1 b6 29. a4 h4 30. a5 Kd7 31. axb6 Rc8 32. b7 Rd8 33. b8=Q Rxb8 34. Qxb8
+Ke7 35. d6+ cxd6 36. Rb7+ Kf6 37. Qc7 Qe6 38. Qc3+ Ne5 39. f4 Kg7 40. fxe5 Kg8
+41. Rbxf7 h3 42. exd6 Qxe4+ 43. Qf3 Qxf3+ 44. R7xf3 Kg7 45. Rxh3 g5 46. Kg2 g4
+47. Rh4 g3 48. hxg3 Kg6 49. Rg4+ Kh5 50. Kf3 Kh6 51. Rh1# 1-0
 

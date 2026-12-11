@@ -4,7 +4,7 @@ ask_engine <- function(order, ...) {
   if (is.null(engine_env$context)) {
     context <- V8::v8()
     purrr::walk(
-      c("rafflesia.js", "bridge.js"),
+      c("rafflesia-net.js", "bridge.js"),
       \(file) context$source(system.file("js", file, package = "rafflesia", mustWork = TRUE))
     )
     engine_env$context <- context
@@ -79,7 +79,7 @@ listed <- function(values) {
 #' @param engine `NULL` for 'Rafflesia', or another engine from
 #'   [uci_engine()].
 #'
-#' @return A string, such as `"0.5.2"` for 'Rafflesia' or
+#' @return A string, such as `"0.6.0"` for 'Rafflesia' or
 #'   `"Stockfish 19"` for another engine.
 #'
 #' @examples

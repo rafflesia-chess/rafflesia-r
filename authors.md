@@ -10,14 +10,13 @@
 Source:
 [`inst/CITATION`](https://github.com/rafflesia-chess/rafflesia-r/blob/main/inst/CITATION)
 
-Canzi M (2026). *rafflesia: Analyse Chess Positions with the 'Rafflesia'
-Engine*. R package version 0.1.0.9000,
-<https://github.com/rafflesia-chess/rafflesia-r>.
+Canzi M (2026). *rafflesia: Read, Analyse and Draw Chess Games*. R
+package version 0.2.0, <https://github.com/rafflesia-chess/rafflesia-r>.
 
     @Manual{,
-      title = {rafflesia: Analyse Chess Positions with the 'Rafflesia' Engine},
+      title = {rafflesia: Read, Analyse and Draw Chess Games},
       author = {Massimiliano Canzi},
       year = {2026},
-      note = {R package version 0.1.0.9000},
+      note = {R package version 0.2.0},
       url = {https://github.com/rafflesia-chess/rafflesia-r},
     }

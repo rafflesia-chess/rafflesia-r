@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">rafflesia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,10 +33,10 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="rafflesia-development-version">rafflesia (development version)<a class="anchor" aria-label="anchor" href="#rafflesia-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.2.0" id="rafflesia-020">rafflesia 0.2.0<a class="anchor" aria-label="anchor" href="#rafflesia-020"></a></h2>
 <ul><li>The package is now a set of tools for chess games, with the title “Read, Analyse and Draw Chess Games”.</li>
 <li>
-<code><a href="../reference/read_pgn.html">read_pgn()</a></code> reads games in PGN into a tibble with one row per position, with the tags, the marks of the moves, comments, clock times and the evaluations of games analysed on Lichess, and <code><a href="../reference/write_pgn.html">write_pgn()</a></code> writes such a table to a file.</li>
+<code><a href="../reference/read_pgn.html">read_pgn()</a></code> reads games in PGN into a tibble with one row per position, with the tags, the marks of the moves, comments, clock times, the time each move took, the first variation of each move and the evaluations of games analysed on Lichess. Files can be compressed or in ZIP archives. <code><a href="../reference/write_pgn.html">write_pgn()</a></code> writes such a table to a file, and with it an analysis: evaluations, marks and the engine’s lines.</li>
 <li>
 <code><a href="../reference/to_san.html">to_san()</a></code> and <code><a href="../reference/to_san.html">to_uci()</a></code> write moves in standard algebraic notation and in UCI notation, and <code><a href="../reference/legal_moves.html">legal_moves()</a></code> lists the legal moves of positions.</li>
 <li>
@@ -44,10 +44,10 @@
 <li>
 <code><a href="../reference/uci_engine.html">uci_engine()</a></code> describes another engine that speaks the UCI protocol, such as Stockfish, which <code>analyse_positions(engine = )</code> uses in place of Rafflesia and <code><a href="../reference/engine_version.html">engine_version()</a></code> names. Running it needs processx.</li>
 <li>
-<code><a href="../reference/analyse_positions.html">analyse_positions()</a></code> takes moves in standard algebraic notation too, and names the half move of an illegal move. <code><a href="../reference/plot_position.html">plot_position()</a></code> draws arrows for moves in standard algebraic notation too.</li>
+<code><a href="../reference/analyse_positions.html">analyse_positions()</a></code> takes moves in standard algebraic notation too, and names the half move of an illegal move. With <code>by_depth = TRUE</code> it adds the result of each depth of the search. <code><a href="../reference/plot_position.html">plot_position()</a></code> draws arrows for moves in standard algebraic notation too.</li>
 <li>
 <code>rafflesia_games</code> has the moves in standard algebraic notation in <code>san</code>, and the package has the games in PGN in <code>extdata/rafflesia_games.pgn</code>. <code>extdata/gukesh_sindarov.pgn</code> has game 6 of the 2026 World Championship, from a Lichess study without its annotations.</li>
-<li>Release 0.6.0 of the engine, in its version with a neural network (<code>js/rafflesia-net.js</code>), which learned from positions Stockfish evaluated for Lichess and is 228 Elo stronger than 0.5.2 at 0.4 seconds a move. <code>rafflesia_games</code> was played again with it and has 2,725 positions.</li>
+<li>Release 0.7.0 of the engine (<code>js/rafflesia.js</code>), which evaluates positions with a neural network that learned from positions Stockfish evaluated for Lichess, and is 228 Elo stronger than 0.5.2 at 0.4 seconds a move. <code>rafflesia_games</code> was played again with 0.6.0, which searches exactly as 0.7.0, and has 2,725 positions.</li>
 <li>A position that occurs several times, with the same moves, is searched once, so games that share an opening take less time.</li>
 <li>
 <code><a href="../reference/plot_position.html">plot_position()</a></code> draws the board of the engine’s page (<a href="https://rafflesia-chess.github.io" class="external-link uri">https://rafflesia-chess.github.io</a>) and of <a href="https://mcanzi.de" class="external-link uri">https://mcanzi.de</a>: green or purple squares (<code>theme</code>), pieces at 82% of the square, coordinates inside the squares at the edge, and translucent arrows in the other theme’s colour. With <code>score</code>, it adds an evaluation bar beside the board in the colours of the pieces, with the score written below in the colour of the theme’s text, and <code>white</code> and <code>black</code> write the names of the players above and below the board. <code>last</code> shades the squares of the last move, and <code>mark</code> draws its mark in a rounded badge on the square the piece moved to, in the same colours in both themes.</li>
@@ -56,7 +56,7 @@
 <li>
 <code><a href="../reference/expected_score.html">expected_score()</a></code> turns evaluations and mates into White’s expected score, from 0 when Black wins to 1 when White wins.</li>
 <li>
-<code><a href="../reference/judge_moves.html">judge_moves()</a></code> marks moves as <code>?!</code>, <code>?</code> or <code>??</code> when they lose 0.05, 0.10 or 0.15 of the expected score of the side that played them, the limits of Lichess.</li>
+<code><a href="../reference/judge_moves.html">judge_moves()</a></code> marks moves as <code>?!</code>, <code>?</code> or <code>??</code> when they lose 0.05, 0.10 or 0.15 of the expected score of the side that played them, the limits of Lichess, and gives the accuracy of each move as Lichess computes it. <code><a href="../reference/game_accuracy.html">game_accuracy()</a></code> gives the accuracy of each side over a game.</li>
 <li>
 <code><a href="../reference/geom_eval.html">geom_eval()</a></code> draws the evaluation over a game as the engine’s page does, and <code><a href="../reference/scale_y_eval.html">scale_y_eval()</a></code> labels its axis in pawns. <code><a href="../reference/scale_colour_side.html">scale_fill_side()</a></code> and <code><a href="../reference/scale_colour_side.html">scale_colour_side()</a></code> colour White, Black and results like the pieces, and <code><a href="../reference/theme_rafflesia.html">theme_rafflesia()</a></code> puts plots on the green or purple of the board and draws layers without colours of their own in the light colour of the pieces. Plots need ggplot2 4.0.0 or later.</li>
 <li>

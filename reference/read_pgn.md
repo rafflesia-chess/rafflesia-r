@@ -15,7 +15,7 @@ read_pgn(file)
 - file:
 
   The path to a PGN file, which can be compressed with gzip, bzip2 or
-  xz, or a connection.
+  xz, a ZIP file with PGN files, or a connection.
 
 ## Value
 
@@ -70,6 +70,14 @@ A tibble with one row for each position:
   seconds, from the command `[%clk]` that Lichess and Chess.com write in
   the comments.
 
+- spent:
+
+  The time the move took, in seconds: the clock of the side after its
+  previous move, minus `clock`, plus the increment of the tag
+  `TimeControl`, such as 2 in `"180+2"`. It is `NA` for the first move
+  of each side, which Lichess does not time, and when the clocks or a
+  `TimeControl` of this form are missing.
+
 - cp_pgn, mate_pgn:
 
   The evaluation of the position from the command `[%eval]`, which
@@ -80,6 +88,14 @@ A tibble with one row for each position:
   The comment after a move evaluates the position after it, so the
   evaluation is in the row of that position and can be compared with an
   analysis of `fen`.
+
+- line_pgn:
+
+  The first variation given for the move in `played`, as a list of
+  character vectors of moves in UCI notation that start from `fen`, like
+  `line` in
+  [`analyse_positions()`](https://rafflesia-chess.github.io/rafflesia-r/reference/analyse_positions.md).
+  Empty where there is no variation.
 
 Tags that a game does not have, and the values that PGN uses for unknown
 tags, `"?"` and `"????.??.??"`, are `NA`.
@@ -92,13 +108,17 @@ position at its end, as in
 so the positions can go straight into
 [`analyse_positions()`](https://rafflesia-chess.github.io/rafflesia-r/reference/analyse_positions.md).
 The moves are played by the rules from the standard starting position,
-or from the tag `FEN` when a game has one. Only the moves of the game
-itself are read: variations in brackets, comments before the first move
-and annotation glyphs other than the six marks of moves are left out.
+or from the tag `FEN` when a game has one. The first variation in
+brackets after a move is read into `line_pgn`; variations inside
+variations, comments before the first move and annotation glyphs other
+than the six marks of moves are left out.
 
 A game with a move that is not legal gives one row of missing values,
-with one warning that names the games. Files can be in UTF-8 or in
-Latin-1, the character set of the PGN standard.
+and a variation with a move that is not legal gives `NA` in `line_pgn`,
+each with one warning that names them. Games of Chess960 and other
+variants cannot be read. Files can be in UTF-8 or in Latin-1, the
+character set of the PGN standard. A result such as `1-0` ends a game,
+so games without tags are read too.
 
 ## See also
 
@@ -112,7 +132,7 @@ to name their openings.
 ``` r
 games <- read_pgn(system.file("extdata", "rafflesia_games.pgn", package = "rafflesia"))
 games
-#> # A tibble: 2,725 × 17
+#> # A tibble: 2,725 × 19
 #>     game event     site  date  round white black result   ply fen   played san  
 #>    <int> <chr>     <chr> <chr> <chr> <chr> <chr> <fct>  <int> <chr> <chr>  <chr>
 #>  1     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        0 rnbq… e2e4   e4   
@@ -126,13 +146,13 @@ games
 #>  9     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        8 r1bq… d2d4   d4   
 #> 10     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        9 r1bq… e5d4   exd4 
 #> # ℹ 2,715 more rows
-#> # ℹ 5 more variables: mark_pgn <chr>, comment <chr>, clock <dbl>, cp_pgn <int>,
-#> #   mate_pgn <int>
+#> # ℹ 7 more variables: mark_pgn <chr>, comment <chr>, clock <dbl>, spent <dbl>,
+#> #   cp_pgn <int>, mate_pgn <int>, line_pgn <list>
 
 games |>
   dplyr::filter(game == 1) |>
   dplyr::mutate(evaluate_positions(fen))
-#> # A tibble: 117 × 18
+#> # A tibble: 117 × 20
 #>     game event     site  date  round white black result   ply fen   played san  
 #>    <int> <chr>     <chr> <chr> <chr> <chr> <chr> <fct>  <int> <chr> <chr>  <chr>
 #>  1     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        0 rnbq… e2e4   e4   
@@ -146,6 +166,6 @@ games |>
 #>  9     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        8 r1bq… d2d4   d4   
 #> 10     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        9 r1bq… e5d4   exd4 
 #> # ℹ 107 more rows
-#> # ℹ 6 more variables: mark_pgn <chr>, comment <chr>, clock <dbl>, cp_pgn <int>,
-#> #   mate_pgn <int>, cp_static <int>
+#> # ℹ 8 more variables: mark_pgn <chr>, comment <chr>, clock <dbl>, spent <dbl>,
+#> #   cp_pgn <int>, mate_pgn <int>, line_pgn <list>, cp_static <int>
 ```

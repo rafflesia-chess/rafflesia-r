@@ -34,6 +34,8 @@
   : White's expected score
 - [`judge_moves()`](https://rafflesia-chess.github.io/rafflesia-r/reference/judge_moves.md)
   : Judge moves
+- [`game_accuracy()`](https://rafflesia-chess.github.io/rafflesia-r/reference/game_accuracy.md)
+  : Accuracy of games
 - [`uci_engine()`](https://rafflesia-chess.github.io/rafflesia-r/reference/uci_engine.md)
   : Another chess engine
 - [`engine_version()`](https://rafflesia-chess.github.io/rafflesia-r/reference/engine_version.md)

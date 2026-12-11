@@ -9,7 +9,7 @@ score they lost, from evaluations such as those of analyse_positions()."><meta p
 
     <a class="navbar-brand me-2" href="../index.html">rafflesia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,6 +80,12 @@ judged.</p></dd>
 <dt>mark</dt>
 <dd><p><code>"?!"</code>, <code>"?"</code> or <code>"??"</code>, or <code>NA</code>.</p></dd>
 
+<dt>accuracy</dt>
+<dd><p>The accuracy of the move from 0 to 100, as Lichess
+computes it from the win percent the move lost: 100 when it lost
+nothing, about 65 for 10 percent and about 26 for 30 percent. See
+<code><a href="game_accuracy.html">game_accuracy()</a></code> for the win percent and the accuracy of a game.</p></dd>
+
 
 </dl></div>
     <div class="section level2">
@@ -99,7 +105,8 @@ before the next game, is not judged, so games need no grouping.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="plot_position.html">plot_position()</a></code> and <code><a href="animate_game.html">animate_game()</a></code> to draw the marks, and
+    <div class="dont-index"><p><code><a href="game_accuracy.html">game_accuracy()</a></code> for the accuracy of each side over a game,
+<code><a href="plot_position.html">plot_position()</a></code> and <code><a href="animate_game.html">animate_game()</a></code> to draw the marks, and
 <code><a href="write_pgn.html">write_pgn()</a></code> to write them.</p></div>
     </div>
 
@@ -110,9 +117,9 @@ before the next game, is not judged, so games need no grouping.</p>
 <span class="r-in"><span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span><span class="fu"><a href="analyse_positions.html">analyse_positions</a></span><span class="op">(</span><span class="va">fen</span>, depth <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span><span class="fu">judge_moves</span><span class="op">(</span><span class="va">fen</span>, <span class="va">played</span>, <span class="va">cp</span>, <span class="va">mate</span>, <span class="va">move</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">mark</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
-<span class="r-in"><span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">ply</span>, <span class="va">san</span>, <span class="va">lost</span>, <span class="va">mark</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 0 × 4</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 4 variables: ply &lt;int&gt;, san &lt;chr&gt;, lost &lt;dbl&gt;, mark &lt;chr&gt;</span></span>
+<span class="r-in"><span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">ply</span>, <span class="va">san</span>, <span class="va">lost</span>, <span class="va">mark</span>, <span class="va">accuracy</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 0 × 5</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 5 variables: ply &lt;int&gt;, san &lt;chr&gt;, lost &lt;dbl&gt;, mark &lt;chr&gt;, accuracy &lt;dbl&gt;</span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

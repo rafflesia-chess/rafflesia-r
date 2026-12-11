@@ -46,6 +46,14 @@ A tibble with one row per position:
 
   `"?!"`, `"?"` or `"??"`, or `NA`.
 
+- accuracy:
+
+  The accuracy of the move from 0 to 100, as Lichess computes it from
+  the win percent the move lost: 100 when it lost nothing, about 65 for
+  10 percent and about 26 for 30 percent. See
+  [`game_accuracy()`](https://rafflesia-chess.github.io/rafflesia-r/reference/game_accuracy.md)
+  for the win percent and the accuracy of a game.
+
 ## Details
 
 Each row is a position and the move played in it, as in
@@ -69,6 +77,8 @@ before the next game, is not judged, so games need no grouping.
 
 ## See also
 
+[`game_accuracy()`](https://rafflesia-chess.github.io/rafflesia-r/reference/game_accuracy.md)
+for the accuracy of each side over a game,
 [`plot_position()`](https://rafflesia-chess.github.io/rafflesia-r/reference/plot_position.md)
 and
 [`animate_game()`](https://rafflesia-chess.github.io/rafflesia-r/reference/animate_game.md)
@@ -84,7 +94,7 @@ rafflesia_games |>
   dplyr::mutate(analyse_positions(fen, depth = 4)) |>
   dplyr::mutate(judge_moves(fen, played, cp, mate, move)) |>
   dplyr::filter(!is.na(mark)) |>
-  dplyr::select(ply, san, lost, mark)
-#> # A tibble: 0 × 4
-#> # ℹ 4 variables: ply <int>, san <chr>, lost <dbl>, mark <chr>
+  dplyr::select(ply, san, lost, mark, accuracy)
+#> # A tibble: 0 × 5
+#> # ℹ 5 variables: ply <int>, san <chr>, lost <dbl>, mark <chr>, accuracy <dbl>
 ```

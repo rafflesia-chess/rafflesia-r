@@ -9,7 +9,7 @@ evaluation and the line of play the engine expects."><meta property="og:image" c
 
     <a class="navbar-brand me-2" href="../index.html">rafflesia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -47,7 +47,8 @@ evaluation and the line of play the engine expects.</p>
 <span>  depth <span class="op">=</span> <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">ms</span><span class="op">)</span><span class="op">)</span> <span class="fl">10</span> <span class="kw">else</span> <span class="fl">60</span>,</span>
 <span>  ms <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  moves <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  engine <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  engine <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  by_depth <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -85,6 +86,11 @@ several sequences of moves.</p></dd>
 <code><a href="uci_engine.html">uci_engine()</a></code>, such as 'Stockfish'. A path to the engine's program is
 also accepted.</p></dd>
 
+
+<dt id="arg-by-depth">by_depth<a class="anchor" aria-label="anchor" href="#arg-by-depth"></a></dt>
+<dd><p>If <code>TRUE</code>, the result has the column <code>by_depth</code> with the
+result of each depth the search completed.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -114,6 +120,15 @@ when a mate was found or the time was over.</p></dd>
 <dt>line</dt>
 <dd><p>A list of character vectors with the best moves for both
 sides, at most eight, starting with <code>move</code>.</p></dd>
+
+<dt>by_depth</dt>
+<dd><p>With <code>by_depth = TRUE</code>, a list of tibbles with the
+columns <code>move</code>, <code>cp</code>, <code>mate</code>, <code>depth</code>, <code>nodes</code> and <code>line</code> and one row for
+each depth, from 1 to the depth reached. <code>nodes</code> counts the positions searched up
+to that depth. A position without legal moves has no rows, and a
+position that cannot be read has <code>NULL</code>. <code><a href="https://tidyr.tidyverse.org/reference/unnest.html" class="external-link">tidyr::unnest()</a></code> turns them
+into one row per position and depth, which shows at which depth the
+engine finds a move.</p></dd>
 
 
 </dl></div>
@@ -178,6 +193,18 @@ the default of most engines.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">13</span>     1 Ruy Lopez           3           6    12 r1bq… b5e2   Be2   0-1    b5e2 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 5 more variables: cp &lt;int&gt;, mate &lt;int&gt;, depth &lt;int&gt;, nodes &lt;dbl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   line &lt;list&gt;</span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">deeper</span> <span class="op">&lt;-</span> <span class="fu">analyse_positions</span><span class="op">(</span><span class="va">rafflesia_games</span><span class="op">$</span><span class="va">fen</span><span class="op">[</span><span class="fl">20</span><span class="op">]</span>, depth <span class="op">=</span> <span class="fl">6</span>, by_depth <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">deeper</span><span class="op">$</span><span class="va">by_depth</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 6 × 6</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   move     cp  mate depth nodes line     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> d7d6      1    <span style="color: #BB0000;">NA</span>     1    30 <span style="color: #949494;">&lt;chr [1]&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> f6e4     -<span style="color: #BB0000;">9</span>    <span style="color: #BB0000;">NA</span>     2   402 <span style="color: #949494;">&lt;chr [2]&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> f6e4    -<span style="color: #BB0000;">16</span>    <span style="color: #BB0000;">NA</span>     3   580 <span style="color: #949494;">&lt;chr [3]&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> f6e4    -<span style="color: #BB0000;">48</span>    <span style="color: #BB0000;">NA</span>     4   826 <span style="color: #949494;">&lt;chr [4]&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> f6e4    -<span style="color: #BB0000;">50</span>    <span style="color: #BB0000;">NA</span>     5  <span style="text-decoration: underline;">1</span>107 <span style="color: #949494;">&lt;chr [5]&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span> f6e4    -<span style="color: #BB0000;">70</span>    <span style="color: #BB0000;">NA</span>     6  <span style="text-decoration: underline;">2</span>460 <span style="color: #949494;">&lt;chr [7]&gt;</span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

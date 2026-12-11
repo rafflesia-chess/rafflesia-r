@@ -1,15 +1,17 @@
 # Changelog
 
-## rafflesia (development version)
+## rafflesia 0.2.0
 
 - The package is now a set of tools for chess games, with the title
   “Read, Analyse and Draw Chess Games”.
 - [`read_pgn()`](https://rafflesia-chess.github.io/rafflesia-r/reference/read_pgn.md)
   reads games in PGN into a tibble with one row per position, with the
-  tags, the marks of the moves, comments, clock times and the
-  evaluations of games analysed on Lichess, and
+  tags, the marks of the moves, comments, clock times, the time each
+  move took, the first variation of each move and the evaluations of
+  games analysed on Lichess. Files can be compressed or in ZIP archives.
   [`write_pgn()`](https://rafflesia-chess.github.io/rafflesia-r/reference/write_pgn.md)
-  writes such a table to a file.
+  writes such a table to a file, and with it an analysis: evaluations,
+  marks and the engine’s lines.
 - [`to_san()`](https://rafflesia-chess.github.io/rafflesia-r/reference/to_san.md)
   and
   [`to_uci()`](https://rafflesia-chess.github.io/rafflesia-r/reference/to_san.md)
@@ -27,7 +29,8 @@
   names. Running it needs processx.
 - [`analyse_positions()`](https://rafflesia-chess.github.io/rafflesia-r/reference/analyse_positions.md)
   takes moves in standard algebraic notation too, and names the half
-  move of an illegal move.
+  move of an illegal move. With `by_depth = TRUE` it adds the result of
+  each depth of the search.
   [`plot_position()`](https://rafflesia-chess.github.io/rafflesia-r/reference/plot_position.md)
   draws arrows for moves in standard algebraic notation too.
 - `rafflesia_games` has the moves in standard algebraic notation in
@@ -35,11 +38,11 @@
   `extdata/rafflesia_games.pgn`. `extdata/gukesh_sindarov.pgn` has game
   6 of the 2026 World Championship, from a Lichess study without its
   annotations.
-- Release 0.6.0 of the engine, in its version with a neural network
-  (`js/rafflesia-net.js`), which learned from positions Stockfish
-  evaluated for Lichess and is 228 Elo stronger than 0.5.2 at 0.4
-  seconds a move. `rafflesia_games` was played again with it and has
-  2,725 positions.
+- Release 0.7.0 of the engine (`js/rafflesia.js`), which evaluates
+  positions with a neural network that learned from positions Stockfish
+  evaluated for Lichess, and is 228 Elo stronger than 0.5.2 at 0.4
+  seconds a move. `rafflesia_games` was played again with 0.6.0, which
+  searches exactly as 0.7.0, and has 2,725 positions.
 - A position that occurs several times, with the same moves, is searched
   once, so games that share an opening take less time.
 - [`plot_position()`](https://rafflesia-chess.github.io/rafflesia-r/reference/plot_position.md)
@@ -65,7 +68,9 @@
 - [`judge_moves()`](https://rafflesia-chess.github.io/rafflesia-r/reference/judge_moves.md)
   marks moves as `?!`, `?` or `??` when they lose 0.05, 0.10 or 0.15 of
   the expected score of the side that played them, the limits of
-  Lichess.
+  Lichess, and gives the accuracy of each move as Lichess computes it.
+  [`game_accuracy()`](https://rafflesia-chess.github.io/rafflesia-r/reference/game_accuracy.md)
+  gives the accuracy of each side over a game.
 - [`geom_eval()`](https://rafflesia-chess.github.io/rafflesia-r/reference/geom_eval.md)
   draws the evaluation over a game as the engine’s page does, and
   [`scale_y_eval()`](https://rafflesia-chess.github.io/rafflesia-r/reference/scale_y_eval.md)

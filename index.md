@@ -54,8 +54,10 @@ to, as engines write moves. `san` is the same move in standard algebraic
 notation (SAN), as books and websites write them. The tags of the games,
 such as `white_elo`, are columns too, and so are the marks of the moves
 such as `?!` in `mark_pgn`, the comments, the clock times that Lichess
-and Chess.com write, and the evaluations of games analysed on Lichess,
-in `cp_pgn` and `mate_pgn`.
+and Chess.com write, the time each move took in `spent`, the first
+variation of each move in `line_pgn`, and the evaluations of games
+analysed on Lichess, in `cp_pgn` and `mate_pgn`. Files can be
+compressed, or ZIP archives of PGN files.
 [`write_pgn()`](https://rafflesia-chess.github.io/rafflesia-r/reference/write_pgn.md)
 writes such a table back to a file.
 
@@ -144,6 +146,30 @@ engine forgets everything between positions. The same position therefore
 gives the same result on every computer. `ms` sets a time limit for each
 position instead.
 
+With `by_depth = TRUE`, the column `by_depth` has the result of each
+depth, which shows how the engine’s choice changes as it looks further
+ahead:
+
+``` r
+
+deep <- analyse_positions(best$fen[1], by_depth = TRUE)
+deep$by_depth[[1]] |>
+  select(depth, move, cp, nodes)
+#> # A tibble: 10 x 4
+#>    depth move     cp nodes
+#>    <int> <chr> <int> <dbl>
+#>  1     1 c2c3     11    37
+#>  2     2 b1c3     24   205
+#>  3     3 b1c3     18   328
+#>  4     4 b1c3     18   518
+#>  5     5 b1c3     18  1128
+#>  6     6 b1c3     21  2026
+#>  7     7 b1c3     11  2985
+#>  8     8 b1c3     11  5215
+#>  9     9 d2d4     20 13363
+#> 10    10 f1c4     25 43169
+```
+
 A position that cannot be read gives a row of missing values, and one
 warning names all such rows.
 
@@ -193,26 +219,59 @@ limits of Lichess. The engine’s best move is not marked:
 
 ``` r
 
-games |>
+judged <- games |>
   filter(game == 3) |>
-  mutate(analyse_positions(fen, depth = 6), judge_moves(fen, played, cp, mate, move)) |>
+  mutate(analyse_positions(fen, depth = 6), judge_moves(fen, played, cp, mate, move))
+judged |>
   filter(!is.na(mark)) |>
-  select(ply, san, lost, mark)
-#> # A tibble: 3 x 4
-#>     ply san     lost mark 
-#>   <int> <chr>  <dbl> <chr>
-#> 1    56 Re7   0.0666 ?!   
-#> 2    58 Qg3   0.255  ??   
-#> 3    62 Qd5   0.0771 ?!   
+  select(ply, san, lost, mark, accuracy)
+#> # A tibble: 3 x 5
+#>     ply san     lost mark  accuracy
+#>   <int> <chr>  <dbl> <chr>    <dbl>
+#> 1    56 Re7   0.0666 ?!        75.0
+#> 2    58 Qg3   0.255  ??        31.9
+#> 3    62 Qd5   0.0771 ?!        74.8
 ```
 
-`lost` is the share of the expected score that the move lost.
-[`write_pgn()`](https://rafflesia-chess.github.io/rafflesia-r/reference/write_pgn.md)
-writes the marks as `mark_pgn`, and
+`lost` is the share of the expected score that the move lost, and
+`accuracy` the accuracy of the move as Lichess computes it, 100 for a
+move that loses nothing.
 [`plot_position()`](https://rafflesia-chess.github.io/rafflesia-r/reference/plot_position.md)
 and
 [`animate_game()`](https://rafflesia-chess.github.io/rafflesia-r/reference/animate_game.md)
-draw them.
+draw the marks, and
+[`write_pgn()`](https://rafflesia-chess.github.io/rafflesia-r/reference/write_pgn.md)
+writes them with the evaluations and, after each marked move, the
+engine’s line, as Lichess does:
+
+``` r
+
+judged |>
+  mutate(cp_pgn = cp, mate_pgn = mate, mark_pgn = mark, line_pgn = if_else(is.na(mark), list(character()), line)) |>
+  write_pgn("game_3.pgn")
+```
+
+    29. Re7 $6 { [%eval -1.74] } (29. c5 Ra1 30. Re1 Rxe1 31. Qxe1 Qd5 32. Qxa5) 29... Qd6+ { [%eval -1.6] }
+
+[`game_accuracy()`](https://rafflesia-chess.github.io/rafflesia-r/reference/game_accuracy.md)
+gives the accuracy of each side over a game, as Lichess shows it after a
+game. Analysed 8 half moves deep, the side that looks 6 half moves ahead
+in `rafflesia_games` plays more accurately than the side that looks 3:
+
+``` r
+
+rafflesia_games |>
+  mutate(analyse_positions(fen, depth = 8)) |>
+  summarise(game_accuracy(fen, cp, mate), .by = c(game, depth_white)) |>
+  summarise(
+    depth_3 = mean(if_else(depth_white == 3, accuracy_white, accuracy_black)),
+    depth_6 = mean(if_else(depth_white == 6, accuracy_white, accuracy_black))
+  )
+#> # A tibble: 1 x 2
+#>   depth_3 depth_6
+#>     <dbl>   <dbl>
+#> 1    90.4    95.3
+```
 
 ## Another engine
 

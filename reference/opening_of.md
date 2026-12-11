@@ -56,10 +56,12 @@ opening_of(position_after(
 #> 1 B20   Sicilian Defense                   
 #> 2 B90   Sicilian Defense: Najdorf Variation
 
-rafflesia_games |>
-  dplyr::mutate(opening_of(fen), .by = game, .keep = "none") |>
-  tidyr::fill(eco, opening, .by = game) |>
-  dplyr::slice_tail(n = 1, by = game)
+if (requireNamespace("tidyr", quietly = TRUE)) {
+  rafflesia_games |>
+    dplyr::mutate(opening_of(fen), .by = game, .keep = "none") |>
+    tidyr::fill(eco, opening, .by = game) |>
+    dplyr::slice_tail(n = 1, by = game)
+}
 #> # A tibble: 24 × 3
 #>     game opening                                                   eco  
 #>    <int> <chr>                                                     <chr>

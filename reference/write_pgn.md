@@ -21,13 +21,19 @@ write_pgn(data, file)
   A data frame with one row for each position, in the order of play, and
   the columns `game`, `fen` and `played`, the move played in each
   position in UCI or standard algebraic notation, with `NA` at the end
-  of the game. Columns `mark_pgn`, `comment`, `clock`, `cp_pgn` and
-  `mate_pgn`, as from
+  of the game. Columns `mark_pgn`, `comment`, `clock`, `cp_pgn`,
+  `mate_pgn` and `line_pgn`, as from
   [`read_pgn()`](https://rafflesia-chess.github.io/rafflesia-r/reference/read_pgn.md),
   are written with the moves: the marks as the glyphs `$1` to `$6` of
-  the PGN standard, the rest as comments. Marks from
-  [`judge_moves()`](https://rafflesia-chess.github.io/rafflesia-r/reference/judge_moves.md)
-  are written with `dplyr::mutate(mark_pgn = mark)`.
+  the PGN standard, the variations in brackets after the moves they
+  replace, the rest as comments. After
+  [`analyse_positions()`](https://rafflesia-chess.github.io/rafflesia-r/reference/analyse_positions.md)
+  and
+  [`judge_moves()`](https://rafflesia-chess.github.io/rafflesia-r/reference/judge_moves.md),
+  `dplyr::mutate(cp_pgn = cp, mate_pgn = mate, mark_pgn = mark)` writes
+  the analysis, and
+  `line_pgn = dplyr::if_else(is.na(mark), list(character()), line)` adds
+  the engine's line after each marked move, as Lichess does.
 
 - file:
 
@@ -44,7 +50,8 @@ and written in standard algebraic notation, whichever notation `played`
 has. A game whose first position is not the standard starting position
 gets the tags `SetUp` and `FEN`. Games with a move that is not legal are
 left out, with one warning that names them, and so are games whose first
-position is missing.
+position is missing. Variations with a move that is not legal are left
+out in the same way.
 
 Columns with one value in each game become tags, named as in PGN:
 `white_elo` becomes `WhiteElo` and `eco` becomes `ECO`. The seven tags

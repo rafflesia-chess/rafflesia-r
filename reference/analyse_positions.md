@@ -11,7 +11,8 @@ analyse_positions(
   depth = if (is.null(ms)) 10 else 60,
   ms = NULL,
   moves = NULL,
-  engine = NULL
+  engine = NULL,
+  by_depth = FALSE
 )
 ```
 
@@ -47,6 +48,11 @@ analyse_positions(
   `NULL` for 'Rafflesia', or another engine from
   [`uci_engine()`](https://rafflesia-chess.github.io/rafflesia-r/reference/uci_engine.md),
   such as 'Stockfish'. A path to the engine's program is also accepted.
+
+- by_depth:
+
+  If `TRUE`, the result has the column `by_depth` with the result of
+  each depth the search completed.
 
 ## Value
 
@@ -85,6 +91,17 @@ A tibble with one row per position, in the order of `fen`:
 
   A list of character vectors with the best moves for both sides, at
   most eight, starting with `move`.
+
+- by_depth:
+
+  With `by_depth = TRUE`, a list of tibbles with the columns `move`,
+  `cp`, `mate`, `depth`, `nodes` and `line` and one row for each depth,
+  from 1 to the depth reached. `nodes` counts the positions searched up
+  to that depth. A position without legal moves has no rows, and a
+  position that cannot be read has `NULL`.
+  [`tidyr::unnest()`](https://tidyr.tidyverse.org/reference/unnest.html)
+  turns them into one row per position and depth, which shows at which
+  depth the engine finds a move.
 
 ## Details
 
@@ -154,4 +171,16 @@ rafflesia_games |>
 #> 13     1 Ruy Lopez           3           6    12 r1bq… b5e2   Be2   0-1    b5e2 
 #> # ℹ 5 more variables: cp <int>, mate <int>, depth <int>, nodes <dbl>,
 #> #   line <list>
+
+deeper <- analyse_positions(rafflesia_games$fen[20], depth = 6, by_depth = TRUE)
+deeper$by_depth[[1]]
+#> # A tibble: 6 × 6
+#>   move     cp  mate depth nodes line     
+#>   <chr> <int> <int> <int> <dbl> <list>   
+#> 1 d7d6      1    NA     1    30 <chr [1]>
+#> 2 f6e4     -9    NA     2   402 <chr [2]>
+#> 3 f6e4    -16    NA     3   580 <chr [3]>
+#> 4 f6e4    -48    NA     4   826 <chr [4]>
+#> 5 f6e4    -50    NA     5  1107 <chr [5]>
+#> 6 f6e4    -70    NA     6  2460 <chr [7]>
 ```

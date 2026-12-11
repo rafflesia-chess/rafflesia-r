@@ -35,9 +35,11 @@
   `extdata/rafflesia_games.pgn`. `extdata/gukesh_sindarov.pgn` has game
   12 of the 2026 World Championship, from a Lichess study without its
   annotations and without the moves the study adds after White resigned.
-- Release 0.5.2 of the engine, which can list the legal moves of a
-  position and knows attacks on more valuable or unguarded pieces.
-  `rafflesia_games` was played again with it and has 3,106 positions.
+- Release 0.6.0 of the engine, in its version with a neural network
+  (`js/rafflesia-net.js`), which learned from positions Stockfish
+  evaluated for Lichess and is 228 Elo stronger than 0.5.2 at 0.4
+  seconds a move. `rafflesia_games` was played again with it and has
+  2,725 positions.
 - A position that occurs several times, with the same moves, is searched
   once, so games that share an opening take less time.
 - [`plot_position()`](https://rafflesia-chess.github.io/rafflesia-r/reference/plot_position.md)

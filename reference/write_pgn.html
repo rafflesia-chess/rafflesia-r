@@ -92,21 +92,21 @@ within a game are left out.</p>
 <span class="r-in"><span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">game</span> <span class="op">&lt;=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu">write_pgn</span><span class="op">(</span><span class="va">file</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/readLines.html" class="external-link">readLines</a></span><span class="op">(</span><span class="va">file</span>, n <span class="op">=</span> <span class="fl">15</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "[Event \"?\"]"                                                                  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [2] "[Site \"?\"]"                                                                   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [3] "[Date \"????.??.??\"]"                                                          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [4] "[Round \"?\"]"                                                                  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [5] "[White \"?\"]"                                                                  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [6] "[Black \"?\"]"                                                                  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [7] "[Result \"0-1\"]"                                                               </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [8] "[Opening \"Ruy Lopez\"]"                                                        </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] "[DepthWhite \"3\"]"                                                             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [10] "[DepthBlack \"6\"]"                                                             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [11] ""                                                                               </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [12] "1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. d4 exd4 5. O-O a6 6. Bc4 Nxe4 7. Bd5 Nf6 8."  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [13] "Re1+ Be7 9. Bb3 d5 10. Nxd4 O-O 11. Nxc6 bxc6 12. Nc3 Bd6 13. Qd3 Re8 14. Be3"  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [14] "Ng4 15. h3 Nxe3 16. Rxe3 Rxe3 17. Qxe3 Be6 18. Re1 Qh4 19. Qd3 Bc5 20. Qf3 Re8" </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [15] "21. Ba4 Bd7 22. Rxe8+ Bxe8 23. Qf5 g6 24. Qf3 a5 25. a3 Kg7 26. Bb3 Bd7 27. Ba4"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "[Event \"?\"]"                                                                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [2] "[Site \"?\"]"                                                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [3] "[Date \"????.??.??\"]"                                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [4] "[Round \"?\"]"                                                                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [5] "[White \"?\"]"                                                                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [6] "[Black \"?\"]"                                                                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [7] "[Result \"0-1\"]"                                                             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [8] "[Opening \"Ruy Lopez\"]"                                                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] "[DepthWhite \"3\"]"                                                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [10] "[DepthBlack \"6\"]"                                                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [11] ""                                                                             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [12] "1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. Nc3 Bd6 5. d4 exd4 6. Nxd4 a6 7. Be2 O-O 8."</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [13] "Nf5 Bb4 9. O-O Bxc3 10. bxc3 Nxe4 11. Nxg7 Kxg7 12. c4 Kg8 13. Bb2 d6 14. Bd3"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [14] "f5 15. f3 Nc5 16. Re1 Rf7 17. f4 Qf8 18. a4 Bd7 19. a5 Re8 20. Qd2 Rfe7 21."  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [15] "Rxe7 Qxe7 22. Rf1 Qe3+ 23. Qxe3 Rxe3 24. Rd1 Nxa5 25. Ra1 Nxd3 26. cxd3 Rxd3" </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unlink.html" class="external-link">unlink</a></span><span class="op">(</span><span class="va">file</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

@@ -19,12 +19,12 @@ engine_version(engine = NULL)
 
 ## Value
 
-A string, such as `"0.5.2"` for 'Rafflesia' or `"Stockfish 19"` for
+A string, such as `"0.6.0"` for 'Rafflesia' or `"Stockfish 19"` for
 another engine.
 
 ## Examples
 
 ``` r
 engine_version()
-#> [1] "0.5.2"
+#> [1] "0.6.0"
 ```

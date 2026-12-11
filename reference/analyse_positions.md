@@ -130,8 +130,8 @@ analyse_positions(c(
 #> # A tibble: 2 × 7
 #>   fen                                        move     cp  mate depth nodes line 
 #>   <chr>                                      <chr> <int> <int> <int> <dbl> <lis>
-#> 1 r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PP… d2d4     33    NA     6  2405 <chr>
-#> 2 6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1          a1a8     NA     1     1    21 <chr>
+#> 1 r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PP… b1c3     21    NA     6  2026 <chr>
+#> 2 6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1          a1a8     NA     1     1    20 <chr>
 
 rafflesia_games |>
   dplyr::filter(game == 1, ply <= 12) |>
@@ -139,19 +139,19 @@ rafflesia_games |>
 #> # A tibble: 13 × 15
 #>     game opening   depth_white depth_black   ply fen   played san   result move 
 #>    <int> <chr>           <int>       <int> <int> <chr> <chr>  <chr> <fct>  <chr>
-#>  1     1 Ruy Lopez           3           6     0 rnbq… e2e4   e4    0-1    d2d4 
-#>  2     1 Ruy Lopez           3           6     1 rnbq… e7e5   e5    0-1    d7d5 
-#>  3     1 Ruy Lopez           3           6     2 rnbq… g1f3   Nf3   0-1    d2d4 
-#>  4     1 Ruy Lopez           3           6     3 rnbq… b8c6   Nc6   0-1    d7d5 
-#>  5     1 Ruy Lopez           3           6     4 r1bq… f1b5   Bb5   0-1    d2d4 
+#>  1     1 Ruy Lopez           3           6     0 rnbq… e2e4   e4    0-1    e2e4 
+#>  2     1 Ruy Lopez           3           6     1 rnbq… e7e5   e5    0-1    e7e5 
+#>  3     1 Ruy Lopez           3           6     2 rnbq… g1f3   Nf3   0-1    g1f3 
+#>  4     1 Ruy Lopez           3           6     3 rnbq… b8c6   Nc6   0-1    b8c6 
+#>  5     1 Ruy Lopez           3           6     4 r1bq… f1b5   Bb5   0-1    b1c3 
 #>  6     1 Ruy Lopez           3           6     5 r1bq… g8f6   Nf6   0-1    g8f6 
-#>  7     1 Ruy Lopez           3           6     6 r1bq… d2d4   d4    0-1    b1c3 
-#>  8     1 Ruy Lopez           3           6     7 r1bq… e5d4   exd4  0-1    a7a6 
-#>  9     1 Ruy Lopez           3           6     8 r1bq… e1g1   O-O   0-1    e1g1 
-#> 10     1 Ruy Lopez           3           6     9 r1bq… a7a6   a6    0-1    a7a6 
-#> 11     1 Ruy Lopez           3           6    10 r1bq… b5c4   Bc4   0-1    b5c4 
-#> 12     1 Ruy Lopez           3           6    11 r1bq… f6e4   Nxe4  0-1    f6e4 
-#> 13     1 Ruy Lopez           3           6    12 r1bq… c4d5   Bd5   0-1    c4d5 
+#>  7     1 Ruy Lopez           3           6     6 r1bq… b1c3   Nc3   0-1    b1c3 
+#>  8     1 Ruy Lopez           3           6     7 r1bq… f8d6   Bd6   0-1    f8c5 
+#>  9     1 Ruy Lopez           3           6     8 r1bq… d2d4   d4    0-1    d2d4 
+#> 10     1 Ruy Lopez           3           6     9 r1bq… e5d4   exd4  0-1    e5d4 
+#> 11     1 Ruy Lopez           3           6    10 r1bq… f3d4   Nxd4  0-1    f3d4 
+#> 12     1 Ruy Lopez           3           6    11 r1bq… a7a6   a6    0-1    a7a6 
+#> 13     1 Ruy Lopez           3           6    12 r1bq… b5e2   Be2   0-1    b5e2 
 #> # ℹ 5 more variables: cp <int>, mate <int>, depth <int>, nodes <dbl>,
 #> #   line <list>
 ```

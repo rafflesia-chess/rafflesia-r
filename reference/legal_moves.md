@@ -46,9 +46,9 @@ rafflesia_games |>
 #>  4     1 Ruy Lo…           3           6     3 rnbq… b8c6   Nc6   0-1         29
 #>  5     1 Ruy Lo…           3           6     4 r1bq… f1b5   Bb5   0-1         27
 #>  6     1 Ruy Lo…           3           6     5 r1bq… g8f6   Nf6   0-1         30
-#>  7     1 Ruy Lo…           3           6     6 r1bq… d2d4   d4    0-1         32
-#>  8     1 Ruy Lo…           3           6     7 r1bq… e5d4   exd4  0-1         29
-#>  9     1 Ruy Lo…           3           6     8 r1bq… e1g1   O-O   0-1         42
-#> 10     1 Ruy Lo…           3           6     9 r1bq… a7a6   a6    0-1         29
+#>  7     1 Ruy Lo…           3           6     6 r1bq… b1c3   Nc3   0-1         32
+#>  8     1 Ruy Lo…           3           6     7 r1bq… f8d6   Bd6   0-1         28
+#>  9     1 Ruy Lo…           3           6     8 r1bq… d2d4   d4    0-1         33
+#> 10     1 Ruy Lo…           3           6     9 r1bq… e5d4   exd4  0-1         30
 #> # ℹ 107 more rows
 ```

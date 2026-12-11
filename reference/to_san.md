@@ -54,6 +54,6 @@ to_uci(start, c("e4 e5 Nf3", "d4 d5 c4"))
 best <- analyse_positions(start, depth = 6)
 to_san(best$fen, best$line)
 #> [[1]]
-#> [1] "d4"  "Nf6" "Nf3" "d5"  "h3"  "h6" 
+#> [1] "e4"  "e5"  "Nf3" "Nc6" "Nc3" "Nf6"
 #> 
 ```

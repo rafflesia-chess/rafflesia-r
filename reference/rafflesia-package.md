@@ -59,8 +59,9 @@ has games to try them on, and
 names the release of the engine.
 
 The engine is started when it is first needed and runs on one processor
-core. It is the file `js/rafflesia.js` of the package, an unchanged copy
-of a release on <https://github.com/rafflesia-chess/rafflesia>.
+core. It is the file `js/rafflesia-net.js` of the package, the engine
+with a neural network, an unchanged copy of a release on
+<https://github.com/rafflesia-chess/rafflesia>.
 
 ## See also
 

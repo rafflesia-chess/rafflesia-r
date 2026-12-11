@@ -61,17 +61,17 @@ rafflesia_games |>
   tidyr::fill(eco, opening, .by = game) |>
   dplyr::slice_tail(n = 1, by = game)
 #> # A tibble: 24 × 3
-#>     game opening                                                    eco  
-#>    <int> <chr>                                                      <chr>
-#>  1     1 Ruy Lopez: Berlin Defense, Nyholm Attack                   C65  
-#>  2     2 Four Knights Game: Spanish Variation, Rubinstein Variation C48  
-#>  3     3 Four Knights Game: Italian Variation                       C50  
-#>  4     4 Italian Game: Classical Variation                          C53  
-#>  5     5 Petrov's Defense: Modern Attack                            C43  
-#>  6     6 Petrov's Defense: Modern Attack, Symmetrical Variation     C43  
-#>  7     7 Sicilian Defense: Smith-Morra Gambit                       B21  
-#>  8     8 Sicilian Defense: Closed                                   B23  
-#>  9     9 French Defense: Hecht-Reefschläger Variation               C10  
-#> 10    10 French Defense: Hecht-Reefschläger Variation               C10  
+#>     game opening                                                   eco  
+#>    <int> <chr>                                                     <chr>
+#>  1     1 Four Knights Game: Spanish Variation                      C48  
+#>  2     2 Four Knights Game: Spanish Variation, Classical Variation C48  
+#>  3     3 Italian Game: Giuoco Pianissimo                           C50  
+#>  4     4 Four Knights Game: Italian Variation                      C50  
+#>  5     5 Petrov's Defense: Classical Attack                        C42  
+#>  6     6 Petrov's Defense: Damiano Variation                       C42  
+#>  7     7 Sicilian Defense: Open                                    B33  
+#>  8     8 Sicilian Defense: Morphy Gambit                           B21  
+#>  9     9 French Defense: Exchange Variation                        C01  
+#> 10    10 French Defense: Rubinstein Variation                      C10  
 #> # ℹ 14 more rows
 ```

@@ -43,11 +43,11 @@ evaluate_positions("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1")
 #> # A tibble: 1 × 2
 #>   fen                                                        cp_static
 #>   <chr>                                                          <int>
-#> 1 rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1        39
+#> 1 rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1         4
 
 rafflesia_games |>
   dplyr::mutate(evaluate_positions(fen))
-#> # A tibble: 3,106 × 10
+#> # A tibble: 2,725 × 10
 #>     game opening   depth_white depth_black   ply fen         played san   result
 #>    <int> <chr>           <int>       <int> <int> <chr>       <chr>  <chr> <fct> 
 #>  1     1 Ruy Lopez           3           6     0 rnbqkbnr/p… e2e4   e4    0-1   
@@ -56,10 +56,10 @@ rafflesia_games |>
 #>  4     1 Ruy Lopez           3           6     3 rnbqkbnr/p… b8c6   Nc6   0-1   
 #>  5     1 Ruy Lopez           3           6     4 r1bqkbnr/p… f1b5   Bb5   0-1   
 #>  6     1 Ruy Lopez           3           6     5 r1bqkbnr/p… g8f6   Nf6   0-1   
-#>  7     1 Ruy Lopez           3           6     6 r1bqkb1r/p… d2d4   d4    0-1   
-#>  8     1 Ruy Lopez           3           6     7 r1bqkb1r/p… e5d4   exd4  0-1   
-#>  9     1 Ruy Lopez           3           6     8 r1bqkb1r/p… e1g1   O-O   0-1   
-#> 10     1 Ruy Lopez           3           6     9 r1bqkb1r/p… a7a6   a6    0-1   
-#> # ℹ 3,096 more rows
+#>  7     1 Ruy Lopez           3           6     6 r1bqkb1r/p… b1c3   Nc3   0-1   
+#>  8     1 Ruy Lopez           3           6     7 r1bqkb1r/p… f8d6   Bd6   0-1   
+#>  9     1 Ruy Lopez           3           6     8 r1bqk2r/pp… d2d4   d4    0-1   
+#> 10     1 Ruy Lopez           3           6     9 r1bqk2r/pp… e5d4   exd4  0-1   
+#> # ℹ 2,715 more rows
 #> # ℹ 1 more variable: cp_static <int>
 ```

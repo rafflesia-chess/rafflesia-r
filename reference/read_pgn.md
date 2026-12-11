@@ -112,7 +112,7 @@ to name their openings.
 ``` r
 games <- read_pgn(system.file("extdata", "rafflesia_games.pgn", package = "rafflesia"))
 games
-#> # A tibble: 3,106 × 17
+#> # A tibble: 2,725 × 17
 #>     game event     site  date  round white black result   ply fen   played san  
 #>    <int> <chr>     <chr> <chr> <chr> <chr> <chr> <fct>  <int> <chr> <chr>  <chr>
 #>  1     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        0 rnbq… e2e4   e4   
@@ -121,11 +121,11 @@ games
 #>  4     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        3 rnbq… b8c6   Nc6  
 #>  5     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        4 r1bq… f1b5   Bb5  
 #>  6     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        5 r1bq… g8f6   Nf6  
-#>  7     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        6 r1bq… d2d4   d4   
-#>  8     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        7 r1bq… e5d4   exd4 
-#>  9     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        8 r1bq… e1g1   O-O  
-#> 10     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        9 r1bq… a7a6   a6   
-#> # ℹ 3,096 more rows
+#>  7     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        6 r1bq… b1c3   Nc3  
+#>  8     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        7 r1bq… f8d6   Bd6  
+#>  9     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        8 r1bq… d2d4   d4   
+#> 10     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        9 r1bq… e5d4   exd4 
+#> # ℹ 2,715 more rows
 #> # ℹ 5 more variables: mark_pgn <chr>, comment <chr>, clock <dbl>, cp_pgn <int>,
 #> #   mate_pgn <int>
 
@@ -141,10 +141,10 @@ games |>
 #>  4     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        3 rnbq… b8c6   Nc6  
 #>  5     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        4 r1bq… f1b5   Bb5  
 #>  6     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        5 r1bq… g8f6   Nf6  
-#>  7     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        6 r1bq… d2d4   d4   
-#>  8     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        7 r1bq… e5d4   exd4 
-#>  9     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        8 r1bq… e1g1   O-O  
-#> 10     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        9 r1bq… a7a6   a6   
+#>  7     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        6 r1bq… b1c3   Nc3  
+#>  8     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        7 r1bq… f8d6   Bd6  
+#>  9     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        8 r1bq… d2d4   d4   
+#> 10     1 Rafflesi… raff… NA    1     Raff… Raff… 0-1        9 r1bq… e5d4   exd4 
 #> # ℹ 107 more rows
 #> # ℹ 6 more variables: mark_pgn <chr>, comment <chr>, clock <dbl>, cp_pgn <int>,
 #> #   mate_pgn <int>, cp_static <int>

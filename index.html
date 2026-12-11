@@ -15,8 +15,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Read, Analyse and Draw Chess Games">
-<meta name="description" content="Tools for chess games and positions in tidy tables. Games in Portable Game Notation (PGN) are read and written with one row per position, moves are converted between standard algebraic notation and UCI notation, legal moves are listed, and openings are named from the table of the Lichess chess openings. Positions are analysed by Rafflesia, a small chess engine written in JavaScript &lt;https://github.com/rafflesia-chess/rafflesia&gt; that is part of the package and runs inside R through V8, so no chess program has to be installed. Any engine that speaks the UCI protocol, such as Stockfish, can be used instead. The search goes to a fixed depth by default, so the same positions give the same results on every computer. Positions and the evaluation over games are drawn with ggplot2, and games are animated as GIFs with gifski.">
-<meta property="og:description" content="Tools for chess games and positions in tidy tables. Games in Portable Game Notation (PGN) are read and written with one row per position, moves are converted between standard algebraic notation and UCI notation, legal moves are listed, and openings are named from the table of the Lichess chess openings. Positions are analysed by Rafflesia, a small chess engine written in JavaScript &lt;https://github.com/rafflesia-chess/rafflesia&gt; that is part of the package and runs inside R through V8, so no chess program has to be installed. Any engine that speaks the UCI protocol, such as Stockfish, can be used instead. The search goes to a fixed depth by default, so the same positions give the same results on every computer. Positions and the evaluation over games are drawn with ggplot2, and games are animated as GIFs with gifski.">
+<meta name="description" content="Tools for chess games and positions in tidy tables. Games in Portable Game Notation (PGN) are read and written with one row per position, moves are converted between standard algebraic notation and UCI notation, legal moves are listed, and openings are named from the table of the Lichess chess openings. Positions are analysed by Rafflesia, a chess engine with a neural network written in JavaScript &lt;https://github.com/rafflesia-chess/rafflesia&gt; that is part of the package and runs inside R through V8, so no chess program has to be installed. Any engine that speaks the UCI protocol, such as Stockfish, can be used instead. The search goes to a fixed depth by default, so the same positions give the same results on every computer. Positions and the evaluation over games are drawn with ggplot2, and games are animated as GIFs with gifski.">
+<meta property="og:description" content="Tools for chess games and positions in tidy tables. Games in Portable Game Notation (PGN) are read and written with one row per position, moves are converted between standard algebraic notation and UCI notation, legal moves are listed, and openings are named from the table of the Lichess chess openings. Positions are analysed by Rafflesia, a chess engine with a neural network written in JavaScript &lt;https://github.com/rafflesia-chess/rafflesia&gt; that is part of the package and runs inside R through V8, so no chess program has to be installed. Any engine that speaks the UCI protocol, such as Stockfish, can be used instead. The search goes to a fixed depth by default, so the same positions give the same results on every computer. Positions and the evaluation over games are drawn with ggplot2, and games are animated as GIFs with gifski.">
 <meta property="og:image" content="https://rafflesia-chess.github.io/rafflesia-r/logo.png">
 <link rel="stylesheet" href="https://mcanzi.de/css/pkgdown.css">
 </head>
@@ -79,14 +79,14 @@
 <span><span class="va">games</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/read_pgn.html">read_pgn</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"rafflesia_games.pgn"</span>, package <span class="op">=</span> <span class="st">"rafflesia"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">games</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">game</span>, <span class="va">white</span>, <span class="va">black</span>, <span class="va">ply</span>, <span class="va">fen</span>, <span class="va">played</span>, <span class="va">san</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3,106 x 7</span></span>
+<span><span class="co">#&gt; # A tibble: 2,725 x 7</span></span>
 <span><span class="co">#&gt;    game white                    black                      ply fen                     played san  </span></span>
 <span><span class="co">#&gt;   &lt;int&gt; &lt;chr&gt;                    &lt;chr&gt;                    &lt;int&gt; &lt;chr&gt;                   &lt;chr&gt;  &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1     1 Rafflesia 0.5.2, depth 3 Rafflesia 0.5.2, depth 6     0 rnbqkbnr/pppppppp/8/8/~ e2e4   e4   </span></span>
-<span><span class="co">#&gt; 2     1 Rafflesia 0.5.2, depth 3 Rafflesia 0.5.2, depth 6     1 rnbqkbnr/pppppppp/8/8/~ e7e5   e5   </span></span>
-<span><span class="co">#&gt; 3     1 Rafflesia 0.5.2, depth 3 Rafflesia 0.5.2, depth 6     2 rnbqkbnr/pppp1ppp/8/4p~ g1f3   Nf3  </span></span>
-<span><span class="co">#&gt; 4     1 Rafflesia 0.5.2, depth 3 Rafflesia 0.5.2, depth 6     3 rnbqkbnr/pppp1ppp/8/4p~ b8c6   Nc6  </span></span>
-<span><span class="co">#&gt; # i 3,102 more rows</span></span></code></pre></div>
+<span><span class="co">#&gt; 1     1 Rafflesia 0.6.0, depth 3 Rafflesia 0.6.0, depth 6     0 rnbqkbnr/pppppppp/8/8/~ e2e4   e4   </span></span>
+<span><span class="co">#&gt; 2     1 Rafflesia 0.6.0, depth 3 Rafflesia 0.6.0, depth 6     1 rnbqkbnr/pppppppp/8/8/~ e7e5   e5   </span></span>
+<span><span class="co">#&gt; 3     1 Rafflesia 0.6.0, depth 3 Rafflesia 0.6.0, depth 6     2 rnbqkbnr/pppp1ppp/8/4p~ g1f3   Nf3  </span></span>
+<span><span class="co">#&gt; 4     1 Rafflesia 0.6.0, depth 3 Rafflesia 0.6.0, depth 6     3 rnbqkbnr/pppp1ppp/8/4p~ b8c6   Nc6  </span></span>
+<span><span class="co">#&gt; # i 2,721 more rows</span></span></code></pre></div>
 <p>Each game has a row for the position before each move and one for its final position. <code>fen</code> is the position in <a href="https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation" class="external-link">Forsyth-Edwards Notation</a> (FEN), which most chess programs and websites can copy. <code>played</code> is the move in <span class="hl">UCI notation</span>, the square it starts from and the square it goes to, as engines write moves. <code>san</code> is the same move in <span class="hl">standard algebraic notation</span> (SAN), as books and websites write them. The tags of the games, such as <code>white_elo</code>, are columns too, and so are the marks of the moves such as <code>?!</code> in <code>mark_pgn</code>, the comments, the clock times that Lichess and Chess.com write, and the evaluations of games analysed on Lichess, in <code>cp_pgn</code> and <code>mate_pgn</code>. <code><a href="reference/write_pgn.html">write_pgn()</a></code> writes such a table back to a file.</p>
 </div>
 <div class="section level2">
@@ -118,14 +118,13 @@
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice_tail</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">1</span>, by <span class="op">=</span> <span class="va">game</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">eco</span>, <span class="va">opening</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 19 x 3</span></span>
-<span><span class="co">#&gt;   eco   opening                                           n</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt;                                         &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 A80   Dutch Defense                                     2</span></span>
-<span><span class="co">#&gt; 2 B12   Caro-Kann Defense: Advance Variation              2</span></span>
-<span><span class="co">#&gt; 3 C10   French Defense: Hecht-Reefschläger Variation      2</span></span>
-<span><span class="co">#&gt; 4 D30   Queen's Gambit Declined                           2</span></span>
-<span><span class="co">#&gt; 5 E21   Nimzo-Indian Defense: Three Knights Variation     2</span></span>
-<span><span class="co">#&gt; # i 14 more rows</span></span></code></pre></div>
+<span><span class="co">#&gt;   eco   opening                                                              n</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt;                                                            &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 A22   English Opening: King's English Variation, Two Knights Variation     2</span></span>
+<span><span class="co">#&gt; 2 A80   Dutch Defense                                                        2</span></span>
+<span><span class="co">#&gt; 3 D37   Queen's Gambit Declined: Three Knights Variation                     2</span></span>
+<span><span class="co">#&gt; 4 D45   Semi-Slav Defense: Main Line                                         2</span></span>
+<span><span class="co">#&gt; # i 15 more rows</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="analyse-positions">Analyse positions<a class="anchor" aria-label="anchor" href="#analyse-positions"></a>
@@ -138,10 +137,10 @@
 <span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">best</span></span>
 <span><span class="co">#&gt; # A tibble: 2 x 7</span></span>
-<span><span class="co">#&gt;   fen                                                       move     cp  mate depth nodes line </span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;                                                     &lt;chr&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;dbl&gt; &lt;lis&gt;</span></span>
-<span><span class="co">#&gt; 1 r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQ~ d2d4     28    NA    10 27373 &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 2 6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1                         a1a8     NA     1     1    21 &lt;chr&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt;   fen                                                            move     cp  mate depth nodes line </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;                                                          &lt;chr&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;dbl&gt; &lt;lis&gt;</span></span>
+<span><span class="co">#&gt; 1 r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - ~ f1c4     25    NA    10 43169 &lt;chr&gt;</span></span>
+<span><span class="co">#&gt; 2 6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1                              a1a8     NA     1     1    20 &lt;chr&gt;</span></span></code></pre></div>
 <p><code>cp</code> is the evaluation in hundredths of a pawn and <code>mate</code> the number of moves to mate. Both are <span class="hl">positive when White is better</span>. <code>line</code> holds the best moves for both sides.</p>
 <p>The search goes to a <span class="hl">fixed depth</span>, 10 half moves by default, and the engine forgets everything between positions. The same position therefore gives the same result on every computer. <code>ms</code> sets a time limit for each position instead.</p>
 <p>A position that cannot be read gives a row of missing values, and one warning names all such rows.</p>
@@ -154,19 +153,19 @@
 <tbody>
 <tr>
 <td>6</td>
-<td>3 ms</td>
+<td>4 ms</td>
 </tr>
 <tr>
 <td>8</td>
-<td>13 ms</td>
+<td>14 ms</td>
 </tr>
 <tr>
 <td>10</td>
-<td>81 ms</td>
+<td>50 ms</td>
 </tr>
 <tr>
 <td>12</td>
-<td>279 ms</td>
+<td>172 ms</td>
 </tr>
 </tbody>
 </table>
@@ -183,10 +182,10 @@
 <span><span class="co">#&gt; # A tibble: 117 x 5</span></span>
 <span><span class="co">#&gt;     ply san   best     cp  mate</span></span>
 <span><span class="co">#&gt;   &lt;int&gt; &lt;chr&gt; &lt;chr&gt; &lt;int&gt; &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1     0 e4    d4       12    NA</span></span>
-<span><span class="co">#&gt; 2     1 e5    d5       18    NA</span></span>
-<span><span class="co">#&gt; 3     2 Nf3   d4       13    NA</span></span>
-<span><span class="co">#&gt; 4     3 Nc6   d5       21    NA</span></span>
+<span><span class="co">#&gt; 1     0 e4    e4       24    NA</span></span>
+<span><span class="co">#&gt; 2     1 e5    e5       18    NA</span></span>
+<span><span class="co">#&gt; 3     2 Nf3   Nf3      18    NA</span></span>
+<span><span class="co">#&gt; 4     3 Nc6   Nc6      19    NA</span></span>
 <span><span class="co">#&gt; # i 113 more rows</span></span></code></pre></div>
 <p><code><a href="reference/evaluate_positions.html">evaluate_positions()</a></code> judges the pieces on the board without looking at any move. It takes well under a millisecond for each position, but it is only meaningful when nothing is about to be captured.</p>
 </div>
@@ -196,16 +195,16 @@
 <p><code><a href="reference/judge_moves.html">judge_moves()</a></code> marks the moves that lose some of the expected score of the side that played them: <code>?!</code> from 0.05, <code>?</code> from 0.10 and <code>??</code> from 0.15, the limits of Lichess. The engine’s best move is not marked:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">games</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">game</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">game</span> <span class="op">==</span> <span class="fl">3</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span><span class="fu"><a href="reference/analyse_positions.html">analyse_positions</a></span><span class="op">(</span><span class="va">fen</span>, depth <span class="op">=</span> <span class="fl">6</span><span class="op">)</span>, <span class="fu"><a href="reference/judge_moves.html">judge_moves</a></span><span class="op">(</span><span class="va">fen</span>, <span class="va">played</span>, <span class="va">cp</span>, <span class="va">mate</span>, <span class="va">move</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">mark</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">ply</span>, <span class="va">san</span>, <span class="va">lost</span>, <span class="va">mark</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 3 x 4</span></span>
 <span><span class="co">#&gt;     ply san     lost mark </span></span>
 <span><span class="co">#&gt;   &lt;int&gt; &lt;chr&gt;  &lt;dbl&gt; &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1     4 Bb5   0.0552 ?!   </span></span>
-<span><span class="co">#&gt; 2    10 Bc4   0.0845 ?!   </span></span>
-<span><span class="co">#&gt; 3    84 Qa5   0.0589 ?!   </span></span></code></pre></div>
+<span><span class="co">#&gt; 1    56 Re7   0.0666 ?!   </span></span>
+<span><span class="co">#&gt; 2    58 Qg3   0.255  ??   </span></span>
+<span><span class="co">#&gt; 3    62 Qd5   0.0771 ?!   </span></span></code></pre></div>
 <p><code>lost</code> is the share of the expected score that the move lost. <code><a href="reference/write_pgn.html">write_pgn()</a></code> writes the marks as <code>mark_pgn</code>, and <code><a href="reference/plot_position.html">plot_position()</a></code> and <code><a href="reference/animate_game.html">animate_game()</a></code> draw them.</p>
 </div>
 <div class="section level2">

@@ -1,7 +1,7 @@
 devtools::load_all()
 library(dplyr)
 
-on_site <- ggplot2::theme(plot.background = ggplot2::element_blank(), geom = ggplot2::element_geom(ink = page_colours[["spot"]]))
+on_site <- ggplot2::theme(plot.background = ggplot2::element_blank(), geom = ggplot2::element_geom(ink = palette$green[["piece-white"]]))
 save_figure <- function(plot, name, ...) {
   ggplot2::ggsave(file.path("man/figures", name), plot + on_site, dpi = 160, bg = "transparent", ...)
 }
@@ -21,11 +21,10 @@ games <- eval(readme_code("## Draw games"))
 save_figure(
   games + theme_rafflesia() + ggplot2::theme(
     panel.background = ggplot2::element_blank(),
-    panel.border = ggplot2::element_rect(colour = page_colours[["moss"]], fill = NA, linewidth = 0.5)
+    panel.border = ggplot2::element_rect(colour = palette$green[["board-dark"]], fill = NA, linewidth = 0.5)
   ),
   "games.png", width = 7, height = 4.5
 )
 
-site_floor <- "#0b110e"
-animate_game <- function(...) rafflesia::animate_game(..., background = site_floor)
+animate_game <- function(...) rafflesia::animate_game(..., background = palette$green[["floor"]])
 withr::with_dir("man/figures", eval(readme_code("## Animate a game")))

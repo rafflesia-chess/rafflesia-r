@@ -4,19 +4,23 @@
 \alias{theme_rafflesia}
 \title{Theme with the colours of the board}
 \usage{
-theme_rafflesia(base_size = 11)
+theme_rafflesia(base_size = 11, theme = "green")
 }
 \arguments{
 \item{base_size}{The size of the text in points.}
+
+\item{theme}{The colours: \code{"green"} or \code{"purple"}, as in
+\code{\link[=plot_position]{plot_position()}}.}
 }
 \value{
 A ggplot2 theme.
 }
 \description{
-A ggplot2 theme with panels in the green of the board's dark squares, on
+A ggplot2 theme with panels in the colour of the board's dark squares, on
 which the light and the dark colours of \code{\link[=scale_colour_side]{scale_colour_side()}} both stand
-out, inside a darker green. Layers without colours of their own are drawn
-in the light colour of the pieces. The theme needs ggplot2 4.0.0 or later.
+out, inside the darker background of the same theme of
+\url{https://mcanzi.de}. Layers without colours of their own are drawn in the
+light colour of the pieces. The theme needs ggplot2 4.0.0 or later.
 }
 \examples{
 \dontshow{if (rlang::is_installed("ggplot2", version = "4.0.0")) withAutoprint(\{ # examplesIf}

@@ -4,6 +4,7 @@ library(stringr)
 library(tibble)
 library(tidyr)
 
+source("data-raw/internal.R")
 source("data-raw/paths.R")
 
 outline <- \(d) path_points(d) |> map(\(p) list(x = p$x / 100, y = 1 - p$y / 100))
@@ -34,4 +35,4 @@ pieces <- xml2::read_xml("data-raw/pieces.svg") |>
   mutate(layer = row_number(), shape = map(shape, \(s) tibble(x = round(s$x, 4), y = round(s$y, 4)))) |>
   unnest(shape)
 
-save(pieces, file = "R/sysdata.rda", compress = "xz", version = 3)
+save_internal(pieces = pieces)

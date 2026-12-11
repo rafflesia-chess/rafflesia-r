@@ -46,6 +46,8 @@
 #' @param fps Frames per second: 10, 20, 25 or 50. More frames make the
 #'   pieces slide more smoothly and take longer to draw.
 #' @param size The width and height of the animation in pixels.
+#' @param theme The colours of the board: `"green"` or `"purple"`, as in
+#'   [plot_position()].
 #' @param background The colour around the board, such as `"white"` or
 #'   `"#0b110e"`. On a dark colour the score is written in the light colour
 #'   of the pieces.
@@ -63,8 +65,9 @@
 #'
 #' @export
 animate_game <- function(data, file, score = NULL, mark = NULL, white = NULL, black = NULL, flip = FALSE,
-                         seconds = 1, fps = 25, size = 480, background = "white") {
+                         seconds = 1, fps = 25, size = 480, theme = "green", background = "white") {
   check_ggplot2()
+  check_theme(theme)
   rlang::check_installed("gifski", reason = "to write animations.")
   check_columns(data, c("fen", "played"))
   check_file(file)
@@ -98,8 +101,8 @@ animate_game <- function(data, file, score = NULL, mark = NULL, white = NULL, bl
   folder <- tempfile("frames")
   dir.create(folder)
   on.exit(unlink(folder, recursive = TRUE))
-  ink <- if (dark) page_colours[["spot"]]
-  drawn <- draw_frames(frames, moved_frames(frames, replayed$uci, marks), flip, size, background, ink, players, folder)
+  ink <- if (dark) palette$green[["piece-white"]]
+  drawn <- draw_frames(frames, moved_frames(frames, replayed$uci, marks), flip, size, background, ink, players, folder, theme)
   gifski::gifski(rep(drawn, frames$repeats), file, width = size, height = size, delay = 1 / fps, progress = FALSE)
   invisible(data)
 }
@@ -189,13 +192,13 @@ eased <- function(share) {
   dplyr::if_else(share < 0.5, 4 * share^3, 1 - (2 - 2 * share)^3 / 2)
 }
 
-draw_frames <- function(frames, moved, flip, size, background, ink, players, folder, chunk = 10) {
+draw_frames <- function(frames, moved, flip, size, background, ink, players, folder, theme, chunk = 10) {
   boards <- stack_frames(frames$board)
   scores <- if (!anyNA(frames$score)) tibble::tibble(frame = seq_len(nrow(frames)), score = frames$score)
   plot_of <- \(shown, moves = dplyr::filter(moved, frame %in% shown)) {
     draw_board(
       dplyr::filter(boards, frame %in% shown), flip = flip,
-      score = if (!is.null(scores)) dplyr::filter(scores, frame %in% shown), players = players, moved = moves
+      score = if (!is.null(scores)) dplyr::filter(scores, frame %in% shown), players = players, moved = moves, theme = theme
     ) +
       if (!is.null(ink)) ggplot2::theme(geom = ggplot2::element_geom(ink = ink))
   }

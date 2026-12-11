@@ -42,7 +42,7 @@ geom_eval <- function(mapping = NULL, data = NULL, ...) {
     compute_group = function(data, scales) {
       dplyr::bind_rows(
         split_at_score(data, data$y),
-        dplyr::mutate(data, ymin = 0.5, ymax = 0.5, colour = page_colours[["sap"]])
+        dplyr::mutate(data, ymin = 0.5, ymax = 0.5, colour = draw_colour)
       ) |>
         dplyr::mutate(group = 3 * group + match(side, c("White", "Black"), nomatch = 3) - 1, linewidth = 0.3)
     }
@@ -113,7 +113,7 @@ scale_y_eval <- function(name = "Evaluation", ...) {
 #' @export
 scale_colour_side <- function(..., aesthetics = "colour") {
   check_ggplot2()
-  ggplot2::scale_colour_manual(..., values = side_colours, aesthetics = aesthetics)
+  ggplot2::scale_colour_manual(..., values = side_colours(), aesthetics = aesthetics)
 }
 
 #' @rdname scale_colour_side
@@ -124,33 +124,38 @@ scale_fill_side <- function(..., aesthetics = "fill") {
 
 #' Theme with the colours of the board
 #'
-#' A ggplot2 theme with panels in the green of the board's dark squares, on
+#' A ggplot2 theme with panels in the colour of the board's dark squares, on
 #' which the light and the dark colours of [scale_colour_side()] both stand
-#' out, inside a darker green. Layers without colours of their own are drawn
-#' in the light colour of the pieces. The theme needs ggplot2 4.0.0 or later.
+#' out, inside the darker background of the same theme of
+#' <https://mcanzi.de>. Layers without colours of their own are drawn in the
+#' light colour of the pieces. The theme needs ggplot2 4.0.0 or later.
 #'
 #' @param base_size The size of the text in points.
+#' @param theme The colours: `"green"` or `"purple"`, as in
+#'   [plot_position()].
 #'
 #' @return A ggplot2 theme.
 #'
 #' @inherit scale_colour_side examples
 #'
 #' @export
-theme_rafflesia <- function(base_size = 11) {
+theme_rafflesia <- function(base_size = 11, theme = "green") {
   check_ggplot2()
   check_number(base_size, Inf)
-  light <- page_colours[["spot"]]
+  check_theme(theme)
+  shown <- palette[[theme]]
+  light <- shown[["piece-white"]]
   ink <- ggplot2::element_text(colour = light)
   ggplot2::theme_minimal(base_size = base_size) +
     ggplot2::theme(
       text = ink,
       axis.text = ink,
       strip.text = ggplot2::element_text(colour = light, face = "bold", hjust = 0),
-      plot.background = ggplot2::element_rect(fill = page_colours[["canopy"]], colour = NA),
-      panel.background = ggplot2::element_rect(fill = page_colours[["moss"]], colour = NA),
-      panel.grid.major = ggplot2::element_line(colour = page_colours[["canopy"]], linewidth = 0.3),
+      plot.background = ggplot2::element_rect(fill = shown[["understory"]], colour = NA),
+      panel.background = ggplot2::element_rect(fill = shown[["board-dark"]], colour = NA),
+      panel.grid.major = ggplot2::element_line(colour = shown[["understory"]], linewidth = 0.3),
       panel.grid.minor = ggplot2::element_blank(),
-      geom = ggplot2::element_geom(ink = light, paper = page_colours[["moss"]], accent = page_colours[["pollen"]]),
+      geom = ggplot2::element_geom(ink = light, paper = shown[["board-dark"]], accent = shown[["board-arrow"]]),
       legend.position = "top",
       legend.justification = "left"
     )

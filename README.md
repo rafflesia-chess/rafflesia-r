@@ -170,9 +170,9 @@ Each engine evaluates on its own scale, so `cp` from two engines cannot be compa
 with(best[1, ], plot_position(fen, arrows = move, score = expected_score(cp, mate, fen)))
 ```
 
-<img src="man/figures/position.png" width="400" alt="A chess board after the moves e4 e5, Nf3 Nc6, with an arrow from d2 to d4 and, to the right, an evaluation bar that is light up to just above the middle and labelled 0.53" />
+<img src="man/figures/position.png" width="400" alt="A chess board after the moves e4 e5, Nf3 Nc6, with an arrow from f1 to c4 and, to the right, an evaluation bar that is light up to just above the middle and labelled 0.52" />
 
-The result is a ggplot object with alt text that lists the pieces. Arrows can be written in either notation, and `white` and `black` write the names of the players. `last` shades the squares of the move that led to the position, and `mark` adds its mark in a circle, green for good moves and warm for bad ones. `score` adds the evaluation bar, light from White's side up to White's expected score (see below). Drawing needs ggplot2 4.0.0 or later.
+The result is a ggplot object with alt text that lists the pieces. Arrows can be written in either notation, and `white` and `black` write the names of the players. `last` shades the squares of the move that led to the position, and `mark` adds its mark in a rounded badge: teal, blue and violet for good moves, yellow, orange and red for bad ones. `theme = "purple"` draws the purple board of <https://mcanzi.de> in place of the green one; the arrows take the other theme's colour. `score` adds the evaluation bar, light from White's side up to White's expected score (see below). Drawing needs ggplot2 4.0.0 or later.
 
 ## Animate a game
 
@@ -188,13 +188,13 @@ game |>
   )
 ```
 
-<img src="man/figures/game.gif" width="400" alt="Game 12 of the 2026 World Championship, Gukesh D (2710) with White against Sindarov, Javokhir (2782), with the pieces sliding from square to square, the squares of each move shaded and the evaluation bar beside the board moving with them. Rafflesia marks 23. Reg1, 25. Kc1 and 26. Kd2 with ?! in a yellow circle. Black gives up the queen with 33... Qe2+, and White resigns." />
+<img src="man/figures/game.gif" width="400" alt="Game 12 of the 2026 World Championship, Gukesh D (2710) with White against Sindarov, Javokhir (2782), with the pieces sliding from square to square, the squares of each move shaded and the evaluation bar beside the board moving with them. Rafflesia marks 23. Reg1, 25. Kc1 and 26. Kd2 with ?! in a yellow badge. Black gives up the queen with 33... Qe2+, and White resigns." />
 
 Each half move lasts a second by default, of which the piece slides for 0.4 seconds at 25 frames per second. A frame takes about 0.05 seconds to draw, so the 66 half moves of this game take less than a minute.
 
 ## Draw games
 
-`expected_score()` turns `cp` and `mate` into <span class="hl">White's expected score</span>, from 0 when Black wins to 1 when White wins, so that mates and large advantages fit on one axis. `geom_eval()` draws it over a game like the graph on the engine's page, and `scale_y_eval()` labels the axis in pawns. With a free x axis in each facet and no space added to it, each graph fills its panel. `theme_rafflesia()` puts a plot on the green of the board.
+`expected_score()` turns `cp` and `mate` into <span class="hl">White's expected score</span>, from 0 when Black wins to 1 when White wins, so that mates and large advantages fit on one axis. `geom_eval()` draws it over a game like the graph on the engine's page, and `scale_y_eval()` labels the axis in pawns. With a free x axis in each facet and no space added to it, each graph fills its panel. `theme_rafflesia()` puts a plot on the green of the board, or with `theme = "purple"` on the purple.
 
 ```r
 library(ggplot2)

@@ -8,7 +8,7 @@
 #' to move, the last move, the arrows and the expected score of the bar. It can be changed
 #' with [ggplot2::labs()]. The pieces were drawn for this package, and the
 #' board has the colours and proportions of the one on the engine's page,
-#' <https://rafflesia-chess.github.io>.
+#' <https://rafflesia-chess.github.io>, and of <https://mcanzi.de>.
 #'
 #' @param fen One position in Forsyth-Edwards Notation.
 #' @param arrows A character vector of moves to draw as arrows. Moves in UCI
@@ -29,9 +29,13 @@
 #' @param last The move that led to the position, in UCI notation, such as
 #'   `"e2e4"`, whose two squares are shaded. `NULL`, the default, shades none.
 #' @param mark The mark of `last`: `"!!"`, `"!"`, `"!?"`, `"?!"`, `"?"` or
-#'   `"??"`, drawn in a circle on the corner of the square the piece moved
-#'   to, as from [judge_moves()] or `mark_pgn` from [read_pgn()]. Good marks
-#'   are green and bad ones warm. `NULL` or `NA` draws no mark.
+#'   `"??"`, drawn in a rounded badge on the corner of the square the piece
+#'   moved to, as from [judge_moves()] or `mark_pgn` from [read_pgn()]. The
+#'   good marks are teal, blue and violet, the bad ones yellow, orange and
+#'   red, in both themes. `NULL` or `NA` draws no mark.
+#' @param theme The colours of the board: `"green"` or `"purple"`, those of
+#'   <https://mcanzi.de>. The arrows take the other theme's colour; the last
+#'   move and the marks look the same in both.
 #'
 #' @return A ggplot object, which can be changed with `+`.
 #'
@@ -46,8 +50,9 @@
 #'
 #' @export
 plot_position <- function(fen, arrows = NULL, flip = FALSE, score = NULL, white = NULL, black = NULL, last = NULL,
-                          mark = NULL) {
+                          mark = NULL, theme = "green") {
   check_ggplot2()
+  check_theme(theme)
   if (!is_text(fen)) {
     rlang::abort("`fen` must be one position, given as a string.")
   }
@@ -59,7 +64,7 @@ plot_position <- function(fen, arrows = NULL, flip = FALSE, score = NULL, white 
   arrows <- read_arrows(arrows, fen)
   board <- read_board(fen)
   moved <- read_last(last, mark, board, fen)
-  draw_board(board, arrows, flip, if (!is.null(score)) tibble::tibble(score = score), players, moved) +
+  draw_board(board, arrows, flip, if (!is.null(score)) tibble::tibble(score = score), players, moved, theme) +
     ggplot2::labs(alt = describe_board(fen, board, arrows, score, players, moved))
 }
 
@@ -91,8 +96,9 @@ read_players <- function(white, black, call = rlang::caller_env()) {
   if (length(given) > 0) tibble::tibble(side = stringr::str_to_title(names(given)), name = unlist(given))
 }
 
-draw_board <- function(board, arrows = NULL, flip = FALSE, score = NULL, players = NULL, moved = NULL) {
+draw_board <- function(board, arrows = NULL, flip = FALSE, score = NULL, players = NULL, moved = NULL, theme = "green") {
   upright <- if (flip) -1 else 1
+  board_colours <- board_colours(theme)
   shapes <- board |>
     dplyr::mutate(order = dplyr::row_number()) |>
     dplyr::inner_join(pieces, by = "piece", suffix = c("", "_shape"), relationship = "many-to-many") |>
@@ -110,7 +116,7 @@ draw_board <- function(board, arrows = NULL, flip = FALSE, score = NULL, players
     tibble::tibble(x = 1:8, y = corner, label = letters[1:8], across = 1, up = -1)
   ) |>
     dplyr::mutate(
-      colour = board_colours[shade_of(x, y + 1)],
+      colour = board_colours[paste0("on_", shade_of(x, y))],
       x = x + across * inside * upright,
       y = y + up * inside * upright,
       hjust = (across + 1) / 2,
@@ -157,33 +163,39 @@ draw_board <- function(board, arrows = NULL, flip = FALSE, score = NULL, players
       dplyr::select(moved, dplyr::any_of("frame"), x, y),
       dplyr::select(moved, dplyr::any_of("frame"), x = x_end, y = y_end)
     )
+    width <- palette_number("mark-width")
+    height <- palette_number("mark-height")
+    ring <- palette_number("mark-ring")
+    inward <- if (flip) pmax else pmin
     marked <- moved |>
       dplyr::filter(!is.na(mark)) |>
       dplyr::mutate(
-        x = x_end + upright * badge_offset,
-        y = y_end + upright * badge_offset,
-        fill = paint(mark_field(mark, "fill")),
-        colour = dplyr::if_else(is_dark(fill), board_colours[["White_body"]], board_colours[["outline"]]),
-        label = mark,
-        hjust = 0.5,
-        vjust = 0.5
+        badge = dplyr::row_number(),
+        x = inward(x_end + upright * palette_number("mark-shift"), 4.5 + upright * (4 - width / 2 - ring)),
+        y = inward(y_end + upright * palette_number("mark-shift"), 4.5 + upright * (4 - height / 2 - ring)),
+        fill = unname(palette$green[paste0("mark-", mark_field(mark, "role"))])
       )
+    glyphs <- marked |>
+      dplyr::inner_join(mark_glyphs(), by = "mark", relationship = "many-to-many") |>
+      dplyr::mutate(x = x + upright * along / 100 * palette_number("mark-size"), hjust = 0.5, vjust = 0.5)
     list(
-      shaded = ggplot2::geom_tile(data = squares, fill = board_colours[["moved"]], alpha = 0.5, width = 1, height = 1),
+      shaded = ggplot2::geom_tile(
+        data = squares, fill = board_colours[["moved"]], alpha = palette_number("board-last-alpha"), width = 1, height = 1
+      ),
       badges = list(
-        ggplot2::geom_point(
-          ggplot2::aes(fill = fill),
-          data = marked, shape = 21, size = 5.2, stroke = 0.5, colour = board_colours[["outline"]]
+        ggplot2::geom_polygon(
+          ggplot2::aes(group = badge, fill = fill),
+          data = dplyr::mutate(dplyr::cross_join(marked, badge_outline()), x = x + dx, y = y + dy),
+          colour = board_colours[["mark_ink"]], linewidth = ring * square_size / 0.75
         ),
-        label(marked, colour = colour, size = 2.5)
+        label(glyphs, colour = board_colours[["mark_ink"]], size = palette_number("mark-size") * square_size)
       )
     )
   }
   drawn_arrows <- if (!is.null(arrows)) {
     ggplot2::geom_polygon(
       ggplot2::aes(group = arrow),
-      data = arrow_shapes(arrows), fill = board_colours[["arrow"]], colour = board_colours[["outline"]],
-      linewidth = 0.6, linejoin = "mitre"
+      data = arrow_shapes(arrows), fill = board_colours[["arrow"]], alpha = palette_number("board-arrow-alpha"), colour = NA
     )
   }
   along <- \(scale) scale(transform = if (flip) "reverse" else "identity")
@@ -220,25 +232,57 @@ bar_gap <- 0.12
 
 bar_width <- 0.3
 
-badge_offset <- 0.36
+square_size <- 14
 
-arrow_head <- 0.46
+palette_address <- "https://mcanzi.de/css/palette.css"
 
-arrow_outline <- tibble::tibble(
-  at = c("start", "neck", "neck", "tip", "neck", "neck", "start"),
-  across = c(-0.08, -0.08, -0.3, 0, 0.3, 0.08, 0.08)
-)
+palette_of <- function(css) {
+  css <- paste(css, collapse = "\n")
+  declared <- \(selector) {
+    body <- stringr::str_match(css, paste0(selector, "\\s*\\{([^}]*)\\}"))[, 2]
+    found <- stringr::str_match_all(body, "--([\\w-]+)\\s*:\\s*([^;]+)(?:;|$)")[[1]]
+    kept <- stringr::str_detect(found[, 2], "^(board|mark|piece)-|^(floor|understory|raised|vine|mist|muted)$") &
+      !found[, 2] %in% c("board-top", "board-bottom")
+    rlang::set_names(stringr::str_trim(found[kept, 3]), found[kept, 2])
+  }
+  green <- declared(":root")
+  twilight <- declared(':root\\[data-theme="?twilight"?\\]')
+  list(green = green, purple = replace(green, names(twilight), twilight))
+}
+
+palette_number <- function(name) {
+  as.numeric(stringr::str_split_1(palette$green[[name]], " "))
+}
+
+badge_outline <- function() {
+  half_width <- palette_number("mark-width") / 2
+  half_height <- palette_number("mark-height") / 2
+  radius <- palette_number("mark-radius")
+  corner <- \(sx, sy, from) {
+    turn <- seq(from, from + pi / 2, length.out = 7)
+    tibble::tibble(dx = sx * (half_width - radius) + radius * cos(turn), dy = sy * (half_height - radius) + radius * sin(turn))
+  }
+  dplyr::bind_rows(corner(1, 1, 0), corner(-1, 1, pi / 2), corner(-1, -1, pi), corner(1, -1, 3 * pi / 2))
+}
 
 arrow_shapes <- function(arrows) {
+  shaft <- palette_number("board-arrow-shaft") / 2
+  head <- palette_number("board-arrow-head") / 2
+  tip <- palette_number("board-arrow-tip")
+  neck <- tip + palette_number("board-arrow-head-length")
+  outline <- tibble::tibble(
+    at = c("start", "neck", "neck", "tip", "neck", "neck", "start"),
+    across = c(-shaft, -shaft, -head, 0, head, shaft, shaft)
+  )
   arrows |>
     dplyr::mutate(
       arrow = dplyr::row_number(), length = sqrt((x_end - x)^2 + (y_end - y)^2), ux = (x_end - x) / length,
       uy = (y_end - y) / length
     ) |>
     dplyr::filter(length > 0) |>
-    dplyr::cross_join(arrow_outline) |>
+    dplyr::cross_join(outline) |>
     dplyr::mutate(
-      along = dplyr::case_match(at, "start" ~ 0, "neck" ~ length - arrow_head, "tip" ~ length),
+      along = dplyr::case_when(at == "start" ~ 0, at == "neck" ~ length - neck, .default = length - tip),
       x = x + along * ux - across * uy,
       y = y + along * uy + across * ux
     )
@@ -246,24 +290,34 @@ arrow_shapes <- function(arrows) {
 
 piece_names <- c(k = "king", q = "queen", r = "rook", b = "bishop", n = "knight", p = "pawn")
 
-page_colours <- c(
-  pale = "#e4e7d8", moss = "#356b45", canopy = "#173a29", spot = "#f3ead0", sap = "#b3b5a6", soot = "#2b2823",
-  husk = "#d4c39b", char = "#0b0b0a", pollen = "#e3ad72", bloom = "#e08a82", petal = "#b04843"
-)
-
-paint <- function(names) {
-  purrr::map_chr(names, \(name) page_colours[[name]])
+board_colours <- function(theme = "green") {
+  shown <- palette[[theme]]
+  rim <- shown[["piece-ink"]]
+  white <- shown[["piece-white"]]
+  shade <- shown[["piece-white-shade"]]
+  c(
+    light = shown[["board-light"]], dark = shown[["board-dark"]], arrow = shown[["board-arrow"]], moved = shown[["board-last"]],
+    mark_ink = shown[["mark-ink"]], outline = rim, on_light = rim, on_dark = white,
+    White_rim = rim, White_body = white, White_shade = shade, White_detail = shade,
+    Black_rim = rim, Black_body = shown[["piece-black"]], Black_shade = rim, Black_detail = rim
+  )
 }
 
-board_colours <- paint(c(
-  light = "pale", dark = "moss", arrow = "pollen", moved = "pollen", outline = "char",
-  White_rim = "char", White_body = "spot", White_shade = "husk", White_detail = "husk",
-  Black_rim = "char", Black_body = "soot", Black_shade = "char", Black_detail = "char"
-))
+mark_glyphs <- function() {
+  purrr::map2(move_marks$mark, move_marks$role, \(mark, role) {
+    tibble::tibble(mark = mark, label = stringr::str_split_1(mark, ""), along = palette_number(paste0("mark-", role, "-at")))
+  }) |>
+    purrr::list_rbind()
+}
 
-side_colours <- paint(c(White = "spot", "1-0" = "spot", "1/2-1/2" = "sap", "0-1" = "char", Black = "char"))
+draw_colour <- "#b3b5a6"
 
-split_at_score <- function(data, score, low = 0, high = 1, colours = side_colours) {
+side_colours <- function() {
+  pieces <- board_colours()
+  c(White = pieces[["White_body"]], "1-0" = pieces[["White_body"]], "1/2-1/2" = draw_colour, "0-1" = pieces[["Black_rim"]], Black = pieces[["Black_rim"]])
+}
+
+split_at_score <- function(data, score, low = 0, high = 1, colours = side_colours()) {
   at <- low + (high - low) * score
   dplyr::bind_rows(
     White = dplyr::mutate(data, ymin = !!low, ymax = !!at),

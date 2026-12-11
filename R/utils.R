@@ -46,6 +46,12 @@ check_number <- function(x, most, least = 1, whole = FALSE, optional = FALSE, ar
   }
 }
 
+check_theme <- function(theme, call = rlang::caller_env()) {
+  if (!is_text(theme) || !theme %in% names(palette)) {
+    rlang::abort(paste0("`theme` must be ", in_words(names(palette), "or"), "."), call = call)
+  }
+}
+
 check_bool <- function(x, arg = rlang::caller_arg(x), call = rlang::caller_env()) {
   if (!rlang::is_bool(x)) {
     rlang::abort(paste0("`", arg, "` must be `TRUE` or `FALSE`."), call = call)

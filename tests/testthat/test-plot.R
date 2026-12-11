@@ -6,19 +6,21 @@ test_that("a position is drawn with every piece and arrow", {
   expect_equal(nrow(ggplot2::layer_data(p, 1)), 64)
   expect_equal(dplyr::n_distinct(ggplot2::layer_data(p, 4)$group), 2)
   corner <- dplyr::filter(ggplot2::layer_data(p, 1), x == 1, y == 1)
-  expect_equal(corner$fill, board_colours[["dark"]], ignore_attr = TRUE)
+  expect_equal(corner$fill, board_colours()[["dark"]], ignore_attr = TRUE)
   expect_setequal(p$layers[[2]]$data$square, c(1:16, 49:64))
 })
 
-test_that("each arrow is one outlined shape with its tip on the centre of the square moved to", {
+test_that("each arrow is one shape without outline, its tip just short of the centre of the square moved to", {
+  tip <- palette_number("board-arrow-tip")
   for (flip in c(FALSE, TRUE)) {
     shape <- ggplot2::layer_data(plot_position(start, arrows = c("e2e3", "g1f3"), flip = flip), 4)
     expect_equal(as.vector(table(shape$group)), c(7, 7))
-    expect_equal(abs(shape$x[c(4, 11)]), c(5, 6))
-    expect_equal(abs(shape$y[c(4, 11)]), c(3, 3))
+    expect_equal(sqrt((abs(shape$x[c(4, 11)]) - c(5, 6))^2 + (abs(shape$y[c(4, 11)]) - 3)^2), c(tip, tip))
     expect_equal(abs((shape$x[8] + shape$x[14]) / 2), 7)
-    expect_equal(unique(shape$fill), board_colours[["arrow"]], ignore_attr = TRUE)
-    expect_equal(unique(shape$colour), board_colours[["outline"]], ignore_attr = TRUE)
+    expect_equal(abs(shape$x[3] - shape$x[5]), palette_number("board-arrow-head"))
+    expect_equal(unique(shape$fill), board_colours()[["arrow"]], ignore_attr = TRUE)
+    expect_equal(unique(shape$alpha), palette_number("board-arrow-alpha"))
+    expect_true(all(is.na(shape$colour)))
   }
   expect_equal(nrow(ggplot2::layer_data(plot_position(start, arrows = "e2e2"), 4)), 0)
 })
@@ -46,21 +48,26 @@ test_that("the names of the players stand on their sides of the board", {
 })
 
 test_that("the last move is shaded and its mark drawn on the corner of its square", {
-  after_e4 <- "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
   for (flip in c(FALSE, TRUE)) {
     p <- plot_position(after_e4, last = "e2e4", mark = "??", flip = flip)
     shaded <- ggplot2::layer_data(p, 2)
     expect_equal(abs(shaded$x), c(5, 5))
     expect_equal(abs(shaded$y), c(2, 4))
     expect_equal(shaded$xmax - shaded$xmin, c(1, 1))
+    expect_equal(unique(shaded$fill), palette$green[["board-last"]])
     badge <- ggplot2::layer_data(p, 7)
-    expect_equal(abs(c(badge$x, badge$y)), c(5, 4) + badge_offset * if (flip) -1 else 1)
-    expect_equal(badge$fill, page_colours[["petal"]], ignore_attr = TRUE)
-    expect_equal(ggplot2::layer_data(p, 8)$label, "??")
-    expect_equal(ggplot2::layer_data(p, 8)$colour, board_colours[["White_body"]], ignore_attr = TRUE)
+    expect_equal(abs(c(mean(range(badge$x)), mean(range(badge$y)))), c(5, 4) + palette_number("mark-shift") * if (flip) -1 else 1)
+    expect_equal(diff(range(badge$x)), palette_number("mark-width"))
+    expect_equal(unique(badge$fill), palette$green[["mark-blunder"]])
+    glyphs <- ggplot2::layer_data(p, 8)
+    expect_equal(glyphs$label, c("?", "?"))
+    expect_equal(abs(glyphs$x) - abs(mean(range(badge$x))), palette_number("mark-blunder-at") / 100 * palette_number("mark-size") * if (flip) -1 else 1)
+    expect_equal(unique(glyphs$colour), palette$green[["mark-ink"]])
   }
+  corner <- plot_position("rnbqkbnR/ppppppp1/8/8/8/8/PPPPPPP1/RNBQKBN1 b Qq - 0 1", last = "h7h8", mark = "!")
+  expect_lte(max(ggplot2::layer_data(corner, 7)$x), 8.5)
+  expect_lte(max(ggplot2::layer_data(corner, 7)$y), 8.5)
   dubious <- plot_position(after_e4, last = "e2e4", mark = "?!")
-  expect_equal(ggplot2::layer_data(dubious, 8)$colour, board_colours[["outline"]], ignore_attr = TRUE)
   expect_match(
     ggplot2::get_alt_text(dubious), "The last move was e2e4, marked ?! as a questionable move. Black is to move.",
     fixed = TRUE
@@ -80,14 +87,14 @@ test_that("the alt text tells what is shown", {
   )
 })
 
-test_that("coordinates stand in the edge squares, in the colour of the other squares", {
+test_that("coordinates stand in the edge squares, light on dark squares and dark on light ones", {
   for (flip in c(FALSE, TRUE)) {
     labels <- ggplot2::layer_data(plot_position(start, flip = flip), 3)
     expect_setequal(labels$label, c(1:8, letters[1:8]))
     on <- dplyr::mutate(labels, x = round(abs(x)), y = round(abs(y)))
     expect_equal(unique(on$x[on$label %in% 1:8]), if (flip) 8 else 1)
     expect_equal(unique(on$y[on$label %in% letters]), if (flip) 8 else 1)
-    expect_false(any(labels$colour == board_colours[shade_of(on$x, on$y)]))
+    expect_equal(labels$colour, unname(board_colours()[paste0("on_", shade_of(on$x, on$y))]))
   }
 })
 
@@ -97,7 +104,7 @@ test_that("the evaluation bar stands right of the board, White's part on White's
     tiles <- ggplot2::layer_data(p, 1)
     bar <- ggplot2::layer_data(p, 6)
     expect_gt(min(bar$xmin, bar$xmax), max(tiles$xmin, tiles$xmax))
-    expect_equal(bar$fill, unname(board_colours[c("White_body", "Black_body")]))
+    expect_equal(bar$fill, unname(board_colours()[c("White_body", "Black_body")]))
     expect_equal(sort(abs(c(bar$ymin[1], bar$ymax[1]))), c(0.5, 2.5))
     expect_equal(sort(abs(c(bar$ymin[2], bar$ymax[2]))), c(2.5, 8.5))
   }
@@ -165,8 +172,8 @@ test_that("the evaluation fills White's share and Black's, with the even line on
   expect_warning(drawn <- ggplot2::layer_data(p), "Removed 1 row")
   game <- dplyr::filter(game, !is.na(score))
   expect_equal(nrow(drawn), 9)
-  white <- dplyr::filter(drawn, fill == side_colours[["White"]])
-  black <- dplyr::filter(drawn, fill == side_colours[["Black"]])
+  white <- dplyr::filter(drawn, fill == side_colours()[["White"]])
+  black <- dplyr::filter(drawn, fill == side_colours()[["Black"]])
   even <- dplyr::filter(drawn, is.na(fill))
   expect_equal(white$ymax, game$score)
   expect_equal(black$ymin, game$score)
@@ -194,18 +201,42 @@ test_that("the evaluation axis runs from mate to mate, labelled in pawns", {
 test_that("sides and results take the colours of the pieces", {
   results <- tibble::tibble(result = factor(c("1-0", "0-1", "1/2-1/2", "1-0"), c("1-0", "1/2-1/2", "0-1")))
   p <- ggplot2::ggplot(results, ggplot2::aes(result, fill = result)) + ggplot2::geom_bar() + scale_fill_side()
-  expect_equal(ggplot2::layer_data(p)$fill, unname(side_colours[c("1-0", "1/2-1/2", "0-1")]))
+  expect_equal(ggplot2::layer_data(p)$fill, unname(side_colours()[c("1-0", "1/2-1/2", "0-1")]))
   sides <- tibble::tibble(x = 1:3, side = c("White", "Black", "other"))
   p <- ggplot2::ggplot(sides, ggplot2::aes(x, x, colour = side)) + ggplot2::geom_point() + scale_colour_side()
-  expect_equal(ggplot2::layer_data(p)$colour, c(side_colours[["White"]], side_colours[["Black"]], "grey50"))
+  expect_equal(ggplot2::layer_data(p)$colour, c(side_colours()[["White"]], side_colours()[["Black"]], "grey50"))
   expect_equal(scale_fill_side(name = "Side")$aesthetics, "fill")
 })
 
 test_that("the theme has the colours of the board and checks its size", {
   look <- theme_rafflesia(14)
   expect_s3_class(look, "theme")
-  expect_equal(look$panel.background$fill, page_colours[["moss"]], ignore_attr = TRUE)
-  expect_equal(look$geom$ink, page_colours[["spot"]], ignore_attr = TRUE)
+  expect_equal(look$panel.background$fill, palette$green[["board-dark"]], ignore_attr = TRUE)
+  expect_equal(look$plot.background$fill, palette$green[["understory"]], ignore_attr = TRUE)
+  expect_equal(look$geom$ink, palette$green[["piece-white"]], ignore_attr = TRUE)
   expect_equal(look$text$size, 14)
+  purple <- theme_rafflesia(theme = "purple")
+  expect_equal(purple$panel.background$fill, palette$purple[["board-dark"]], ignore_attr = TRUE)
+  expect_equal(purple$geom$accent, palette$purple[["board-arrow"]], ignore_attr = TRUE)
   expect_error(theme_rafflesia(0), "`base_size` must be one number of at least 1")
+  expect_error(theme_rafflesia(theme = "red"), "`theme` must be `green` or `purple`.", fixed = TRUE)
+})
+
+test_that("the purple board changes the squares and the arrow, not the last move or the marks", {
+  drawn <- purrr::map(c("green", "purple"), \(theme) plot_position(after_e4, arrows = "e7e5", last = "e2e4", mark = "?", theme = theme))
+  for (i in 1:2) {
+    theme <- c("green", "purple")[i]
+    tiles <- ggplot2::layer_data(drawn[[i]], 1)
+    expect_setequal(unique(tiles$fill), unname(palette[[theme]][c("board-light", "board-dark")]))
+    expect_equal(unique(ggplot2::layer_data(drawn[[i]], 5)$fill), palette[[theme]][["board-arrow"]], ignore_attr = TRUE)
+  }
+  expect_equal(ggplot2::layer_data(drawn[[1]], 2)$fill, ggplot2::layer_data(drawn[[2]], 2)$fill)
+  expect_equal(ggplot2::layer_data(drawn[[1]], 8)$fill, ggplot2::layer_data(drawn[[2]], 8)$fill)
+  expect_error(plot_position(start, theme = c("green", "purple")), "`theme` must be `green` or `purple`.", fixed = TRUE)
+})
+
+test_that("the colours and sizes of the board are those mcanzi.de publishes", {
+  skip_on_cran()
+  skip_if_offline("mcanzi.de")
+  expect_equal(palette_of(suppressWarnings(readLines(palette_address))), palette)
 })

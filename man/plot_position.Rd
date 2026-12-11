@@ -12,7 +12,8 @@ plot_position(
   white = NULL,
   black = NULL,
   last = NULL,
-  mark = NULL
+  mark = NULL,
+  theme = "green"
 )
 }
 \arguments{
@@ -41,9 +42,14 @@ default, writes no name.}
 \code{"e2e4"}, whose two squares are shaded. \code{NULL}, the default, shades none.}
 
 \item{mark}{The mark of \code{last}: \code{"!!"}, \code{"!"}, \code{"!?"}, \code{"?!"}, \code{"?"} or
-\code{"??"}, drawn in a circle on the corner of the square the piece moved
-to, as from \code{\link[=judge_moves]{judge_moves()}} or \code{mark_pgn} from \code{\link[=read_pgn]{read_pgn()}}. Good marks
-are green and bad ones warm. \code{NULL} or \code{NA} draws no mark.}
+\code{"??"}, drawn in a rounded badge on the corner of the square the piece
+moved to, as from \code{\link[=judge_moves]{judge_moves()}} or \code{mark_pgn} from \code{\link[=read_pgn]{read_pgn()}}. The
+good marks are teal, blue and violet, the bad ones yellow, orange and
+red, in both themes. \code{NULL} or \code{NA} draws no mark.}
+
+\item{theme}{The colours of the board: \code{"green"} or \code{"purple"}, those of
+\url{https://mcanzi.de}. The arrows take the other theme's colour; the last
+move and the marks look the same in both.}
 }
 \value{
 A ggplot object, which can be changed with \code{+}.
@@ -58,7 +64,7 @@ The plot has alt text for screen readers that lists the pieces, the side
 to move, the last move, the arrows and the expected score of the bar. It can be changed
 with \code{\link[ggplot2:labs]{ggplot2::labs()}}. The pieces were drawn for this package, and the
 board has the colours and proportions of the one on the engine's page,
-\url{https://rafflesia-chess.github.io}.
+\url{https://rafflesia-chess.github.io}, and of \url{https://mcanzi.de}.
 }
 \examples{
 \dontshow{if (rlang::is_installed("ggplot2", version = "4.0.0")) withAutoprint(\{ # examplesIf}

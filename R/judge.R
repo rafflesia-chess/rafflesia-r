@@ -74,7 +74,7 @@ move_marks <- tibble::tibble(
   mark = c("!!", "!", "!?", "?!", "?", "??"),
   nag = c(3L, 1L, 5L, 6L, 2L, 4L),
   name = c("very good move", "good move", "speculative move", "questionable move", "poor move", "very poor move"),
-  fill = c("canopy", "moss", "sap", "pollen", "bloom", "petal"),
+  role = c("very-good", "good", "speculative", "inaccuracy", "mistake", "blunder"),
   least = c(NA, NA, NA, 0.05, 0.10, 0.15)
 )
 

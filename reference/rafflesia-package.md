@@ -5,7 +5,7 @@ Game Notation ('PGN') are read and written with one row per position,
 moves are converted between standard algebraic notation and 'UCI'
 notation, legal moves are listed, and openings are named from the table
 of the 'Lichess' chess openings. Positions are analysed by 'Rafflesia',
-a small chess engine written in 'JavaScript'
+a chess engine with a neural network written in 'JavaScript'
 <https://github.com/rafflesia-chess/rafflesia> that is part of the
 package and runs inside R through 'V8', so no chess program has to be
 installed. Any engine that speaks the 'UCI' protocol, such as

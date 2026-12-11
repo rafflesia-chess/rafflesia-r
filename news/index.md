@@ -44,20 +44,21 @@
   once, so games that share an opening take less time.
 - [`plot_position()`](https://rafflesia-chess.github.io/rafflesia-r/reference/plot_position.md)
   draws the board of the engine’s page
-  (<https://rafflesia-chess.github.io>): its colours, pieces at 82% of
-  the square, coordinates inside the squares at the edge, and arrows
-  with an outline. With `score`, it adds an evaluation bar beside the
-  board in the colours of the pieces, with the score written below in
-  the colour of the theme’s text, and `white` and `black` write the
-  names of the players above and below the board. `last` shades the
-  squares of the last move, and `mark` draws its mark on the square the
-  piece moved to.
+  (<https://rafflesia-chess.github.io>) and of <https://mcanzi.de>:
+  green or purple squares (`theme`), pieces at 82% of the square,
+  coordinates inside the squares at the edge, and translucent arrows in
+  the other theme’s colour. With `score`, it adds an evaluation bar
+  beside the board in the colours of the pieces, with the score written
+  below in the colour of the theme’s text, and `white` and `black` write
+  the names of the players above and below the board. `last` shades the
+  squares of the last move, and `mark` draws its mark in a rounded badge
+  on the square the piece moved to, in the same colours in both themes.
 - [`animate_game()`](https://rafflesia-chess.github.io/rafflesia-r/reference/animate_game.md)
   writes a game as an animated GIF on the board of
   [`plot_position()`](https://rafflesia-chess.github.io/rafflesia-r/reference/plot_position.md),
-  with the pieces sliding from square to square, the last move shaded,
-  the marks of the moves, the evaluation bar following the game and the
-  names of the players. Writing it needs gifski.
+  in either theme, with the pieces sliding from square to square, the
+  last move shaded, the marks of the moves, the evaluation bar following
+  the game and the names of the players. Writing it needs gifski.
 - [`expected_score()`](https://rafflesia-chess.github.io/rafflesia-r/reference/expected_score.md)
   turns evaluations and mates into White’s expected score, from 0 when
   Black wins to 1 when White wins.
@@ -74,9 +75,9 @@
   [`scale_colour_side()`](https://rafflesia-chess.github.io/rafflesia-r/reference/scale_colour_side.md)
   colour White, Black and results like the pieces, and
   [`theme_rafflesia()`](https://rafflesia-chess.github.io/rafflesia-r/reference/theme_rafflesia.md)
-  puts plots on the green of the board and draws layers without colours
-  of their own in the light colour of the pieces. Plots need ggplot2
-  4.0.0 or later.
+  puts plots on the green or purple of the board and draws layers
+  without colours of their own in the light colour of the pieces. Plots
+  need ggplot2 4.0.0 or later.
 - [`position_after()`](https://rafflesia-chess.github.io/rafflesia-r/reference/position_after.md)
   plays moves on positions as written, also moves that the rules do not
   allow, and gives the positions that result.

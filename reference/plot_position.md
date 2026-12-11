@@ -15,7 +15,8 @@ plot_position(
   white = NULL,
   black = NULL,
   last = NULL,
-  mark = NULL
+  mark = NULL,
+  theme = "green"
 )
 ```
 
@@ -61,12 +62,19 @@ plot_position(
 - mark:
 
   The mark of `last`: `"!!"`, `"!"`, `"!?"`, `"?!"`, `"?"` or `"??"`,
-  drawn in a circle on the corner of the square the piece moved to, as
-  from
+  drawn in a rounded badge on the corner of the square the piece moved
+  to, as from
   [`judge_moves()`](https://rafflesia-chess.github.io/rafflesia-r/reference/judge_moves.md)
   or `mark_pgn` from
   [`read_pgn()`](https://rafflesia-chess.github.io/rafflesia-r/reference/read_pgn.md).
-  Good marks are green and bad ones warm. `NULL` or `NA` draws no mark.
+  The good marks are teal, blue and violet, the bad ones yellow, orange
+  and red, in both themes. `NULL` or `NA` draws no mark.
+
+- theme:
+
+  The colours of the board: `"green"` or `"purple"`, those of
+  <https://mcanzi.de>. The arrows take the other theme's colour; the
+  last move and the marks look the same in both.
 
 ## Value
 
@@ -80,7 +88,7 @@ can be changed with
 [`ggplot2::labs()`](https://ggplot2.tidyverse.org/reference/labs.html).
 The pieces were drawn for this package, and the board has the colours
 and proportions of the one on the engine's page,
-<https://rafflesia-chess.github.io>.
+<https://rafflesia-chess.github.io>, and of <https://mcanzi.de>.
 
 ## Examples
 

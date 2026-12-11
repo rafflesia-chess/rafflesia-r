@@ -245,17 +245,19 @@ be compared directly.
 with(best[1, ], plot_position(fen, arrows = move, score = expected_score(cp, mate, fen)))
 ```
 
-![A chess board after the moves e4 e5, Nf3 Nc6, with an arrow from d2 to
-d4 and, to the right, an evaluation bar that is light up to just above
-the middle and labelled 0.53](reference/figures/position.png)
+![A chess board after the moves e4 e5, Nf3 Nc6, with an arrow from f1 to
+c4 and, to the right, an evaluation bar that is light up to just above
+the middle and labelled 0.52](reference/figures/position.png)
 
 The result is a ggplot object with alt text that lists the pieces.
 Arrows can be written in either notation, and `white` and `black` write
 the names of the players. `last` shades the squares of the move that led
-to the position, and `mark` adds its mark in a circle, green for good
-moves and warm for bad ones. `score` adds the evaluation bar, light from
-White’s side up to White’s expected score (see below). Drawing needs
-ggplot2 4.0.0 or later.
+to the position, and `mark` adds its mark in a rounded badge: teal, blue
+and violet for good moves, yellow, orange and red for bad ones.
+`theme = "purple"` draws the purple board of <https://mcanzi.de> in
+place of the green one; the arrows take the other theme’s colour.
+`score` adds the evaluation bar, light from White’s side up to White’s
+expected score (see below). Drawing needs ggplot2 4.0.0 or later.
 
 ## Animate a game
 
@@ -282,8 +284,8 @@ game |>
 against Sindarov, Javokhir (2782), with the pieces sliding from square
 to square, the squares of each move shaded and the evaluation bar beside
 the board moving with them. Rafflesia marks 23. Reg1, 25. Kc1 and 26.
-Kd2 with ?! in a yellow circle. Black gives up the queen with 33...
-Qe2+, and White resigns.](reference/figures/game.gif)
+Kd2 with ?! in a yellow badge. Black gives up the queen with 33... Qe2+,
+and White resigns.](reference/figures/game.gif)
 
 Each half move lasts a second by default, of which the piece slides for
 0.4 seconds at 25 frames per second. A frame takes about 0.05 seconds to
@@ -301,7 +303,8 @@ draws it over a game like the graph on the engine’s page, and
 labels the axis in pawns. With a free x axis in each facet and no space
 added to it, each graph fills its panel.
 [`theme_rafflesia()`](https://rafflesia-chess.github.io/rafflesia-r/reference/theme_rafflesia.md)
-puts a plot on the green of the board.
+puts a plot on the green of the board, or with `theme = "purple"` on the
+purple.
 
 ``` r
 

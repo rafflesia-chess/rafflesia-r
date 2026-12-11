@@ -4,6 +4,7 @@ CMD
 com
 dplyr
 ECO
+Elo
 ggplot
 gifski
 Gukesh
@@ -16,5 +17,6 @@ processx
 Sindarov
 Stockfish
 tibble
+tibbles
 UCI
 xz

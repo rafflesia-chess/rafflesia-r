@@ -36,6 +36,17 @@ test_that("the name of another engine is its version", {
   expect_equal(engine_version(fake_engine()), "Fake engine 1.0")
 })
 
+test_that("time limits and options of every kind reach the engine", {
+  out <- analyse_positions(start, ms = 100, engine = fake_engine(options = list(Ponder = FALSE, Hash = 16)))
+  expect_equal(out$nodes, 60)
+  expect_equal(out$cp, 30L)
+})
+
+test_that("an engine without an evaluation leaves the row missing", {
+  expect_warning(out <- analyse_positions(start, depth = 2, engine = fake_engine(options = list(Score = "none"))), "The engine gave no evaluation")
+  expect_true(is.na(out$move))
+})
+
 test_that("an engine that stops gives an error", {
   expect_error(analyse_positions(start, depth = 2, engine = fake_engine(options = list(Score = "stop"))), "stopped")
 })
@@ -43,6 +54,7 @@ test_that("an engine that stops gives an error", {
 test_that("engines are described plainly", {
   expect_error(uci_engine(c("a", "b")), "`command` must be the path")
   expect_error(uci_engine(NA_character_), "`command` must be the path")
+  expect_error(uci_engine(""), "`command` must be the path")
   expect_error(uci_engine("stockfish", options = list(64)), "`options` must be a named list")
   expect_error(uci_engine("stockfish", options = list(Hash = 1:2)), "`options` must be a named list")
   expect_error(uci_engine("stockfish", args = 1), "`args` must be a character vector")
@@ -57,4 +69,12 @@ test_that("Stockfish finds a mate", {
   expect_equal(out$move, c("a1a8", "a8a1"))
   expect_equal(out$mate, c(1L, -1L))
   expect_match(engine_version("stockfish"), "^Stockfish")
+})
+
+test_that("another engine gives the last line of each depth", {
+  out <- analyse_positions(c(start, start), depth = 7, moves = c("e4 e5", "e2e4"), engine = fake_engine(), by_depth = TRUE)
+  expect_equal(out$by_depth[[1]]$depth, 1:2)
+  expect_equal(out$by_depth[[1]]$move, c("a2a3", "e2e4"))
+  expect_identical(utils::tail(out$by_depth[[1]], 1), out[1, setdiff(columns, "fen")])
+  expect_equal(out$by_depth[[2]]$cp, -30L)
 })

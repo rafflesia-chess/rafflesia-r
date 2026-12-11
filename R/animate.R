@@ -79,9 +79,7 @@ animate_game <- function(data, file, score = NULL, mark = NULL, white = NULL, bl
   }
   check_bool(flip)
   check_number(seconds, 60, least = 0.1)
-  if (!rlang::is_bare_numeric(fps, n = 1) || !fps %in% c(10, 20, 25, 50)) {
-    rlang::abort("`fps` must be 10, 20, 25 or 50.")
-  }
+  check_one_of(fps, c(10, 20, 25, 50))
   check_number(size, 2000, least = 100, whole = TRUE)
   dark <- if (is_text(background)) {
     tryCatch(is_dark(background), error = \(e) NULL)

@@ -110,8 +110,10 @@
       const played = line(fen, moves);
       if (played.finished) return ended(played.fens.at(-1));
       engine.clear();
-      const found = engine.think(fen, { moves: played.uci, depth, ms: ms || Infinity });
-      return { ...found, line: found.line.join(" ") };
+      const steps = [];
+      const found = engine.think(fen, { moves: played.uci, depth, ms: ms || Infinity, tell: (step) => steps.push(step) });
+      const depths = Object.fromEntries(["cp", "mate", "depth", "nodes"].map((name) => [name, steps.map((step) => step[name] ?? null)]));
+      return { ...found, line: found.line.join(" "), depths: { ...depths, line: steps.map((step) => step.line.join(" ")) } };
     }),
   };
 })();

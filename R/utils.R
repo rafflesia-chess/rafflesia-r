@@ -46,9 +46,19 @@ check_number <- function(x, most, least = 1, whole = FALSE, optional = FALSE, ar
   }
 }
 
+check_one_of <- function(x, choices, arg = rlang::caller_arg(x), call = rlang::caller_env()) {
+  if (length(x) != 1 || !is.atomic(x) || is.character(x) != is.character(choices) || !x %in% choices) {
+    rlang::abort(paste0("`", arg, "` must be ", in_words(choices, "or"), "."), call = call)
+  }
+}
+
 check_theme <- function(theme, call = rlang::caller_env()) {
-  if (!is_text(theme) || !theme %in% names(palette)) {
-    rlang::abort(paste0("`theme` must be ", in_words(names(palette), "or"), "."), call = call)
+  check_one_of(theme, names(palette), call = call)
+}
+
+check_text <- function(x, what, arg = rlang::caller_arg(x), call = rlang::caller_env()) {
+  if (!is_text(x) || x == "") {
+    rlang::abort(paste0("`", arg, "` must be ", what, ", given as a string."), call = call)
   }
 }
 
@@ -83,8 +93,9 @@ read_per_position <- function(values, positions, fits, arg, what, call = rlang::
 }
 
 check_file <- function(file, call = rlang::caller_env()) {
-  if (!is_text(file)) {
-    rlang::abort("`file` must be the path of the file to write, given as a string.", call = call)
+  check_text(file, "the path of the file to write", call = call)
+  if (!dir.exists(dirname(file))) {
+    rlang::abort(paste0("The folder of `file` does not exist: ", dirname(file), "."), call = call)
   }
 }
 
@@ -97,7 +108,7 @@ is_text <- function(x) {
 }
 
 what_is <- function(x) {
-  if (is.data.frame(x)) "a data frame" else paste("an object of class", class(x)[1])
+  if (is.null(x)) "`NULL`" else if (is.data.frame(x)) "a data frame" else paste("an object of class", class(x)[1])
 }
 
 ggplot2_version <- "4.0.0"

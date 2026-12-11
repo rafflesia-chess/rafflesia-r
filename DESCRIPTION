@@ -1,7 +1,7 @@
 Package: rafflesia
 Type: Package
 Title: Read, Analyse and Draw Chess Games
-Version: 0.1.0.9000
+Version: 0.2.0
 Authors@R:
     person("Massimiliano", "Canzi", , "massimiliano.canzi@uni-konstanz.de", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0001-6124-0321"))
@@ -16,8 +16,10 @@ Description: Tools for chess games and positions in tidy tables. Games in
     to be installed. Any engine that speaks the 'UCI' protocol, such as
     'Stockfish', can be used instead. The search goes to a fixed depth by
     default, so the same positions give the same results on every computer.
-    Positions and the evaluation over games are drawn with 'ggplot2', and
-    games are animated as GIFs with 'gifski'.
+    Moves are marked as inaccuracies, mistakes and blunders, and games get
+    the accuracy of each side, as on 'Lichess'. Positions and the evaluation
+    over games are drawn with 'ggplot2', and games are animated as GIFs with
+    'gifski'.
 License: MIT + file LICENSE
 URL: https://github.com/rafflesia-chess/rafflesia-r, https://rafflesia-chess.github.io/rafflesia-r/
 BugReports: https://github.com/rafflesia-chess/rafflesia-r/issues

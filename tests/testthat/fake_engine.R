@@ -22,6 +22,8 @@ repeat {
     moves <- length(words) - match("moves", words, nomatch = length(words))
   } else if (words[1] == "go" && score == "stop") {
     break
+  } else if (words[1] == "go" && score == "none") {
+    say("bestmove e2e4")
   } else if (words[1] == "go") {
     say("info string asked ", line)
     say("info depth 1 score cp 1 nodes 1 pv a2a3")

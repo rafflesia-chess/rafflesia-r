@@ -43,6 +43,8 @@
 #' @param engine `NULL` for 'Rafflesia', or another engine from
 #'   [uci_engine()], such as 'Stockfish'. A path to the engine's program is
 #'   also accepted.
+#' @param by_depth If `TRUE`, the result has the column `by_depth` with the
+#'   result of each depth the search completed.
 #'
 #' @return A tibble with one row per position, in the order of `fen`:
 #' \describe{
@@ -59,6 +61,13 @@
 #'   \item{nodes}{The number of positions searched.}
 #'   \item{line}{A list of character vectors with the best moves for both
 #'     sides, at most eight, starting with `move`.}
+#'   \item{by_depth}{With `by_depth = TRUE`, a list of tibbles with the
+#'     columns `move`, `cp`, `mate`, `depth`, `nodes` and `line` and one row for
+#'     each depth, from 1 to the depth reached. `nodes` counts the positions searched up
+#'     to that depth. A position without legal moves has no rows, and a
+#'     position that cannot be read has `NULL`. `tidyr::unnest()` turns them
+#'     into one row per position and depth, which shows at which depth the
+#'     engine finds a move.}
 #' }
 #'
 #' @seealso [evaluate_positions()] for an evaluation without search,
@@ -75,10 +84,15 @@
 #'   dplyr::filter(game == 1, ply <= 12) |>
 #'   dplyr::mutate(analyse_positions(fen, depth = 4))
 #'
+#' deeper <- analyse_positions(rafflesia_games$fen[20], depth = 6, by_depth = TRUE)
+#' deeper$by_depth[[1]]
+#'
 #' @export
-analyse_positions <- function(fen, depth = if (is.null(ms)) 10 else 60, ms = NULL, moves = NULL, engine = NULL) {
+analyse_positions <- function(fen, depth = if (is.null(ms)) 10 else 60, ms = NULL, moves = NULL, engine = NULL,
+                              by_depth = FALSE) {
   check_number(ms, Inf, optional = TRUE)
   check_number(depth, 60, whole = TRUE)
+  check_bool(by_depth)
   positions <- with_moves(fen, moves %||% "")
   ask <- ask_engine
   if (!is.null(engine)) {
@@ -86,24 +100,31 @@ analyse_positions <- function(fen, depth = if (is.null(ms)) 10 else 60, ms = NUL
     on.exit(session$stop())
     ask <- session$ask
   }
+  unread <- tibble::tibble(
+    move = NA_character_, cp = NA_integer_, mate = NA_integer_, depth = NA_integer_, nodes = NA_real_,
+    line = list(NA_character_)
+  )
   ask_each(
     positions, "analyse", depth, if (is.null(ms) || is.infinite(ms)) 0 else ms,
     ask = ask,
     as_row = \(found) {
-      line <- split_moves(found$line)
-      tibble::tibble(
-        move = line[1],
-        cp = as.integer(found$cp %||% NA),
-        mate = as.integer(found$mate %||% NA),
-        depth = as.integer(found$depth),
-        nodes = as.numeric(found$nodes),
-        line = list(line)
-      )
+      row <- search_rows(found)
+      if (by_depth) tibble::tibble(row, by_depth = list(search_rows(found$depths))) else row
     },
-    missing = tibble::tibble(
-      move = NA_character_, cp = NA_integer_, mate = NA_integer_, depth = NA_integer_, nodes = NA_real_,
-      line = list(NA_character_)
-    )
+    missing = if (by_depth) tibble::tibble(unread, by_depth = list(NULL)) else unread
+  )
+}
+
+search_rows <- function(found) {
+  line <- purrr::map(found$line %||% character(), split_moves)
+  steps <- length(found$depth)
+  tibble::tibble(
+    move = purrr::map_chr(line, \(moves) moves[1]),
+    cp = as.integer(unlist(found$cp) %||% rep(NA, steps)),
+    mate = as.integer(unlist(found$mate) %||% rep(NA, steps)),
+    depth = as.integer(unlist(found$depth)),
+    nodes = as.numeric(unlist(found$nodes)),
+    line = line
   )
 }
 
@@ -134,7 +155,7 @@ analyse_positions <- function(fen, depth = if (is.null(ms)) 10 else 60, ms = NUL
 #' @export
 evaluate_positions <- function(fen) {
   ask_each(
-    with_moves(fen), "evaluate",
+    positions_of(fen), "evaluate",
     as_row = \(found) tibble::tibble(cp_static = as.integer(found$cp)),
     missing = tibble::tibble(cp_static = NA_integer_)
   )

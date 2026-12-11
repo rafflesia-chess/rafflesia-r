@@ -100,7 +100,7 @@ test_that("illegal moves are named and missing moves are missing", {
 
 test_that("long lists of unreadable positions are cut", {
   expect_warning(evaluate_positions(rep("x", 1000)), "1000 of 1000 positions.*Row 5.*The other rows are 6, 7")
-  message <- tryCatch(evaluate_positions(strrep("♞", 1e5)), warning = conditionMessage)
+  message <- tryCatch(evaluate_positions(strrep("\u265e", 1e5)), warning = conditionMessage)
   expect_lt(nchar(message), 300)
 })
 
@@ -167,4 +167,18 @@ test_that("moves can be written in SAN", {
     analyse_positions(start, depth = 3, moves = c("e4 e5 Nf3", "d4")),
     analyse_positions(start, depth = 3, moves = c("e2e4 e7e5 g1f3", "d2d4"))
   )
+})
+
+test_that("the results of each depth can be added", {
+  fens <- c(start, mate_in_1, checkmated, "x", NA)
+  expect_warning(deep <- analyse_positions(fens, depth = 5, by_depth = TRUE), "1 of 5")
+  plain <- suppressWarnings(analyse_positions(fens, depth = 5))
+  expect_identical(deep[names(plain)], plain)
+  expect_equal(deep$by_depth[[1]]$depth, 1:5)
+  expect_identical(utils::tail(deep$by_depth[[1]], 1), plain[1, -1])
+  expect_equal(nrow(deep$by_depth[[2]]), 1)
+  expect_identical(deep$by_depth[[3]], plain[0, -1])
+  expect_null(deep$by_depth[[4]])
+  expect_lte(max(analyse_positions(start, ms = 50, by_depth = TRUE)$by_depth[[1]]$depth), 60)
+  expect_error(analyse_positions(start, by_depth = NA), "`by_depth` must be `TRUE` or `FALSE`")
 })

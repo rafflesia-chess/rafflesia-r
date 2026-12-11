@@ -38,9 +38,11 @@ opening_of(position_after(
   c("e2e4 c7c5", "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6")
 ))
 
-rafflesia_games |>
-  dplyr::mutate(opening_of(fen), .by = game, .keep = "none") |>
-  tidyr::fill(eco, opening, .by = game) |>
-  dplyr::slice_tail(n = 1, by = game)
+if (requireNamespace("tidyr", quietly = TRUE)) {
+  rafflesia_games |>
+    dplyr::mutate(opening_of(fen), .by = game, .keep = "none") |>
+    tidyr::fill(eco, opening, .by = game) |>
+    dplyr::slice_tail(n = 1, by = game)
+}
 
 }

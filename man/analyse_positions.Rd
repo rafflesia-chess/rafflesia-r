@@ -9,7 +9,8 @@ analyse_positions(
   depth = if (is.null(ms)) 10 else 60,
   ms = NULL,
   moves = NULL,
-  engine = NULL
+  engine = NULL,
+  by_depth = FALSE
 )
 }
 \arguments{
@@ -33,6 +34,9 @@ several sequences of moves.}
 \item{engine}{\code{NULL} for 'Rafflesia', or another engine from
 \code{\link[=uci_engine]{uci_engine()}}, such as 'Stockfish'. A path to the engine's program is
 also accepted.}
+
+\item{by_depth}{If \code{TRUE}, the result has the column \code{by_depth} with the
+result of each depth the search completed.}
 }
 \value{
 A tibble with one row per position, in the order of \code{fen}:
@@ -50,6 +54,13 @@ when a mate was found or the time was over.}
 \item{nodes}{The number of positions searched.}
 \item{line}{A list of character vectors with the best moves for both
 sides, at most eight, starting with \code{move}.}
+\item{by_depth}{With \code{by_depth = TRUE}, a list of tibbles with the
+columns \code{move}, \code{cp}, \code{mate}, \code{depth}, \code{nodes} and \code{line} and one row for
+each depth, from 1 to the depth reached. \code{nodes} counts the positions searched up
+to that depth. A position without legal moves has no rows, and a
+position that cannot be read has \code{NULL}. \code{tidyr::unnest()} turns them
+into one row per position and depth, which shows at which depth the
+engine finds a move.}
 }
 }
 \description{
@@ -89,6 +100,9 @@ analyse_positions(c(
 rafflesia_games |>
   dplyr::filter(game == 1, ply <= 12) |>
   dplyr::mutate(analyse_positions(fen, depth = 4))
+
+deeper <- analyse_positions(rafflesia_games$fen[20], depth = 6, by_depth = TRUE)
+deeper$by_depth[[1]]
 
 }
 \seealso{

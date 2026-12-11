@@ -8,7 +8,7 @@ read_pgn(file)
 }
 \arguments{
 \item{file}{The path to a PGN file, which can be compressed with gzip,
-bzip2 or xz, or a connection.}
+bzip2 or xz, a ZIP file with PGN files, or a connection.}
 }
 \value{
 A tibble with one row for each position:
@@ -34,6 +34,11 @@ evaluation.}
 \item{clock}{The time left on the clock of the side that played the
 move, in seconds, from the command \verb{[\%clk]} that Lichess and Chess.com
 write in the comments.}
+\item{spent}{The time the move took, in seconds: the clock of the side
+after its previous move, minus \code{clock}, plus the increment of the tag
+\code{TimeControl}, such as 2 in \code{"180+2"}. It is \code{NA} for the first move
+of each side, which Lichess does not time, and when the clocks or a
+\code{TimeControl} of this form are missing.}
 \item{cp_pgn, mate_pgn}{The evaluation of the position from the command
 \verb{[\%eval]}, which Lichess writes in the comments of analysed games, on
 the scale of \code{cp} and \code{mate} in \code{\link[=analyse_positions]{analyse_positions()}}: hundredths of a
@@ -41,6 +46,10 @@ pawn and moves to mate, positive when White is better. The comment
 after a move evaluates the position after it, so the evaluation is in
 the row of that position and can be compared with an analysis of
 \code{fen}.}
+\item{line_pgn}{The first variation given for the move in \code{played}, as
+a list of character vectors of moves in UCI notation that start from
+\code{fen}, like \code{line} in \code{\link[=analyse_positions]{analyse_positions()}}. Empty where there is no
+variation.}
 }
 Tags that a game does not have, and the values that PGN uses for unknown
 tags, \code{"?"} and \code{"????.??.??"}, are \code{NA}.
@@ -55,13 +64,16 @@ Each game gives a row for the position before each move and one for the
 position at its end, as in \link{rafflesia_games}, so the positions can go
 straight into \code{\link[=analyse_positions]{analyse_positions()}}. The moves are played by the rules
 from the standard starting position, or from the tag \code{FEN} when a game has
-one. Only the moves of the game itself are read: variations in brackets,
-comments before the first move and annotation glyphs other than the six
-marks of moves are left out.
+one. The first variation in brackets after a move is read into
+\code{line_pgn}; variations inside variations, comments before the first move
+and annotation glyphs other than the six marks of moves are left out.
 
-A game with a move that is not legal gives one row of missing values, with
-one warning that names the games. Files can be in UTF-8 or in Latin-1, the
-character set of the PGN standard.
+A game with a move that is not legal gives one row of missing values, and
+a variation with a move that is not legal gives \code{NA} in \code{line_pgn}, each
+with one warning that names them. Games of Chess960 and other variants
+cannot be read. Files can be in UTF-8 or in Latin-1, the character set of
+the PGN standard. A result such as \code{1-0} ends a game, so games without
+tags are read too.
 }
 \examples{
 games <- read_pgn(system.file("extdata", "rafflesia_games.pgn", package = "rafflesia"))

@@ -168,6 +168,8 @@ test_that("pieces stay inside their squares, in the same place seen from both si
 test_that("wrong arguments give plain errors", {
   expect_error(plot_position(c(start, start)), "`fen` must be one position")
   expect_error(plot_position(NA_character_), "`fen` must be one position")
+  expect_error(plot_position(1), "`fen` must be a character vector")
+  expect_identical(ggplot2::layer_data(plot_position(factor(start)), 2), ggplot2::layer_data(plot_position(start), 2))
   expect_error(plot_position("nonsense"), "Not a chess position: nonsense")
   expect_error(plot_position(start, arrows = c("Nf6", "e2e9", "e4 e5")), "Not a move: Nf6, e2e9, e4 e5")
   expect_error(plot_position(start, arrows = 1), "`arrows` must be a character vector")

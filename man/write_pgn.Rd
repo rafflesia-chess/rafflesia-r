@@ -10,10 +10,13 @@ write_pgn(data, file)
 \item{data}{A data frame with one row for each position, in the order of
 play, and the columns \code{game}, \code{fen} and \code{played}, the move played in
 each position in UCI or standard algebraic notation, with \code{NA} at the end
-of the game. Columns \code{mark_pgn}, \code{comment}, \code{clock}, \code{cp_pgn} and
-\code{mate_pgn}, as from \code{\link[=read_pgn]{read_pgn()}}, are written with the moves: the marks as
-the glyphs \verb{$1} to \verb{$6} of the PGN standard, the rest as comments. Marks
-from \code{\link[=judge_moves]{judge_moves()}} are written with \code{dplyr::mutate(mark_pgn = mark)}.}
+of the game. Columns \code{mark_pgn}, \code{comment}, \code{clock}, \code{cp_pgn}, \code{mate_pgn}
+and \code{line_pgn}, as from \code{\link[=read_pgn]{read_pgn()}}, are written with the moves: the
+marks as the glyphs \verb{$1} to \verb{$6} of the PGN standard, the variations in
+brackets after the moves they replace, the rest as comments. After
+\code{\link[=analyse_positions]{analyse_positions()}} and \code{\link[=judge_moves]{judge_moves()}}, \code{dplyr::mutate(cp_pgn = cp, mate_pgn = mate, mark_pgn = mark)} writes the analysis, and
+\code{line_pgn = dplyr::if_else(is.na(mark), list(character()), line)} adds
+the engine's line after each marked move, as Lichess does.}
 
 \item{file}{The path of the file to write.}
 }
@@ -31,7 +34,8 @@ and written in standard algebraic notation, whichever notation \code{played}
 has. A game whose first position is not the standard starting position
 gets the tags \code{SetUp} and \code{FEN}. Games with a move that is not legal are
 left out, with one warning that names them, and so are games whose first
-position is missing.
+position is missing. Variations with a move that is not legal are left
+out in the same way.
 
 Columns with one value in each game become tags, named as in PGN:
 \code{white_elo} becomes \code{WhiteElo} and \code{eco} becomes \code{ECO}. The seven tags

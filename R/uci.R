@@ -22,9 +22,7 @@
 #'
 #' @export
 uci_engine <- function(command, args = character(), options = list()) {
-  if (!is_text(command) || command == "") {
-    rlang::abort("`command` must be the path to the engine's program, given as a string.")
-  }
+  check_text(command, "the path to the engine's program")
   single <- \(value) rlang::is_scalar_atomic(value) && !is.na(value)
   if (!is.list(options) || (length(options) > 0 && !rlang::is_named(options)) || !all(purrr::map_lgl(options, single))) {
     rlang::abort("`options` must be a named list of single values, such as `list(Hash = 64)`.")
@@ -104,18 +102,21 @@ start_uci <- function(engine, call = rlang::caller_env()) {
 
 read_info <- function(said, side) {
   scored <- stringr::str_subset(said, "^info .*\\bscore (cp|mate) ") |>
-    stringr::str_subset("\\b(lowerbound|upperbound|multipv (?!1\\b)\\d+)\\b", negate = TRUE) |>
-    utils::tail(1)
+    stringr::str_subset("\\b(lowerbound|upperbound|multipv (?!1\\b)\\d+)\\b", negate = TRUE)
   if (length(scored) == 0) {
     return(list(error = "The engine gave no evaluation."))
   }
   field <- \(name) as.numeric(stringr::str_match(scored, paste0("\\b", name, " (-?\\d+)"))[, 2])
   line <- stringr::str_match(scored, paste0("\\bpv ((?:", uci_pattern, "\\s*)+)"))[, 2]
-  list(
+  depth <- field("depth")
+  kept <- !duplicated(depth, fromLast = TRUE)
+  depths <- list(
     cp = towards_white(side) * field("score cp"),
     mate = towards_white(side) * field("score mate"),
-    depth = field("depth"),
+    depth = depth,
     nodes = field("nodes"),
-    line = paste(utils::head(split_moves(line), 8), collapse = " ")
-  )
+    line = purrr::map_chr(line, \(moves) paste(utils::head(split_moves(moves), 8), collapse = " "))
+  ) |>
+    purrr::map(\(values) values[kept])
+  c(purrr::map(depths, \(values) utils::tail(values, 1)), list(depths = depths))
 }

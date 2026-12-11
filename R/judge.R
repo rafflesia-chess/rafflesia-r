@@ -34,9 +34,14 @@
 #'     rose after the move, and `NA` when the move is missing or cannot be
 #'     judged.}
 #'   \item{mark}{`"?!"`, `"?"` or `"??"`, or `NA`.}
+#'   \item{accuracy}{The accuracy of the move from 0 to 100, as Lichess
+#'     computes it from the win percent the move lost: 100 when it lost
+#'     nothing, about 65 for 10 percent and about 26 for 30 percent. See
+#'     [game_accuracy()] for the win percent and the accuracy of a game.}
 #' }
 #'
-#' @seealso [plot_position()] and [animate_game()] to draw the marks, and
+#' @seealso [game_accuracy()] for the accuracy of each side over a game,
+#'   [plot_position()] and [animate_game()] to draw the marks, and
 #'   [write_pgn()] to write them.
 #'
 #' @examples
@@ -45,7 +50,7 @@
 #'   dplyr::mutate(analyse_positions(fen, depth = 4)) |>
 #'   dplyr::mutate(judge_moves(fen, played, cp, mate, move)) |>
 #'   dplyr::filter(!is.na(mark)) |>
-#'   dplyr::select(ply, san, lost, mark)
+#'   dplyr::select(ply, san, lost, mark, accuracy)
 #'
 #' @export
 judge_moves <- function(fen, played, cp, mate, best = NULL) {
@@ -55,19 +60,93 @@ judge_moves <- function(fen, played, cp, mate, best = NULL) {
   }
   score <- expected_score(cp, mate, fen)
   moves <- with_moves(fen, played)
-  replayed <- ask_each(
-    moves, "line",
-    as_row = \(found) tibble::tibble(uci = as.character(unlist(found$uci)), after = found$fens[[2]]),
-    missing = tibble::tibble(uci = NA_character_, after = NA_character_)
-  )
-  follows <- position_key(replayed$after) == position_key(dplyr::lead(moves$fen))
-  lost <- dplyr::if_else(follows, (score - dplyr::lead(score)) * towards_white(side_to_move(moves$fen)), NA)
+  replayed <- play_moves(moves)
+  uci <- purrr::map_chr(replayed$uci, \(moves) moves[1])
+  follows <- position_key(purrr::map_chr(replayed$fens, \(fens) fens[2])) == position_key(dplyr::lead(moves$fen))
+  lost_by <- \(scale) dplyr::if_else(follows, mover_loss(scale, moves$fen), NA)
+  lost <- lost_by(score)
   judged <- dplyr::filter(move_marks, !is.na(least))
   mark <- c(NA, judged$mark)[findInterval(lost, judged$least) + 1]
   if (!is.null(best)) {
-    mark[replayed$uci == as_vector(best, "best") & !is.na(replayed$uci)] <- NA
+    mark[uci == as_vector(best, "best") & !is.na(uci)] <- NA
   }
-  tibble::tibble(lost = lost, mark = mark)
+  tibble::tibble(lost = lost, mark = mark, accuracy = move_accuracy(lost_by(win_percent(cp, mate, moves$fen))))
+}
+
+#' Accuracy of games
+#'
+#' Gives the accuracy of each side over a game, from 0 to 100, as Lichess
+#' computes it from the evaluations of the positions.
+#'
+#' @details
+#' Each move gets an accuracy from the win percent that it lost for the side
+#' that played it, as `accuracy` in [judge_moves()]. The accuracy of a side is
+#' the mean of two means of its moves: a mean weighted by how much the win
+#' percent varies around each move, so that moves in sharp positions count
+#' for more, and the harmonic mean, which weighs poor moves heavily. This is
+#' the method of Lichess (<https://github.com/lichess-org/lila>, file
+#' `modules/analyse/src/main/AccuracyPercent.scala`).
+#'
+#' The win percent is 100 times [expected_score()], with evaluations limited
+#' to 10 pawns either way and mates counted as 10 pawns, as on Lichess. Moves
+#' without an evaluation before and after them, or near a missing evaluation,
+#' are left out.
+#'
+#' @param fen The positions of one game in Forsyth-Edwards Notation, in the
+#'   order of play, including the final position.
+#' @param cp,mate The evaluation of each position, as `cp` and `mate` from
+#'   [analyse_positions()].
+#'
+#' @return A tibble with one row and the columns `accuracy_white` and
+#'   `accuracy_black`, `NA` for a side without judged moves.
+#'
+#' @seealso [judge_moves()] for the accuracy of each move.
+#'
+#' @examples
+#' rafflesia_games |>
+#'   dplyr::filter(game <= 2) |>
+#'   dplyr::mutate(analyse_positions(fen, depth = 4)) |>
+#'   dplyr::summarise(game_accuracy(fen, cp, mate), .by = game)
+#'
+#' @export
+game_accuracy <- function(fen, cp, mate) {
+  fen <- as_vector(fen, "fen")
+  win <- win_percent(cp, mate, fen)
+  size <- min(max((length(win) - 1) %/% 10, 2), 8)
+  pairs <- seq_len(max(length(win) - 1, 0))
+  ends <- pmin(pmax(pairs + 1, size), length(win))
+  weights <- purrr::map2_dbl(pmax(ends - size + 1, 1), ends, \(from, to) {
+    window <- win[from:to]
+    min(max(sqrt(mean((window - mean(window))^2)), 0.5), 12)
+  })
+  mover <- side_to_move(fen[pairs])
+  accuracy <- move_accuracy(mover_loss(win, fen)[pairs])
+  side_accuracy <- \(side) {
+    use <- mover %in% side & !is.na(accuracy) & !is.na(weights)
+    if (!any(use)) {
+      return(NA_real_)
+    }
+    weighted <- sum(accuracy[use] * weights[use]) / sum(weights[use])
+    harmonic <- sum(use) / sum(1 / pmax(1, accuracy[use]))
+    (weighted + harmonic) / 2
+  }
+  tibble::tibble(accuracy_white = side_accuracy("White"), accuracy_black = side_accuracy("Black"))
+}
+
+mover_loss <- function(values, fen) {
+  (values - dplyr::lead(values)) * towards_white(side_to_move(fen))
+}
+
+win_percent <- function(cp, mate, fen, call = rlang::caller_env()) {
+  given <- vctrs::vec_recycle_common(cp = as_vector(cp, "cp", "numeric", call), mate = mate, fen = fen, .call = call)
+  mated <- expected_score(NA, given$mate, given$fen)
+  100 * expected_score(pmin(pmax(dplyr::coalesce(2000 * mated - 1000, given$cp), -1000), 1000))
+}
+
+move_accuracy <- function(lost) {
+  # https://github.com/lichess-org/lila/blob/master/modules/analyse/src/main/AccuracyPercent.scala
+  found <- 103.1668100711649 * exp(-0.04354415386753951 * lost) - 3.166924740191411 + 1
+  dplyr::if_else(lost <= 0, 100, pmin(pmax(found, 0), 100))
 }
 
 move_marks <- tibble::tibble(

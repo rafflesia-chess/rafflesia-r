@@ -17,6 +17,7 @@ test_that("openings are named whichever order of moves reached them", {
 })
 
 test_that("games are named by their last named position", {
+  skip_if_not_installed("tidyr")
   named <- rafflesia_games |>
     dplyr::mutate(opening_of(fen)) |>
     tidyr::fill(eco, opening, .by = game) |>

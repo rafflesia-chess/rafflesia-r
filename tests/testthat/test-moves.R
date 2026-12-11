@@ -47,6 +47,8 @@ test_that("unreadable positions and moves give NA with one warning", {
   expect_equal(is.na(found), c(FALSE, TRUE, TRUE, TRUE))
   expect_error(position_after(c(start, start), c("e2e4", "d2d4", "c2c4")), "one element for each position")
   expect_error(position_after(start, 1), "must be a character vector")
+  expect_error(position_after(start, NULL), "`moves` must be a character vector, not `NULL`")
+  expect_error(to_san(start, NULL), "`moves` must be a character vector, not `NULL`")
 })
 
 test_that("every move of the example games is written in both notations", {

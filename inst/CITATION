@@ -1,6 +1,6 @@
 bibentry(
   bibtype = "Manual",
-  title = "rafflesia: Analyse Chess Positions with the 'Rafflesia' Engine",
+  title = paste0("rafflesia: ", meta$Title),
   author = person("Massimiliano", "Canzi", comment = c(ORCID = "0000-0001-6124-0321")),
   year = "2026",
   note = sprintf("R package version %s", meta$Version),

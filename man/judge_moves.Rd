@@ -27,6 +27,10 @@ side that played it, from -1 to 1. It is negative when the evaluation
 rose after the move, and \code{NA} when the move is missing or cannot be
 judged.}
 \item{mark}{\code{"?!"}, \code{"?"} or \code{"??"}, or \code{NA}.}
+\item{accuracy}{The accuracy of the move from 0 to 100, as Lichess
+computes it from the win percent the move lost: 100 when it lost
+nothing, about 65 for 10 percent and about 26 for 30 percent. See
+\code{\link[=game_accuracy]{game_accuracy()}} for the win percent and the accuracy of a game.}
 }
 }
 \description{
@@ -54,10 +58,11 @@ rafflesia_games |>
   dplyr::mutate(analyse_positions(fen, depth = 4)) |>
   dplyr::mutate(judge_moves(fen, played, cp, mate, move)) |>
   dplyr::filter(!is.na(mark)) |>
-  dplyr::select(ply, san, lost, mark)
+  dplyr::select(ply, san, lost, mark, accuracy)
 
 }
 \seealso{
+\code{\link[=game_accuracy]{game_accuracy()}} for the accuracy of each side over a game,
 \code{\link[=plot_position]{plot_position()}} and \code{\link[=animate_game]{animate_game()}} to draw the marks, and
 \code{\link[=write_pgn]{write_pgn()}} to write them.
 }

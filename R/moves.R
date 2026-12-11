@@ -71,7 +71,7 @@ to_uci <- function(fen, moves) {
 }
 
 rewrite_moves <- function(fen, moves, notation, call = rlang::caller_env()) {
-  written <- ask_moves(with_moves(fen, moves, call), "line", notation)
+  written <- play_moves(with_moves(fen, moves, call))[[notation]]
   if (is.list(moves)) written else as_moves(written)
 }
 
@@ -96,13 +96,9 @@ rewrite_moves <- function(fen, moves, notation, call = rlang::caller_env()) {
 #'
 #' @export
 legal_moves <- function(fen) {
-  ask_moves(with_moves(fen), "legal", "moves")
-}
-
-ask_moves <- function(positions, order, field) {
   ask_each(
-    positions, order,
-    as_row = \(found) tibble::tibble(moves = listed(found[[field]])),
+    positions_of(fen), "legal",
+    as_row = \(found) tibble::tibble(moves = listed(found$moves)),
     missing = tibble::tibble(moves = list(NA_character_))
   )$moves
 }

@@ -36,6 +36,7 @@ reference:
   - evaluate_positions
   - expected_score
   - judge_moves
+  - game_accuracy
   - uci_engine
   - engine_version
 - title: Drawing

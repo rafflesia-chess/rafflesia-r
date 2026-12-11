@@ -11,7 +11,7 @@ engine_version(engine = NULL)
 \code{\link[=uci_engine]{uci_engine()}}.}
 }
 \value{
-A string, such as \code{"0.6.0"} for 'Rafflesia' or
+A string, such as \code{"0.7.0"} for 'Rafflesia' or
 \code{"Stockfish 19"} for another engine.
 }
 \description{

@@ -53,9 +53,8 @@ plot_position <- function(fen, arrows = NULL, flip = FALSE, score = NULL, white 
                           mark = NULL, theme = "green") {
   check_ggplot2()
   check_theme(theme)
-  if (!is_text(fen)) {
-    rlang::abort("`fen` must be one position, given as a string.")
-  }
+  fen <- as_vector(fen, "fen")
+  check_text(fen, "one position")
   check_bool(flip)
   check_number(score, 1, least = 0, optional = TRUE)
   players <- read_players(white, black)
@@ -86,13 +85,8 @@ read_last <- function(last, mark, board, fen, call = rlang::caller_env()) {
 }
 
 read_players <- function(white, black, call = rlang::caller_env()) {
-  given <- list(white = white, black = black)
-  for (side in names(given)) {
-    if (!is.null(given[[side]]) && !is_text(given[[side]])) {
-      rlang::abort(paste0("`", side, "` must be one name, given as a string."), call = call)
-    }
-  }
-  given <- purrr::compact(given)
+  given <- purrr::compact(list(white = white, black = black))
+  purrr::iwalk(given, \(name, side) check_text(name, "one name", arg = side, call = call))
   if (length(given) > 0) tibble::tibble(side = stringr::str_to_title(names(given)), name = unlist(given))
 }
 
@@ -235,7 +229,7 @@ palette_of <- function(css) {
   declared <- \(selector) {
     body <- stringr::str_match(css, paste0(selector, "\\s*\\{([^}]*)\\}"))[, 2]
     found <- stringr::str_match_all(body, "--([\\w-]+)\\s*:\\s*([^;]+)(?:;|$)")[[1]]
-    kept <- stringr::str_detect(found[, 2], "^(board|mark|piece)-|^(floor|understory|raised|vine|mist|muted)$") &
+    kept <- stringr::str_detect(found[, 2], "^(board|mark|piece)-|^(floor|understory)$") &
       !found[, 2] %in% c("board-top", "board-bottom")
     rlang::set_names(stringr::str_trim(found[kept, 3]), found[kept, 2])
   }

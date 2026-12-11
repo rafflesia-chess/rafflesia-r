@@ -55,18 +55,18 @@ test_that("the last move is shaded and its mark drawn on the corner of its squar
     expect_equal(abs(shaded$y), c(2, 4))
     expect_equal(shaded$xmax - shaded$xmin, c(1, 1))
     expect_equal(unique(shaded$fill), palette$green[["board-last"]])
-    badge <- ggplot2::layer_data(p, 7)
-    expect_equal(abs(c(mean(range(badge$x)), mean(range(badge$y)))), c(5, 4) + palette_number("mark-shift") * if (flip) -1 else 1)
-    expect_equal(diff(range(badge$x)), palette_number("mark-width"))
-    expect_equal(unique(badge$fill), palette$green[["mark-blunder"]])
-    glyphs <- ggplot2::layer_data(p, 8)
+    glyphs <- ggplot2::layer_data(p, 7)
+    expect_equal(abs(unique(glyphs$x)), 5 + palette_number("mark-shift") * if (flip) -1 else 1)
+    expect_equal(abs(unique(glyphs$y)), 4 + palette_number("mark-shift") * if (flip) -1 else 1)
     expect_equal(glyphs$label, c("?", "?"))
-    expect_equal(abs(glyphs$x) - abs(mean(range(badge$x))), palette_number("mark-blunder-at") / 100 * palette_number("mark-size") * if (flip) -1 else 1)
+    expect_equal(glyphs$along, palette_number("mark-blunder-at"))
+    expect_equal(unique(glyphs$fill), palette$green[["mark-blunder"]])
     expect_equal(unique(glyphs$colour), palette$green[["mark-ink"]])
   }
   corner <- plot_position("rnbqkbnR/ppppppp1/8/8/8/8/PPPPPPP1/RNBQKBN1 b Qq - 0 1", last = "h7h8", mark = "!")
-  expect_lte(max(ggplot2::layer_data(corner, 7)$x), 8.5)
-  expect_lte(max(ggplot2::layer_data(corner, 7)$y), 8.5)
+  edge <- 8.5 - palette_number("mark-ring")
+  expect_equal(unique(ggplot2::layer_data(corner, 7)$x), edge - palette_number("mark-width") / 2)
+  expect_equal(unique(ggplot2::layer_data(corner, 7)$y), edge - palette_number("mark-height") / 2)
   dubious <- plot_position(after_e4, last = "e2e4", mark = "?!")
   expect_match(
     ggplot2::get_alt_text(dubious), "The last move was e2e4, marked ?! as a questionable move. Black is to move.",
@@ -75,6 +75,25 @@ test_that("the last move is shaded and its mark drawn on the corner of its squar
   unmarked <- plot_position(after_e4, last = "e2e4", mark = NA)
   expect_equal(nrow(ggplot2::layer_data(unmarked, 7)), 0)
   expect_match(ggplot2::get_alt_text(unmarked), "The last move was e2e4. Black", fixed = TRUE)
+})
+
+test_that("the badges and their signs grow with the board they are drawn on", {
+  p <- plot_position(after_e4, last = "e2e4", mark = "?!")
+  drawn_at <- function(mm) {
+    grDevices::pdf(NULL)
+    on.exit(grDevices::dev.off())
+    grid::pushViewport(grid::viewport(width = grid::unit(mm, "mm"), height = grid::unit(mm, "mm")))
+    grid::makeContent(ggplot2::layer_grob(p, 7)[[1]])$children
+  }
+  small <- drawn_at(80)
+  large <- drawn_at(160)
+  square <- 80 / 8 / 25.4 * 72.27
+  expect_length(small, 2)
+  expect_equal(small[[2]]$label, c("?", "!"))
+  expect_equal(small[[2]]$gp$fontsize, palette_number("mark-size") * square)
+  expect_equal(large[[2]]$gp$fontsize, 2 * small[[2]]$gp$fontsize)
+  expect_equal(large[[1]]$gp$lwd, 2 * small[[1]]$gp$lwd)
+  expect_equal(small[[1]]$gp$fill, palette$green[["mark-inaccuracy"]])
 })
 
 test_that("the alt text tells what is shown", {
@@ -231,7 +250,7 @@ test_that("the purple board changes the squares and the arrow, not the last move
     expect_equal(unique(ggplot2::layer_data(drawn[[i]], 5)$fill), palette[[theme]][["board-arrow"]], ignore_attr = TRUE)
   }
   expect_equal(ggplot2::layer_data(drawn[[1]], 2)$fill, ggplot2::layer_data(drawn[[2]], 2)$fill)
-  expect_equal(ggplot2::layer_data(drawn[[1]], 8)$fill, ggplot2::layer_data(drawn[[2]], 8)$fill)
+  expect_equal(ggplot2::layer_data(drawn[[1]], 7)$fill, ggplot2::layer_data(drawn[[2]], 7)$fill)
   expect_error(plot_position(start, theme = c("green", "purple")), "`theme` must be `green` or `purple`.", fixed = TRUE)
 })
 

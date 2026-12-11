@@ -177,18 +177,14 @@ draw_board <- function(board, arrows = NULL, flip = FALSE, score = NULL, players
       )
     glyphs <- marked |>
       dplyr::inner_join(mark_glyphs(), by = "mark", relationship = "many-to-many") |>
-      dplyr::mutate(x = x + upright * along / 100 * palette_number("mark-size"), hjust = 0.5, vjust = 0.5)
+      dplyr::mutate(colour = board_colours[["mark_ink"]])
     list(
       shaded = ggplot2::geom_tile(
         data = squares, fill = board_colours[["moved"]], alpha = palette_number("board-last-alpha"), width = 1, height = 1
       ),
-      badges = list(
-        ggplot2::geom_polygon(
-          ggplot2::aes(group = badge, fill = fill),
-          data = dplyr::mutate(dplyr::cross_join(marked, badge_outline()), x = x + dx, y = y + dy),
-          colour = board_colours[["mark_ink"]], linewidth = ring * square_size / 0.75
-        ),
-        label(glyphs, colour = board_colours[["mark_ink"]], size = palette_number("mark-size") * square_size)
+      badges = ggplot2::layer(
+        geom = mark_geom(), stat = "identity", position = "identity", data = glyphs, inherit.aes = FALSE,
+        mapping = ggplot2::aes(x, y, label = label, along = along, fill = fill, colour = colour, group = badge)
       )
     )
   }
@@ -232,8 +228,6 @@ bar_gap <- 0.12
 
 bar_width <- 0.3
 
-square_size <- 14
-
 palette_address <- "https://mcanzi.de/css/palette.css"
 
 palette_of <- function(css) {
@@ -254,15 +248,37 @@ palette_number <- function(name) {
   as.numeric(stringr::str_split_1(palette$green[[name]], " "))
 }
 
-badge_outline <- function() {
-  half_width <- palette_number("mark-width") / 2
-  half_height <- palette_number("mark-height") / 2
-  radius <- palette_number("mark-radius")
-  corner <- \(sx, sy, from) {
-    turn <- seq(from, from + pi / 2, length.out = 7)
-    tibble::tibble(dx = sx * (half_width - radius) + radius * cos(turn), dy = sy * (half_height - radius) + radius * sin(turn))
-  }
-  dplyr::bind_rows(corner(1, 1, 0), corner(-1, 1, pi / 2), corner(-1, -1, pi), corner(1, -1, 3 * pi / 2))
+mark_geom <- function() {
+  ggplot2::ggproto(
+    NULL, ggplot2::Geom,
+    required_aes = c("x", "y", "label", "along", "fill", "colour"),
+    draw_panel = function(data, panel_params, coord) {
+      at <- coord$transform(data, panel_params)
+      step <- coord$transform(dplyr::mutate(data, x = x + 1, y = y + 1), panel_params)
+      grid::gTree(at = at, wide = abs(step$x - at$x)[1], high = abs(step$y - at$y)[1], cl = "rafflesia_marks")
+    }
+  )
+}
+
+#' @exportS3Method grid::makeContent
+makeContent.rafflesia_marks <- function(x) {
+  at <- x$at
+  side <- grid::convertWidth(grid::unit(x$wide, "npc"), "pt", valueOnly = TRUE)
+  size <- palette_number("mark-size")
+  npc <- \(value) grid::unit(value, "npc")
+  badges <- at[!duplicated(at$group), ]
+  boxes <- purrr::map(seq_len(nrow(badges)), \(i) {
+    grid::roundrectGrob(
+      npc(badges$x[i]), npc(badges$y[i]), npc(palette_number("mark-width") * x$wide), npc(palette_number("mark-height") * x$high),
+      r = grid::unit(palette_number("mark-radius") * side, "pt"),
+      gp = grid::gpar(fill = badges$fill[i], col = badges$colour[i], lwd = palette_number("mark-ring") * side * 96 / 72.27)
+    )
+  })
+  signs <- grid::textGrob(
+    at$label, npc(at$x + at$along / 100 * size * x$wide), npc(at$y - palette_number("mark-baseline") * size * x$high),
+    vjust = 0, gp = grid::gpar(col = at$colour, fontsize = size * side, fontface = "bold")
+  )
+  grid::setChildren(x, do.call(grid::gList, c(boxes, list(signs))))
 }
 
 arrow_shapes <- function(arrows) {

@@ -180,13 +180,11 @@ draw_board <- function(board, arrows = NULL, flip = FALSE, score = NULL, players
     )
   }
   drawn_arrows <- if (!is.null(arrows)) {
-    purrr::map2(board_colours[c("outline", "arrow")], c(2.6, 1.4), \(colour, width) {
-      ggplot2::geom_segment(
-        ggplot2::aes(xend = x_end, yend = y_end),
-        data = arrows, colour = colour, linewidth = width, linejoin = "mitre", lineend = "square",
-        arrow = ggplot2::arrow(length = ggplot2::unit(0.045, "npc"), type = "closed", angle = 28)
-      )
-    })
+    ggplot2::geom_polygon(
+      ggplot2::aes(group = arrow),
+      data = arrow_shapes(arrows), fill = board_colours[["arrow"]], colour = board_colours[["outline"]],
+      linewidth = 0.6, linejoin = "mitre"
+    )
   }
   along <- \(scale) scale(transform = if (flip) "reverse" else "identity")
   top <- if (is.null(players)) 8 else 20
@@ -223,6 +221,28 @@ bar_gap <- 0.12
 bar_width <- 0.3
 
 badge_offset <- 0.36
+
+arrow_head <- 0.46
+
+arrow_outline <- tibble::tibble(
+  at = c("start", "neck", "neck", "tip", "neck", "neck", "start"),
+  across = c(-0.08, -0.08, -0.3, 0, 0.3, 0.08, 0.08)
+)
+
+arrow_shapes <- function(arrows) {
+  arrows |>
+    dplyr::mutate(
+      arrow = dplyr::row_number(), length = sqrt((x_end - x)^2 + (y_end - y)^2), ux = (x_end - x) / length,
+      uy = (y_end - y) / length
+    ) |>
+    dplyr::filter(length > 0) |>
+    dplyr::cross_join(arrow_outline) |>
+    dplyr::mutate(
+      along = dplyr::case_match(at, "start" ~ 0, "neck" ~ length - arrow_head, "tip" ~ length),
+      x = x + along * ux - across * uy,
+      y = y + along * uy + across * ux
+    )
+}
 
 piece_names <- c(k = "king", q = "queen", r = "rook", b = "bishop", n = "knight", p = "pawn")
 

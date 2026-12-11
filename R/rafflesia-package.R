@@ -23,8 +23,9 @@
 "_PACKAGE"
 
 utils::globalVariables(c(
-  "across", "clock", "colour", "column", "comment", "cp", "fen", "fill", "frame", "game", "group", "hjust", "id",
-  "kind", "label", "landed", "layer", "least", "letter", "level", "line", "mark", "mark_pgn", "mate", "move", "moves",
-  "moving", "name", "order", "part", "piece", "pieces", "played", "score", "shape", "side", "square", "token", "up",
-  "value", "vjust", "x", "x_end", "x_shape", "x_to", "xmax", "xmin", "y", "y_end", "y_shape", "y_to", "ymax", "ymin"
+  "across", "along", "arrow", "at", "clock", "colour", "column", "comment", "cp", "fen", "fill", "frame", "game",
+  "group", "hjust", "id", "kind", "label", "landed", "layer", "least", "letter", "level", "line", "mark", "mark_pgn",
+  "mate", "move", "moves", "moving", "name", "order", "part", "piece", "pieces", "played", "score", "shape", "side",
+  "square", "token", "up", "ux", "uy", "value", "vjust", "x", "x_end", "x_shape", "x_to", "xmax", "xmin", "y",
+  "y_end", "y_shape", "y_to", "ymax", "ymin"
 ))

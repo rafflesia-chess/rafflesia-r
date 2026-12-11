@@ -4,30 +4,42 @@ test_that("a position is drawn with every piece and arrow", {
   p <- plot_position(start, arrows = c("e2e4", NA, "g1f3"))
   expect_s3_class(p, "ggplot")
   expect_equal(nrow(ggplot2::layer_data(p, 1)), 64)
-  expect_equal(nrow(ggplot2::layer_data(p, 4)), 2)
-  expect_equal(nrow(ggplot2::layer_data(p, 5)), 2)
+  expect_equal(dplyr::n_distinct(ggplot2::layer_data(p, 4)$group), 2)
   corner <- dplyr::filter(ggplot2::layer_data(p, 1), x == 1, y == 1)
   expect_equal(corner$fill, board_colours[["dark"]], ignore_attr = TRUE)
   expect_setequal(p$layers[[2]]$data$square, c(1:16, 49:64))
 })
 
+test_that("each arrow is one outlined shape with its tip on the centre of the square moved to", {
+  for (flip in c(FALSE, TRUE)) {
+    shape <- ggplot2::layer_data(plot_position(start, arrows = c("e2e3", "g1f3"), flip = flip), 4)
+    expect_equal(as.vector(table(shape$group)), c(7, 7))
+    expect_equal(abs(shape$x[c(4, 11)]), c(5, 6))
+    expect_equal(abs(shape$y[c(4, 11)]), c(3, 3))
+    expect_equal(abs((shape$x[8] + shape$x[14]) / 2), 7)
+    expect_equal(unique(shape$fill), board_colours[["arrow"]], ignore_attr = TRUE)
+    expect_equal(unique(shape$colour), board_colours[["outline"]], ignore_attr = TRUE)
+  }
+  expect_equal(nrow(ggplot2::layer_data(plot_position(start, arrows = "e2e2"), 4)), 0)
+})
+
 test_that("arrows can be legal moves in SAN", {
   both <- plot_position(start, arrows = c("Nf3", "e2e4"))
-  expect_equal(ggplot2::layer_data(both, 4)[c("x", "y", "xend", "yend")], ggplot2::layer_data(plot_position(start, arrows = c("g1f3", "e2e4")), 4)[c("x", "y", "xend", "yend")])
+  expect_equal(ggplot2::layer_data(both, 4)[c("x", "y")], ggplot2::layer_data(plot_position(start, arrows = c("g1f3", "e2e4")), 4)[c("x", "y")])
   expect_match(ggplot2::get_alt_text(both), "Arrows: Nf3, e2e4.", fixed = TRUE)
 })
 
 test_that("the names of the players stand on their sides of the board", {
   for (flip in c(FALSE, TRUE)) {
     p <- plot_position(start, flip = flip, score = 0.5, white = "Gukesh D", black = "Sindarov, Javokhir")
-    names_drawn <- ggplot2::layer_data(p, 9)
+    names_drawn <- ggplot2::layer_data(p, 8)
     expect_equal(names_drawn$label, c("Gukesh D", "Sindarov, Javokhir"))
     expect_equal(abs(names_drawn$y), c(0.5 - bar_gap, 8.5 + bar_gap))
     expect_equal(names_drawn$x, if (flip) c(-8.5, -8.5) else c(0.5, 0.5))
     expect_equal(names_drawn$vjust, if (flip) c(0, 1) else c(1, 0))
   }
   only <- plot_position(start, black = "Sindarov, Javokhir")
-  expect_equal(ggplot2::layer_data(only, 7)$label, "Sindarov, Javokhir")
+  expect_equal(ggplot2::layer_data(only, 6)$label, "Sindarov, Javokhir")
   expect_match(ggplot2::get_alt_text(only), "^A chess position. Black is Sindarov, Javokhir. White:")
   expect_error(plot_position(start, white = NA_character_), "`white` must be one name, given as a string")
   expect_error(plot_position(start, black = c("a", "b")), "`black` must be one name")
@@ -41,20 +53,20 @@ test_that("the last move is shaded and its mark drawn on the corner of its squar
     expect_equal(abs(shaded$x), c(5, 5))
     expect_equal(abs(shaded$y), c(2, 4))
     expect_equal(shaded$xmax - shaded$xmin, c(1, 1))
-    badge <- ggplot2::layer_data(p, 8)
+    badge <- ggplot2::layer_data(p, 7)
     expect_equal(abs(c(badge$x, badge$y)), c(5, 4) + badge_offset * if (flip) -1 else 1)
     expect_equal(badge$fill, page_colours[["petal"]], ignore_attr = TRUE)
-    expect_equal(ggplot2::layer_data(p, 9)$label, "??")
-    expect_equal(ggplot2::layer_data(p, 9)$colour, board_colours[["White_body"]], ignore_attr = TRUE)
+    expect_equal(ggplot2::layer_data(p, 8)$label, "??")
+    expect_equal(ggplot2::layer_data(p, 8)$colour, board_colours[["White_body"]], ignore_attr = TRUE)
   }
   dubious <- plot_position(after_e4, last = "e2e4", mark = "?!")
-  expect_equal(ggplot2::layer_data(dubious, 9)$colour, board_colours[["outline"]], ignore_attr = TRUE)
+  expect_equal(ggplot2::layer_data(dubious, 8)$colour, board_colours[["outline"]], ignore_attr = TRUE)
   expect_match(
     ggplot2::get_alt_text(dubious), "The last move was e2e4, marked ?! as a questionable move. Black is to move.",
     fixed = TRUE
   )
   unmarked <- plot_position(after_e4, last = "e2e4", mark = NA)
-  expect_equal(nrow(ggplot2::layer_data(unmarked, 8)), 0)
+  expect_equal(nrow(ggplot2::layer_data(unmarked, 7)), 0)
   expect_match(ggplot2::get_alt_text(unmarked), "The last move was e2e4. Black", fixed = TRUE)
 })
 
@@ -83,17 +95,17 @@ test_that("the evaluation bar stands right of the board, White's part on White's
   for (flip in c(FALSE, TRUE)) {
     p <- plot_position(start, score = 0.25, flip = flip)
     tiles <- ggplot2::layer_data(p, 1)
-    bar <- ggplot2::layer_data(p, 7)
+    bar <- ggplot2::layer_data(p, 6)
     expect_gt(min(bar$xmin, bar$xmax), max(tiles$xmin, tiles$xmax))
     expect_equal(bar$fill, unname(board_colours[c("White_body", "Black_body")]))
     expect_equal(sort(abs(c(bar$ymin[1], bar$ymax[1]))), c(0.5, 2.5))
     expect_equal(sort(abs(c(bar$ymin[2], bar$ymax[2]))), c(2.5, 8.5))
   }
-  expect_equal(nrow(ggplot2::layer_data(plot_position(start), 6)), 1)
-  expect_equal(ggplot2::layer_data(plot_position(start, score = 0.25), 8)$label, "0.25")
+  expect_equal(nrow(ggplot2::layer_data(plot_position(start), 5)), 1)
+  expect_equal(ggplot2::layer_data(plot_position(start, score = 0.25), 7)$label, "0.25")
   on_dark <- plot_position(start, score = 0.25) + ggplot2::theme(geom = ggplot2::element_geom(ink = "white"))
-  expect_equal(ggplot2::layer_data(on_dark, 8)$colour, "white")
-  expect_length(plot_position(start)$layers, 6)
+  expect_equal(ggplot2::layer_data(on_dark, 7)$colour, "white")
+  expect_length(plot_position(start)$layers, 5)
   expect_match(ggplot2::get_alt_text(plot_position(start, score = 1)), "Evaluation bar: White's expected score is 1.00.$")
 })
 

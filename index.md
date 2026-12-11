@@ -265,9 +265,9 @@ expected score (see below). Drawing needs ggplot2 4.0.0 or later.
 writes a game as a GIF, with the pieces sliding from square to square,
 the last move shaded, the marks of the moves, the evaluation bar
 following the game and the names of the players. It needs the gifski
-package. The package has game 12 of the 2026 World Championship, which
-Javokhir Sindarov won against Gukesh D with a queen sacrifice, without
-its annotations:
+package. The package has game 6 of the 2026 World Championship, which
+Javokhir Sindarov won with Black against Gukesh D, without its
+annotations:
 
 ``` r
 
@@ -280,12 +280,13 @@ game |>
   )
 ```
 
-![Game 12 of the 2026 World Championship, Gukesh D (2710) with White
+![Game 6 of the 2026 World Championship, Gukesh D (2710) with White
 against Sindarov, Javokhir (2782), with the pieces sliding from square
 to square, the squares of each move shaded and the evaluation bar beside
-the board moving with them. Rafflesia marks 23. Reg1, 25. Kc1 and 26.
-Kd2 with ?! in a yellow badge. Black gives up the queen with 33... Qe2+,
-and White resigns.](reference/figures/game.gif)
+the board moving with them. Rafflesia marks 17... Qd7 and 18. Nc5 with
+?! in a yellow badge, 23. Qg4 with ?? in a red one and 25. Bxc4 with ?
+in an orange one. Black takes back with 25... Qxc4, and White
+resigns.](reference/figures/game.gif)
 
 Each half move lasts a second by default, of which the piece slides for
 0.4 seconds at 25 frames per second. A frame takes about 0.05 seconds to

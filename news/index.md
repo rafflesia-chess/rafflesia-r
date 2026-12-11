@@ -33,8 +33,8 @@
 - `rafflesia_games` has the moves in standard algebraic notation in
   `san`, and the package has the games in PGN in
   `extdata/rafflesia_games.pgn`. `extdata/gukesh_sindarov.pgn` has game
-  12 of the 2026 World Championship, from a Lichess study without its
-  annotations and without the moves the study adds after White resigned.
+  6 of the 2026 World Championship, from a Lichess study without its
+  annotations.
 - Release 0.6.0 of the engine, in its version with a neural network
   (`js/rafflesia-net.js`), which learned from positions Stockfish
   evaluated for Lichess and is 228 Elo stronger than 0.5.2 at 0.4

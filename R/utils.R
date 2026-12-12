@@ -17,7 +17,8 @@ as_moves <- function(moves, call = rlang::caller_env()) {
 }
 
 fen_field <- function(fen, first, last = first) {
-  stringr::word(stringr::str_squish(fen), first, last)
+  fields <- sprintf("^(?:\\S+ ){%d}(\\S+(?: \\S+){%d})", first - 1, last - first)
+  stringr::str_match(stringr::str_squish(fen), fields)[, 2]
 }
 
 position_key <- function(fen) {
@@ -97,6 +98,10 @@ check_file <- function(file, call = rlang::caller_env()) {
   if (!dir.exists(dirname(file))) {
     rlang::abort(paste0("The folder of `file` does not exist: ", dirname(file), "."), call = call)
   }
+}
+
+is_file <- function(path) {
+  file.exists(path) && !dir.exists(path)
 }
 
 is_dark <- function(colour) {

@@ -59,6 +59,16 @@ test_that("the accuracy of a game is the mean of Lichess's weighted and harmonic
   expect_lt(game_accuracy(whole$fen, cp, NA)$accuracy_white, game_accuracy(whole$fen, rep(0, length(cp)), NA)$accuracy_white)
 })
 
+test_that("a game analysed by Lichess gets the accuracy that Lichess gives", {
+  # https://database.lichess.org/standard/lichess_db_standard_rated_2013-01.pgn.zst (CC0)
+  cp <- c(
+    NA, -16, -19, -38, 0, -70, -38, -47, -49, -56, -27, -23, -6, -5, -14, -72, -46, -243, -143, -72, -202, -66, -78, -394, 212,
+    -265, -229, -734, -745, -737, -738, -1186, -1126, -1139, -1124, NA, -1265, NA, -10958, rep(NA, 8)
+  )
+  mate <- c(rep(NA, 35), -2, NA, -9, NA, -2, -2, -2, -2, -2, -1, -1, NA)
+  expect_equal(round(game_accuracy(whole$fen[1:47], cp, mate)), tibble::tibble(accuracy_white = 65, accuracy_black = 73))
+})
+
 test_that("the accuracy of short and finished games", {
   expect_equal(game_accuracy(c(mate_in_1, checkmated), NA, c(1, 0)), tibble::tibble(accuracy_white = 100, accuracy_black = NA_real_))
   empty <- tibble::tibble(accuracy_white = NA_real_, accuracy_black = NA_real_)

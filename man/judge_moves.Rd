@@ -45,7 +45,8 @@ row, the position after it. A move that loses 0.05 of the expected score
 is marked \verb{?!}, 0.10 \verb{?} and 0.15 \verb{??}, the limits of Lichess and of the
 engine's page. On Lichess's scale of winning chances, from -1 to 1, these
 are 0.1, 0.2 and 0.3 (\url{https://github.com/lichess-org/lila}, file
-\code{modules/tree/src/main/Advice.scala}).
+\code{modules/tree/src/main/Advice.scala}). Lichess marks moves that allow or
+lose a forced mate by rules of its own, so its marks can differ there.
 
 The engine's best move, \code{best}, is not marked, because then a deeper
 search and not the move changed the evaluation. A move whose next row is

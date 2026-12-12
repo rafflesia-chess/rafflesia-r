@@ -3,8 +3,8 @@
 #' Writes a game as an animated GIF on the board of [plot_position()], with
 #' the pieces sliding from square to square, the squares of the last move
 #' shaded and, if wanted, the marks of the moves, the evaluation bar
-#' following the game and the names of the players. Animating needs ggplot2 4.0.0 or later and
-#' gifski.
+#' following the game and the names of the players. Animating needs ggplot2
+#' 4.0.0 or later and gifski.
 #'
 #' @details
 #' The rows of `data` are the positions of one game in the order of play,
@@ -118,8 +118,8 @@ read_scores <- function(values, positions, call = rlang::caller_env()) {
 
 replay_game <- function(data, call = rlang::caller_env()) {
   moves <- as.character(utils::head(data$played, -1))
-  if (anyNA(moves)) {
-    rlang::abort("`played` must hold the move of each position but the last.", call = call)
+  if (anyNA(data$fen) || anyNA(moves)) {
+    rlang::abort("`fen` must hold each position, and `played` the move of each position but the last.", call = call)
   }
   played <- ask_strictly("line", as.character(data$fen[1]), paste(moves, collapse = " "), call = call)
   fens <- as.character(unlist(played$fens))

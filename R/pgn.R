@@ -79,23 +79,10 @@
 #'
 #' @export
 read_pgn <- function(file) {
-  if (!inherits(file, "connection") && !(rlang::is_string(file) && file.exists(file) && !dir.exists(file))) {
+  if (!inherits(file, "connection") && !(rlang::is_string(file) && is_file(file))) {
     rlang::abort("`file` must be the path to a PGN file or a connection.")
   }
-  lines <- read_text(file)
-  latin <- !validUTF8(lines)
-  lines[latin] <- iconv(lines[latin], "latin1", "UTF-8")
-  lines <- stringr::str_remove(lines, "^\ufeff")
-  lines <- lines[!stringr::str_starts(lines, "%") & stringr::str_trim(lines) != ""]
-  tag <- stringr::str_match(lines, "^\\s*\\[\\s*(\\w+)\\s+\"((?:[^\"\\\\]|\\\\.)*)\"\\s*\\]\\s*$")
-  is_tag <- !is.na(tag[, 1])
-  closing <- !is_tag & stringr::word(stringr::str_trim(lines), -1) %in% result_tokens
-  rows <- tibble::tibble(
-    game = cumsum(is_tag & !dplyr::lag(is_tag, default = FALSE) | dplyr::lag(closing, default = FALSE) | seq_along(lines) == 1),
-    line = lines,
-    name = tag[, 2],
-    value = stringr::str_replace_all(tag[, 3], "\\\\(.)", "\\1")
-  )
+  rows <- split_games(read_text(file))
   games <- tibble::tibble(game = seq_len(max(c(0L, rows$game))))
   tags <- dplyr::filter(rows, !is.na(name))
   starts <- dplyr::filter(tags, name == "FEN")
@@ -176,6 +163,25 @@ read_text <- function(file, call = rlang::caller_env()) {
   as.character(unlist(purrr::map(inside, \(name) readLines(unz(file, name), encoding = "UTF-8", warn = FALSE))))
 }
 
+split_games <- function(lines) {
+  latin <- !validUTF8(lines)
+  lines[latin] <- iconv(lines[latin], "latin1", "UTF-8")
+  lines <- stringr::str_remove(lines, "^\ufeff")
+  ends_in_comment <- vctrs::vec_fill_missing(stringr::str_extract(lines, "[{}](?=[^{}]*$)")) %in% "{"
+  escaped <- stringr::str_starts(lines, "%") & !dplyr::lag(ends_in_comment, default = FALSE)
+  kept <- !escaped & stringr::str_trim(lines) != ""
+  lines <- lines[kept]
+  tag <- stringr::str_match(lines, "^\\s*\\[\\s*(\\w+)\\s+\"((?:\\\\.|(?!\"\\s*\\]).)*)\"\\s*\\]\\s*$")
+  is_tag <- !is.na(tag[, 1])
+  closing <- !is_tag & !ends_in_comment[kept] & stringr::str_extract(lines, "\\S+(?=\\s*$)") %in% result_tokens
+  tibble::tibble(
+    game = cumsum(is_tag & !dplyr::lag(is_tag, default = FALSE) | dplyr::lag(closing, default = FALSE) | seq_along(lines) == 1),
+    line = lines,
+    name = tag[, 2],
+    value = stringr::str_replace_all(tag[, 3], "\\\\([\"\\\\])", "\\1")
+  )
+}
+
 read_movetext <- function(rows, call = rlang::caller_env()) {
   text <- dplyr::summarise(rows, text = paste(line, collapse = "\n"), .by = game)
   found <- stringr::str_extract_all(text$text, "\\{[^}]*\\}|;[^\\n]*|[()]|[^\\s{}();]+")
@@ -237,7 +243,9 @@ read_tags <- function(tags, games, ended) {
     these <- tags[tags$column == column, ]
     these$value[match(games$game, these$game)]
   })
-  values$result <- factor(dplyr::coalesce(values$result, ended$token[match(games$game, ended$game)]), levels = results)
+  values$result <- dplyr::coalesce(
+    factor(values$result, results), factor(ended$token[match(games$game, ended$game)], results)
+  )
   tibble::tibble(games, !!!values) |>
     dplyr::mutate(dplyr::across(dplyr::ends_with("_elo"), \(x) as.integer(dplyr::if_else(stringr::str_detect(x, "^\\d+$"), x, NA))))
 }
@@ -260,8 +268,10 @@ read_tags <- function(tags, games, ended) {
 #' Columns with one value in each game become tags, named as in PGN:
 #' `white_elo` becomes `WhiteElo` and `eco` becomes `ECO`. The seven tags
 #' that every game must have come first, with `"?"` where they are missing,
-#' and a missing `result` is written as `"*"`. Other columns that change
-#' within a game are left out.
+#' and a missing `result` is written as `"*"`. Dates are written as in
+#' PGN, such as `"2026.11.27"`. Other columns that change within a game are
+#' left out. The character `}`, which ends a comment in PGN, is left out of
+#' comments. The file is in UTF-8.
 #'
 #' @param data A data frame with one row for each position, in the order of
 #'   play, and the columns `game`, `fen` and `played`, the move played in
@@ -293,29 +303,32 @@ write_pgn <- function(data, file) {
   if (anyNA(data$game)) {
     rlang::abort("`game` must name the game of each row, without missing values.")
   }
-  data <- tibble::as_tibble(data)
-  given <- \(column) data[[column]] %||% rep(NA, nrow(data))
+  if (!all(is.na(data[["result"]]) | data[["result"]] %in% result_tokens)) {
+    rlang::abort(paste0("`result` must be ", in_words(result_tokens, "or"), ", or `NA`."))
+  }
+  rows <- tibble::as_tibble(data)
+  given <- \(column) rows[[column]] %||% rep(NA, nrow(rows))
   moves <- tibble::tibble(
-    game = data$game, played = data$played, mark = given("mark_pgn"), comment = given("comment"),
+    game = rows$game, played = rows$played, mark = given("mark_pgn"), comment = given("comment"),
     clock = given("clock"), cp = given("cp_pgn"), mate = given("mate_pgn"),
-    variation = write_variations(data$game, data$fen, data$played, given("line_pgn"))
+    variation = write_variations(rows$game, rows$fen, rows$played, given("line_pgn"))
   ) |>
     dplyr::mutate(dplyr::across(c(cp, mate), dplyr::lead), .by = game) |>
     dplyr::filter(!is.na(played)) |>
     dplyr::mutate(note = paste0(write_note(mark, comment, clock, cp, mate), variation), .keep = "none", .by = game)
-  games <- data |>
+  games <- rows |>
     dplyr::summarise(fen = dplyr::first(fen), moves = paste(played[!is.na(played)], collapse = " "), .by = game)
   replayed <- play_moves(games[c("fen", "moves")], what = c(games = "Game"), outcome = "are left out")
-  candidates <- setdiff(names(data), c("game", position_columns))
-  candidates <- candidates[stringr::str_detect(candidates, "^[A-Za-z]\\w*$") & !purrr::map_lgl(data[candidates], is.list)]
-  constant <- data |>
+  candidates <- setdiff(names(rows), c("game", position_columns))
+  candidates <- candidates[stringr::str_detect(candidates, "^[A-Za-z]\\w*$") & !purrr::map_lgl(rows[candidates], is.list)]
+  constant <- rows |>
     dplyr::summarise(dplyr::across(dplyr::all_of(candidates), dplyr::n_distinct), .by = game) |>
     dplyr::select(-game) |>
     purrr::map_lgl(\(counts) all(counts == 1))
-  tags <- data |>
+  tags <- rows |>
     dplyr::distinct(game, .keep_all = TRUE) |>
     dplyr::select(dplyr::all_of(candidates[constant])) |>
-    dplyr::mutate(dplyr::across(dplyr::everything(), as.character))
+    dplyr::mutate(dplyr::across(dplyr::everything(), tag_value))
   defaults <- purrr::map(seven_tags, \(default) rep(default, nrow(games)))
   tags <- dplyr::bind_cols(
     purrr::imap(defaults, \(default, column) dplyr::coalesce(tags[[column]], default)) |> tibble::as_tibble(),
@@ -341,10 +354,12 @@ write_pgn <- function(data, file) {
       )
     }
   )
-  connection <- file(file, open = "w", encoding = "UTF-8")
-  on.exit(close(connection))
-  writeLines(as.character(unlist(text)), connection)
+  writeLines(enc2utf8(as.character(unlist(text))), file, useBytes = TRUE)
   invisible(data)
+}
+
+tag_value <- function(values) {
+  if (inherits(values, "Date")) format(values, "%Y.%m.%d") else as.character(values)
 }
 
 write_note <- function(mark, comment, clock, cp, mate) {
@@ -358,7 +373,7 @@ write_note <- function(mark, comment, clock, cp, mate) {
   command <- \(name, value) dplyr::if_else(is.na(value), "", paste0("[%", name, "\u00a0", value, "]"))
   evaluation <- dplyr::case_when(!is.na(mate) ~ paste0("#", mate), !is.na(cp) ~ as.character(cp / 100))
   note <- paste(
-    stringr::str_squish(dplyr::coalesce(as.character(comment), "")), command("eval", evaluation),
+    stringr::str_squish(stringr::str_remove_all(dplyr::coalesce(as.character(comment), ""), "\\}")), command("eval", evaluation),
     command("clk", dplyr::if_else(is.na(clock), NA, time))
   ) |>
     stringr::str_replace_all(" {2,}", " ") |>

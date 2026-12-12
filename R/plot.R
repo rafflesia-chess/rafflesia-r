@@ -5,10 +5,11 @@
 #' wanted. Drawing needs ggplot2 4.0.0 or later.
 #'
 #' The plot has alt text for screen readers that lists the pieces, the side
-#' to move, the last move, the arrows and the expected score of the bar. It can be changed
-#' with [ggplot2::labs()]. The pieces were drawn for this package, and the
-#' board has the colours and proportions of the one on the engine's page,
-#' <https://rafflesia-chess.github.io>, and of <https://mcanzi.de>.
+#' to move, the last move, the arrows and the expected score of the bar. It
+#' can be changed with [ggplot2::labs()]. The pieces were drawn for this
+#' package, and the board has the colours and proportions of the one on the
+#' engine's page, <https://rafflesia-chess.github.io>, and of
+#' <https://mcanzi.de>.
 #'
 #' @param fen One position in Forsyth-Edwards Notation.
 #' @param arrows A character vector of moves to draw as arrows. Moves in UCI
@@ -370,10 +371,11 @@ towards_white <- function(side) {
 read_arrows <- function(arrows, fen, call = rlang::caller_env()) {
   arrows <- if (is.null(arrows)) character() else as_vector(arrows, "arrows", call = call)
   arrows <- arrows[!is.na(arrows)]
-  uci <- dplyr::if_else(
-    is_uci(arrows), arrows, suppressWarnings(to_uci(fen, arrows))
-  )
-  wrong <- arrows[is.na(uci) | stringr::str_detect(uci, " ")]
+  uci <- purrr::map_chr(arrows, \(arrow) {
+    played <- if (is_uci(arrow)) arrow else unlist(ask_engine("line", fen, arrow)$uci)
+    if (length(played) == 1) played else NA
+  })
+  wrong <- arrows[is.na(uci)]
   if (length(wrong) > 0) {
     rlang::abort(
       c(

@@ -105,6 +105,7 @@ test_that("wrong arguments give plain errors", {
   expect_error(animate_game(dplyr::mutate(game, played = c("e2e5", "e7e5", NA)), file), "Not a legal move: e2e5")
   expect_error(animate_game(dplyr::mutate(game, played = c(NA, "e7e5", NA)), file), "each position but the last")
   expect_error(animate_game(dplyr::mutate(game, fen = c(fen[1], start, fen[3])), file), "Row 2 is not the position")
+  expect_error(animate_game(dplyr::mutate(game[1, ], fen = NA), file), "`fen` must hold each position")
   expect_error(animate_game(game, file, score = 2), "`score` must be a number from 0 to 1 for each position")
   expect_error(animate_game(game, file, fps = 30), "`fps` must be `10`, `20`, `25` or `50`", fixed = TRUE)
   expect_error(animate_game(game, file, background = "no colour"), "`background` must be a colour")

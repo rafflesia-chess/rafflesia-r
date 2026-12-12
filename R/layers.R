@@ -40,6 +40,9 @@ geom_eval <- function(mapping = NULL, data = NULL, ...) {
     NULL, ggplot2::Stat,
     required_aes = c("x", "y"),
     compute_group = function(data, scales) {
+      if (!all(dplyr::between(data$y, 0, 1), na.rm = TRUE)) {
+        rlang::abort("`y` must be White's expected score, from 0 to 1, as from `expected_score()`.")
+      }
       dplyr::bind_rows(
         split_at_score(data, data$y),
         dplyr::mutate(data, ymin = 0.5, ymax = 0.5, colour = draw_colour)

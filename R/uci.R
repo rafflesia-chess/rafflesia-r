@@ -1,7 +1,7 @@
 #' Another chess engine
 #'
-#' Describes a chess engine that speaks the UCI protocol, such as
-#' 'Stockfish', so that [analyse_positions()] can use it in place of
+#' Describes a chess engine that speaks the Universal Chess Interface (UCI),
+#' such as 'Stockfish', so that [analyse_positions()] can use it in place of
 #' 'Rafflesia'. The engine has to be installed on the computer, where it
 #' runs without a connection to the internet. Running it needs the package
 #' processx.
@@ -12,7 +12,8 @@
 #' @param options Options of the engine as a named list, such as
 #'   `list(Hash = 64)`. Each is set when the engine starts.
 #'
-#' @return An engine for the argument `engine` of [analyse_positions()] and
+#' @return A list of class `rafflesia_engine` with the command, the arguments
+#'   and the options, for the argument `engine` of [analyse_positions()] and
 #'   [engine_version()].
 #'
 #' @examplesIf nzchar(Sys.which("stockfish")) && rlang::is_installed("processx")
@@ -38,13 +39,14 @@ start_uci <- function(engine, call = rlang::caller_env()) {
     rlang::abort("`engine` must be `NULL` for 'Rafflesia', or another engine from `uci_engine()`.", call = call)
   }
   rlang::check_installed("processx", reason = "to run another engine.", call = call)
-  path <- if (file.exists(engine$command)) engine$command else unname(Sys.which(engine$command))
+  path <- if (is_file(engine$command)) normalizePath(engine$command) else unname(Sys.which(engine$command))
   if (!nzchar(path)) {
     rlang::abort(paste0("Cannot find the engine `", engine$command, "`."), call = call)
   }
   process <- processx::process$new(path, engine$args, stdin = "|", stdout = "|", stderr = NULL)
   heard <- character()
   tell <- \(...) process$write_input(paste0(..., "\n"))
+  plain <- \(number) format(number, scientific = FALSE)
   listen <- function(until, seconds = Inf) {
     started <- Sys.time()
     repeat {
@@ -70,11 +72,11 @@ start_uci <- function(engine, call = rlang::caller_env()) {
     stringr::str_subset("^id name ") |>
     stringr::str_remove("^id name ")
   purrr::iwalk(engine$options, \(value, option) {
-    tell("setoption name ", option, " value ", if (is.logical(value)) tolower(value) else value)
+    tell("setoption name ", option, " value ", if (is.logical(value)) tolower(value) else plain(value))
   })
   ready <- \() {
     tell("isready")
-    listen("^readyok", seconds = 10)
+    listen("^readyok")
   }
   ready()
   list(
@@ -87,7 +89,7 @@ start_uci <- function(engine, call = rlang::caller_env()) {
       tell("ucinewgame")
       ready()
       tell("position fen ", played$fens[1], if (length(played$uci) > 0) paste(c(" moves", played$uci), collapse = " "))
-      tell("go depth ", depth, if (ms > 0) paste0(" movetime ", ms))
+      tell("go depth ", depth, if (ms > 0) paste0(" movetime ", plain(ms)))
       read_info(listen("^bestmove"), side_to_move(utils::tail(played$fens, 1)))
     },
     stop = function() {

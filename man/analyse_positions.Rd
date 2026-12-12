@@ -56,11 +56,11 @@ when a mate was found or the time was over.}
 sides, at most eight, starting with \code{move}.}
 \item{by_depth}{With \code{by_depth = TRUE}, a list of tibbles with the
 columns \code{move}, \code{cp}, \code{mate}, \code{depth}, \code{nodes} and \code{line} and one row for
-each depth, from 1 to the depth reached. \code{nodes} counts the positions searched up
-to that depth. A position without legal moves has no rows, and a
-position that cannot be read has \code{NULL}. \code{tidyr::unnest()} turns them
-into one row per position and depth, which shows at which depth the
-engine finds a move.}
+each depth, from 1 to the depth reached. \code{nodes} counts the positions
+searched up to that depth. A position without legal moves has no rows,
+and a position that cannot be read has \code{NULL}. \code{tidyr::unnest()} turns
+them into one row per position and depth, which shows at which depth
+the engine finds a move.}
 }
 }
 \description{

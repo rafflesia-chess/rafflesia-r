@@ -61,10 +61,11 @@ wanted. Drawing needs ggplot2 4.0.0 or later.
 }
 \details{
 The plot has alt text for screen readers that lists the pieces, the side
-to move, the last move, the arrows and the expected score of the bar. It can be changed
-with \code{\link[ggplot2:labs]{ggplot2::labs()}}. The pieces were drawn for this package, and the
-board has the colours and proportions of the one on the engine's page,
-\url{https://rafflesia-chess.github.io}, and of \url{https://mcanzi.de}.
+to move, the last move, the arrows and the expected score of the bar. It
+can be changed with \code{\link[ggplot2:labs]{ggplot2::labs()}}. The pieces were drawn for this
+package, and the board has the colours and proportions of the one on the
+engine's page, \url{https://rafflesia-chess.github.io}, and of
+\url{https://mcanzi.de}.
 }
 \examples{
 \dontshow{if (rlang::is_installed("ggplot2", version = "4.0.0")) withAutoprint(\{ # examplesIf}

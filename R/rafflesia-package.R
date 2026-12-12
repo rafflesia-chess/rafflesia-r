@@ -9,15 +9,15 @@
 #' [evaluate_positions()] judges them without search. [expected_score()]
 #' turns evaluations into White's expected score, [judge_moves()] marks
 #' the moves that lose some of it, and [game_accuracy()] gives the accuracy of
-#' each side as Lichess does. [plot_position()] draws a position, [animate_game()] writes a game as a GIF, and [geom_eval()],
+#' each side as Lichess does. [plot_position()] draws a position,
+#' [animate_game()] writes a game as a GIF, and [geom_eval()],
 #' [scale_y_eval()], [scale_colour_side()] and [theme_rafflesia()] draw games
 #' with ggplot2. [rafflesia_games] has games to try them on, and
 #' [engine_version()] names the release of the engine.
 #'
 #' The engine is started when it is first needed and runs on one processor
 #' core. It is the file `js/rafflesia.js` of the package, an unchanged copy of
-#' a release on
-#' <https://github.com/rafflesia-chess/rafflesia>.
+#' a release on <https://github.com/rafflesia-chess/rafflesia>.
 #'
 #' @importFrom rlang %||%
 #' @keywords internal

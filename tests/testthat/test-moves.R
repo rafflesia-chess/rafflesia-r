@@ -26,6 +26,11 @@ test_that("the example games follow from their moves", {
   expect_equal(checked$mate %in% 0, rafflesia_games$result[cumsum(games$rows)] != "1/2-1/2")
 })
 
+test_that("positions without counters, or with other text in their place, count from the start", {
+  expect_equal(position_after("4k3/8/8/8/8/8/8/R3K3 w Q -", "a1a2 e8e7"), "8/4k3/8/8/8/8/R7/4K3 w - - 2 2")
+  expect_equal(position_after("4k3/8/8/8/8/8/8/R3K3 w Q - bm Ra8+; id 1;", "a1a2"), "4k3/8/8/8/8/8/R7/4K3 b - - 1 1")
+})
+
 test_that("moves are played as written, one sequence for each position", {
   expect_equal(
     position_after(start, c("e2e4", "e2e4 e7e5", "")),

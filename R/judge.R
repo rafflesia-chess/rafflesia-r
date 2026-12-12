@@ -11,7 +11,8 @@
 #' is marked `?!`, 0.10 `?` and 0.15 `??`, the limits of Lichess and of the
 #' engine's page. On Lichess's scale of winning chances, from -1 to 1, these
 #' are 0.1, 0.2 and 0.3 (<https://github.com/lichess-org/lila>, file
-#' `modules/tree/src/main/Advice.scala`).
+#' `modules/tree/src/main/Advice.scala`). Lichess marks moves that allow or
+#' lose a forced mate by rules of its own, so its marks can differ there.
 #'
 #' The engine's best move, `best`, is not marked, because then a deeper
 #' search and not the move changed the evaluation. A move whose next row is
@@ -88,9 +89,12 @@ judge_moves <- function(fen, played, cp, mate, best = NULL) {
 #' `modules/analyse/src/main/AccuracyPercent.scala`).
 #'
 #' The win percent is 100 times [expected_score()], with evaluations limited
-#' to 10 pawns either way and mates counted as 10 pawns, as on Lichess. Moves
-#' without an evaluation before and after them, or near a missing evaluation,
-#' are left out.
+#' to 10 pawns either way and mates counted as 10 pawns, as on Lichess. The
+#' first position counts as 0.15 pawns where its evaluation is missing, as in
+#' games from [read_pgn()]; Lichess always counts it so. With the evaluations
+#' of Lichess, `cp_pgn` and `mate_pgn`, the accuracy is the one Lichess shows.
+#' Other moves without an evaluation before and after them, or near a missing
+#' evaluation, are left out.
 #'
 #' @param fen The positions of one game in Forsyth-Edwards Notation, in the
 #'   order of play, including the final position.
@@ -112,6 +116,7 @@ judge_moves <- function(fen, played, cp, mate, best = NULL) {
 game_accuracy <- function(fen, cp, mate) {
   fen <- as_vector(fen, "fen")
   win <- win_percent(cp, mate, fen)
+  win <- dplyr::if_else(seq_along(win) == 1 & is.na(win), win_percent(15, NA, NA), win)
   size <- min(max((length(win) - 1) %/% 10, 2), 8)
   pairs <- seq_len(max(length(win) - 1, 0))
   ends <- pmin(pmax(pairs + 1, size), length(win))

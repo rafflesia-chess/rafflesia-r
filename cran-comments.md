@@ -10,7 +10,6 @@
 0 errors | 0 warnings | 1 note
 
 - This is a new submission.
-- "GIFs", flagged as possibly misspelled in DESCRIPTION, is the plural of the file format GIF.
 
 ## The chess engine in inst/js
 

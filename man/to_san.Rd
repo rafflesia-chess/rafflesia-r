@@ -26,8 +26,9 @@ legal do the same with one warning that names the rows.
 \description{
 \code{to_san()} writes moves in standard algebraic notation (SAN), such as
 \code{"Nf3"}, as in books and on most chess websites. \code{to_uci()} writes them in
-UCI notation, such as \code{"g1f3"}, which the other functions of the package
-and chess engines use. Each takes moves in either notation.
+the notation of the Universal Chess Interface (UCI), such as \code{"g1f3"},
+which the other functions of the package and chess engines use. Each takes
+moves in either notation.
 }
 \details{
 The moves are played by the rules from each position, so each move must

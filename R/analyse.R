@@ -63,11 +63,11 @@
 #'     sides, at most eight, starting with `move`.}
 #'   \item{by_depth}{With `by_depth = TRUE`, a list of tibbles with the
 #'     columns `move`, `cp`, `mate`, `depth`, `nodes` and `line` and one row for
-#'     each depth, from 1 to the depth reached. `nodes` counts the positions searched up
-#'     to that depth. A position without legal moves has no rows, and a
-#'     position that cannot be read has `NULL`. `tidyr::unnest()` turns them
-#'     into one row per position and depth, which shows at which depth the
-#'     engine finds a move.}
+#'     each depth, from 1 to the depth reached. `nodes` counts the positions
+#'     searched up to that depth. A position without legal moves has no rows,
+#'     and a position that cannot be read has `NULL`. `tidyr::unnest()` turns
+#'     them into one row per position and depth, which shows at which depth
+#'     the engine finds a move.}
 #' }
 #'
 #' @seealso [evaluate_positions()] for an evaluation without search,

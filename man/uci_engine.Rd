@@ -16,12 +16,13 @@ program is on the search path, such as \code{"stockfish"}.}
 \code{list(Hash = 64)}. Each is set when the engine starts.}
 }
 \value{
-An engine for the argument \code{engine} of \code{\link[=analyse_positions]{analyse_positions()}} and
+A list of class \code{rafflesia_engine} with the command, the arguments
+and the options, for the argument \code{engine} of \code{\link[=analyse_positions]{analyse_positions()}} and
 \code{\link[=engine_version]{engine_version()}}.
 }
 \description{
-Describes a chess engine that speaks the UCI protocol, such as
-'Stockfish', so that \code{\link[=analyse_positions]{analyse_positions()}} can use it in place of
+Describes a chess engine that speaks the Universal Chess Interface (UCI),
+such as 'Stockfish', so that \code{\link[=analyse_positions]{analyse_positions()}} can use it in place of
 'Rafflesia'. The engine has to be installed on the computer, where it
 runs without a connection to the internet. Running it needs the package
 processx.

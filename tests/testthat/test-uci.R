@@ -2,7 +2,7 @@ skip_if_not_installed("processx")
 
 fake_engine <- function(...) {
   rscript <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "Rscript.exe" else "Rscript")
-  uci_engine(rscript, args = test_path("fake_engine.R"), ...)
+  uci_engine(rscript, args = normalizePath(test_path("fake_engine.R")), ...)
 }
 
 test_that("another engine gets the positions, the moves and the depth", {
@@ -36,14 +36,26 @@ test_that("the name of another engine is its version", {
   expect_equal(engine_version(fake_engine()), "Fake engine 1.0")
 })
 
-test_that("time limits and options of every kind reach the engine", {
-  out <- analyse_positions(start, ms = 100, engine = fake_engine(options = list(Ponder = FALSE, Hash = 16)))
-  expect_equal(out$nodes, 60)
-  expect_equal(out$cp, 30L)
+test_that("time limits and options of every kind reach the engine, large numbers in full", {
+  out <- analyse_positions(start, ms = 1e5, engine = fake_engine(options = list(Silent = FALSE, Pawns = 1e5)))
+  expect_equal(out$nodes, 1e5)
+  expect_equal(out$cp, 1e7L)
+})
+
+test_that("a program in the working directory is found by its name", {
+  skip_on_cran()
+  skip_on_os("windows")
+  fake <- fake_engine()
+  withr::local_dir(withr::local_tempdir())
+  writeLines(c("#!/bin/sh", paste("exec", shQuote(fake$command), shQuote(fake$args))), "my-engine")
+  Sys.chmod("my-engine")
+  expect_equal(engine_version("my-engine"), "Fake engine 1.0")
+  dir.create("no-such-engine-anywhere")
+  expect_error(engine_version("no-such-engine-anywhere"), "Cannot find the engine")
 })
 
 test_that("an engine without an evaluation leaves the row missing", {
-  expect_warning(out <- analyse_positions(start, depth = 2, engine = fake_engine(options = list(Score = "none"))), "The engine gave no evaluation")
+  expect_warning(out <- analyse_positions(start, depth = 2, engine = fake_engine(options = list(Silent = TRUE))), "The engine gave no evaluation")
   expect_true(is.na(out$move))
 })
 

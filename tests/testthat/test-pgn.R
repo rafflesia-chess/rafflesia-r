@@ -159,9 +159,7 @@ test_that("tags and columns are named after each other", {
 
 test_that("files in Latin-1 and with Windows line endings are read", {
   file <- local_pgn()
-  connection <- file(file, "w", encoding = "latin1")
-  writeLines(c("[White \"M\u00fcller\"]", "[Result \"1-0\"]", "", "1. e4 e5 1-0"), connection)
-  close(connection)
+  writeBin(c(charToRaw("[White \"M"), as.raw(0xfc), charToRaw("ller\"]\n\n1. e4 e5 1-0\n")), file)
   expect_equal(read_pgn(file)$white[1], "M\u00fcller")
   writeBin(charToRaw("[Event \"A\"]\r\n[Result \"*\"]\r\n\r\n1. d4 d5 *\r\n"), file)
   expect_equal(read_pgn(file)$played, c("d2d4", "d7d5", NA))
@@ -238,6 +236,35 @@ test_that("the first variation of each move is read and written back", {
   expect_true(all(is.na(games$comment) & is.na(games$mark_pgn)))
   file <- expect_round_trip(games)
   expect_match(paste(readLines(file), collapse = " "), "2. Nf3 (2. Bc4 Nf6 3. d3) 2... Nc6 (2... d6) 3. Bb5 *", fixed = TRUE)
+})
+
+test_that("comments can run over lines that end in a result or start with %", {
+  games <- read_pgn(local_pgn(c("1. e4 { the last game ended 1-0", "and about 50", "% of games do } e5 1-0", "1. d4 *")))
+  expect_equal(games$game, c(1, 1, 1, 2, 2))
+  expect_equal(games$comment[1], "the last game ended 1-0 and about 50 % of games do")
+})
+
+test_that("tags with quotes or backslashes as they are, and results in another form, are read", {
+  games <- read_pgn(local_pgn(c("[White \"Smith, \"Jack\" J\"]", "[Site \"C:\\games\"]", "[Result \"1/2\"]", "", "1. e4 1/2-1/2")))
+  expect_equal(nrow(games), 2)
+  expect_equal(games$white[1], "Smith, \"Jack\" J")
+  expect_equal(games$site[1], "C:\\games")
+  expect_equal(as.character(games$result[1]), "1/2-1/2")
+})
+
+test_that("what is written can be read again", {
+  file <- local_pgn()
+  game <- tibble::tibble(
+    game = 1, date = as.Date("2026-11-27"), white = "Ivani\u0161evi\u0107", fen = c(start, after_e4), played = c("e2e4", NA),
+    comment = c("a } b", NA)
+  )
+  withr::with_locale(c(LC_CTYPE = "C"), write_pgn(game, file))
+  back <- read_pgn(file)
+  expect_equal(back$date[1], "2026.11.27")
+  expect_equal(back$white[1], "Ivani\u0161evi\u0107")
+  expect_equal(back$comment[1], "a b")
+  expect_identical(withVisible(write_pgn(as.data.frame(game), file))$value, as.data.frame(game))
+  expect_error(write_pgn(dplyr::mutate(game, result = "White"), file), "`result` must be `1-0`, `1/2-1/2`, `0-1` or `*`, or `NA`.", fixed = TRUE)
 })
 
 test_that("brackets without a partner are read safely", {

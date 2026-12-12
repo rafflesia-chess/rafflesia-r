@@ -40,8 +40,10 @@ out in the same way.
 Columns with one value in each game become tags, named as in PGN:
 \code{white_elo} becomes \code{WhiteElo} and \code{eco} becomes \code{ECO}. The seven tags
 that every game must have come first, with \code{"?"} where they are missing,
-and a missing \code{result} is written as \code{"*"}. Other columns that change
-within a game are left out.
+and a missing \code{result} is written as \code{"*"}. Dates are written as in
+PGN, such as \code{"2026.11.27"}. Other columns that change within a game are
+left out. The character \verb{\}}, which ends a comment in PGN, is left out of
+comments. The file is in UTF-8.
 }
 \examples{
 file <- tempfile(fileext = ".pgn")

@@ -32,8 +32,9 @@ position_after <- function(fen, moves) {
 #'
 #' `to_san()` writes moves in standard algebraic notation (SAN), such as
 #' `"Nf3"`, as in books and on most chess websites. `to_uci()` writes them in
-#' UCI notation, such as `"g1f3"`, which the other functions of the package
-#' and chess engines use. Each takes moves in either notation.
+#' the notation of the Universal Chess Interface (UCI), such as `"g1f3"`,
+#' which the other functions of the package and chess engines use. Each takes
+#' moves in either notation.
 #'
 #' @details
 #' The moves are played by the rules from each position, so each move must

@@ -31,9 +31,12 @@ the method of Lichess (\url{https://github.com/lichess-org/lila}, file
 \code{modules/analyse/src/main/AccuracyPercent.scala}).
 
 The win percent is 100 times \code{\link[=expected_score]{expected_score()}}, with evaluations limited
-to 10 pawns either way and mates counted as 10 pawns, as on Lichess. Moves
-without an evaluation before and after them, or near a missing evaluation,
-are left out.
+to 10 pawns either way and mates counted as 10 pawns, as on Lichess. The
+first position counts as 0.15 pawns where its evaluation is missing, as in
+games from \code{\link[=read_pgn]{read_pgn()}}; Lichess always counts it so. With the evaluations
+of Lichess, \code{cp_pgn} and \code{mate_pgn}, the accuracy is the one Lichess shows.
+Other moves without an evaluation before and after them, or near a missing
+evaluation, are left out.
 }
 \examples{
 rafflesia_games |>

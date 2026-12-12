@@ -172,6 +172,7 @@ test_that("wrong arguments give plain errors", {
   expect_identical(ggplot2::layer_data(plot_position(factor(start)), 2), ggplot2::layer_data(plot_position(start), 2))
   expect_error(plot_position("nonsense"), "Not a chess position: nonsense")
   expect_error(plot_position(start, arrows = c("Nf6", "e2e9", "e4 e5")), "Not a move: Nf6, e2e9, e4 e5")
+  expect_error(plot_position(start, arrows = ""), "`arrows` must be moves")
   expect_error(plot_position(start, arrows = 1), "`arrows` must be a character vector")
   expect_error(plot_position(start, flip = NA), "`flip` must be")
   expect_error(plot_position(start, score = 1.5), "`score` must be one number from 0 to 1")
@@ -201,6 +202,12 @@ test_that("the evaluation fills White's share and Black's, with the even line on
   expect_equal(c(unique(white$ymin), unique(black$ymax), unique(even$ymin), unique(even$ymax)), c(0, 1, 0.5, 0.5))
   expect_lt(max(white$group), min(black$group))
   expect_lt(max(black$group), min(even$group))
+})
+
+test_that("evaluations in place of expected scores are refused", {
+  p <- ggplot2::ggplot(tibble::tibble(ply = 0:2, cp = c(20, -30, 10)), ggplot2::aes(ply, cp)) + geom_eval()
+  expect_warning(drawn <- ggplot2::layer_data(p), "`y` must be White's expected score, from 0 to 1")
+  expect_equal(nrow(drawn), 0)
 })
 
 test_that("each game keeps its own bands", {

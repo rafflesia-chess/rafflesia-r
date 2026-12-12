@@ -62,8 +62,8 @@ of the pieces.}
 Writes a game as an animated GIF on the board of \code{\link[=plot_position]{plot_position()}}, with
 the pieces sliding from square to square, the squares of the last move
 shaded and, if wanted, the marks of the moves, the evaluation bar
-following the game and the names of the players. Animating needs ggplot2 4.0.0 or later and
-gifski.
+following the game and the names of the players. Animating needs ggplot2
+4.0.0 or later and gifski.
 }
 \details{
 The rows of \code{data} are the positions of one game in the order of play,

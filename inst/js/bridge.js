@@ -9,10 +9,10 @@
 
   /** The 64 squares from a8 to h1, each a piece letter or a space, and the other fields of a position. */
   function read(fen) {
-    const [rows = "", side, rights = "-", passant = "-", half = 0, full = 1] = fields(fen);
+    const [rows = "", side, rights = "-", passant = "-", half, full] = fields(fen);
     const board = [...rows.replace(/\//g, "").replace(/\d/g, (n) => " ".repeat(n))];
     if (board.length !== 64 || !/^[wb]$/.test(side)) throw new Error(`cannot read the position ${fen}`);
-    return { board, side, rights, passant, half, full };
+    return { board, side, rights, passant, half: +half || 0, full: +full || 1 };
   }
 
   /** The position after some moves, made as written whether or not the rules allow them. */
@@ -34,8 +34,8 @@
       rights = [...rights].filter((r) => !`${HOMES[from]}${HOMES[to]}`.includes(r)).join("") || "-";
       const beside = [to % 8 && board[to - 1], to % 8 < 7 && board[to + 1]];
       passant = pawn && Math.abs(step) === 16 && beside.includes(white ? "p" : "P") ? move[0] + (white ? 3 : 6) : "-";
-      half = pawn || taken ? 0 : +half + 1;
-      full = +full + !white;
+      half = pawn || taken ? 0 : half + 1;
+      full += !white;
       side = white ? "b" : "w";
     }
     const rows = board.join("").match(/.{8}/g).map((row) => row.replace(/ +/g, (gap) => gap.length)).join("/");

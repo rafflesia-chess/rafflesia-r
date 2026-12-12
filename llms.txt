@@ -49,15 +49,16 @@ Each game has a row for the position before each move and one for its
 final position. `fen` is the position in [Forsyth-Edwards
 Notation](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation)
 (FEN), which most chess programs and websites can copy. `played` is the
-move in UCI notation, the square it starts from and the square it goes
-to, as engines write moves. `san` is the same move in standard algebraic
-notation (SAN), as books and websites write them. The tags of the games,
-such as `white_elo`, are columns too, and so are the marks of the moves
-such as `?!` in `mark_pgn`, the comments, the clock times that Lichess
-and Chess.com write, the time each move took in `spent`, the first
-variation of each move in `line_pgn`, and the evaluations of games
-analysed on Lichess, in `cp_pgn` and `mate_pgn`. Files can be
-compressed, or ZIP archives of PGN files.
+move in the notation of the Universal Chess Interface (UCI), the square
+it starts from and the square it goes to, as engines write moves. `san`
+is the same move in standard algebraic notation (SAN), as books and
+websites write them. The tags of the games, such as `white_elo`, are
+columns too, and so are the marks of the moves such as `?!` in
+`mark_pgn`, the comments, the clock times that Lichess and Chess.com
+write, the time each move took in `spent`, the first variation of each
+move in `line_pgn`, and the evaluations of games analysed on Lichess, in
+`cp_pgn` and `mate_pgn`. Files can be compressed, or ZIP archives of PGN
+files.
 [`write_pgn()`](https://rafflesia-chess.github.io/rafflesia-r/reference/write_pgn.md)
 writes such a table back to a file.
 

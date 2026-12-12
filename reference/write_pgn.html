@@ -85,8 +85,10 @@ out in the same way.</p>
 <p>Columns with one value in each game become tags, named as in PGN:
 <code>white_elo</code> becomes <code>WhiteElo</code> and <code>eco</code> becomes <code>ECO</code>. The seven tags
 that every game must have come first, with <code>"?"</code> where they are missing,
-and a missing <code>result</code> is written as <code>"*"</code>. Other columns that change
-within a game are left out.</p>
+and a missing <code>result</code> is written as <code>"*"</code>. Dates are written as in
+PGN, such as <code>"2026.11.27"</code>. Other columns that change within a game are
+left out. The character <code>}</code>, which ends a comment in PGN, is left out of
+comments. The file is in UTF-8.</p>
     </div>
 
     <div class="section level2">

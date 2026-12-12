@@ -56,8 +56,10 @@ out in the same way.
 Columns with one value in each game become tags, named as in PGN:
 `white_elo` becomes `WhiteElo` and `eco` becomes `ECO`. The seven tags
 that every game must have come first, with `"?"` where they are missing,
-and a missing `result` is written as `"*"`. Other columns that change
-within a game are left out.
+and a missing `result` is written as `"*"`. Dates are written as in PGN,
+such as `"2026.11.27"`. Other columns that change within a game are left
+out. The character `}`, which ends a comment in PGN, is left out of
+comments. The file is in UTF-8.
 
 ## Examples
 

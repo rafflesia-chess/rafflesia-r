@@ -41,8 +41,13 @@ weighs poor moves heavily. This is the method of Lichess
 The win percent is 100 times
 [`expected_score()`](https://rafflesia-chess.github.io/rafflesia-r/reference/expected_score.md),
 with evaluations limited to 10 pawns either way and mates counted as 10
-pawns, as on Lichess. Moves without an evaluation before and after them,
-or near a missing evaluation, are left out.
+pawns, as on Lichess. The first position counts as 0.15 pawns where its
+evaluation is missing, as in games from
+[`read_pgn()`](https://rafflesia-chess.github.io/rafflesia-r/reference/read_pgn.md);
+Lichess always counts it so. With the evaluations of Lichess, `cp_pgn`
+and `mate_pgn`, the accuracy is the one Lichess shows. Other moves
+without an evaluation before and after them, or near a missing
+evaluation, are left out.
 
 ## See also
 

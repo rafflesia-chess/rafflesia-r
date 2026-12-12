@@ -1,7 +1,7 @@
 # Another chess engine
 
-Describes a chess engine that speaks the UCI protocol, such as
-'Stockfish', so that
+Describes a chess engine that speaks the Universal Chess Interface
+(UCI), such as 'Stockfish', so that
 [`analyse_positions()`](https://rafflesia-chess.github.io/rafflesia-r/reference/analyse_positions.md)
 can use it in place of 'Rafflesia'. The engine has to be installed on
 the computer, where it runs without a connection to the internet.
@@ -31,7 +31,8 @@ uci_engine(command, args = character(), options = list())
 
 ## Value
 
-An engine for the argument `engine` of
+A list of class `rafflesia_engine` with the command, the arguments and
+the options, for the argument `engine` of
 [`analyse_positions()`](https://rafflesia-chess.github.io/rafflesia-r/reference/analyse_positions.md)
 and
 [`engine_version()`](https://rafflesia-chess.github.io/rafflesia-r/reference/engine_version.md).

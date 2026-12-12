@@ -74,9 +74,12 @@ for more, and the harmonic mean, which weighs poor moves heavily. This is
 the method of Lichess (<a href="https://github.com/lichess-org/lila" class="external-link">https://github.com/lichess-org/lila</a>, file
 <code>modules/analyse/src/main/AccuracyPercent.scala</code>).</p>
 <p>The win percent is 100 times <code><a href="expected_score.html">expected_score()</a></code>, with evaluations limited
-to 10 pawns either way and mates counted as 10 pawns, as on Lichess. Moves
-without an evaluation before and after them, or near a missing evaluation,
-are left out.</p>
+to 10 pawns either way and mates counted as 10 pawns, as on Lichess. The
+first position counts as 0.15 pawns where its evaluation is missing, as in
+games from <code><a href="read_pgn.html">read_pgn()</a></code>; Lichess always counts it so. With the evaluations
+of Lichess, <code>cp_pgn</code> and <code>mate_pgn</code>, the accuracy is the one Lichess shows.
+Other moves without an evaluation before and after them, or near a missing
+evaluation, are left out.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

@@ -124,11 +124,11 @@ sides, at most eight, starting with <code>move</code>.</p></dd>
 <dt>by_depth</dt>
 <dd><p>With <code>by_depth = TRUE</code>, a list of tibbles with the
 columns <code>move</code>, <code>cp</code>, <code>mate</code>, <code>depth</code>, <code>nodes</code> and <code>line</code> and one row for
-each depth, from 1 to the depth reached. <code>nodes</code> counts the positions searched up
-to that depth. A position without legal moves has no rows, and a
-position that cannot be read has <code>NULL</code>. <code><a href="https://tidyr.tidyverse.org/reference/unnest.html" class="external-link">tidyr::unnest()</a></code> turns them
-into one row per position and depth, which shows at which depth the
-engine finds a move.</p></dd>
+each depth, from 1 to the depth reached. <code>nodes</code> counts the positions
+searched up to that depth. A position without legal moves has no rows,
+and a position that cannot be read has <code>NULL</code>. <code><a href="https://tidyr.tidyverse.org/reference/unnest.html" class="external-link">tidyr::unnest()</a></code> turns
+them into one row per position and depth, which shows at which depth
+the engine finds a move.</p></dd>
 
 
 </dl></div>

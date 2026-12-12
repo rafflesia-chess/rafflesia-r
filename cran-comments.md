@@ -2,7 +2,6 @@
 
 - Local: macOS 27 (arm64), R 4.6.2
 - win-builder: Windows Server 2022, R 4.6.2 and R devel
-- macOS builder: macOS 26.6 (arm64), R 4.6.1 Patched
 - GitHub Actions: ubuntu-latest (R devel, R release, R oldrel-1), macos-latest (R release), windows-latest (R release)
 
 ## R CMD check results

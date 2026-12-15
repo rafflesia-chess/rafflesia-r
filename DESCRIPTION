@@ -1,0 +1,51 @@
+Package: rafflesia
+Type: Package
+Title: Read, Analyse and Draw Chess Games
+Version: 0.2.0
+Authors@R:
+    person("Massimiliano", "Canzi", , "massimiliano.canzi@uni-konstanz.de", role = c("aut", "cre", "cph"),
+           comment = c(ORCID = "0000-0001-6124-0321"))
+Description: Tools for chess games and positions in tidy tables. Games in
+    Portable Game Notation ('PGN') are read and written with one row per
+    position, moves are converted between standard algebraic notation and
+    the notation of the Universal Chess Interface ('UCI'), legal moves are
+    listed, and openings are named from the table of chess openings by
+    'Lichess'. Positions are analysed by 'Rafflesia', a chess engine with a
+    neural network written in 'JavaScript'
+    <https://github.com/rafflesia-chess/rafflesia> that is part of the
+    package and runs inside R through 'V8', so no chess program has to be
+    installed. Any engine that speaks 'UCI', such as 'Stockfish', can be
+    used instead. The search goes to a fixed depth by default, so the same
+    positions give the same results on every computer. Moves are marked as
+    inaccuracies, mistakes and blunders by the limits of 'Lichess', and each
+    side gets its accuracy over a game as 'Lichess' computes it. Positions
+    and the evaluation over games are drawn with 'ggplot2', and games are
+    animated as 'GIF' files with 'gifski'.
+License: MIT + file LICENSE
+URL: https://github.com/rafflesia-chess/rafflesia-r, https://rafflesia-chess.github.io/rafflesia-r/
+BugReports: https://github.com/rafflesia-chess/rafflesia-r/issues
+Encoding: UTF-8
+Language: en-GB
+Depends: R (>= 4.1.0)
+Imports:
+    dplyr (>= 1.1.0),
+    grDevices,
+    grid,
+    purrr (>= 1.0.0),
+    rlang (>= 1.1.0),
+    stringr (>= 1.5.0),
+    tibble,
+    utils,
+    V8 (>= 4.0.0),
+    vctrs
+Suggests:
+    ggplot2 (>= 4.0.0),
+    gifski,
+    processx (>= 3.8.0),
+    testthat (>= 3.1.5),
+    tidyr,
+    withr
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.1
+Roxygen: list(markdown = TRUE)
+LazyData: true

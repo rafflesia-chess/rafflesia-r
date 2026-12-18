@@ -220,7 +220,7 @@ with(best[1, ], plot_position(fen, arrows = move, score = expected_score(cp, mat
 
 <img src="man/figures/position.png" width="400" alt="A chess board after the moves e4 e5, Nf3 Nc6, with an arrow from f1 to c4 and, to the right, an evaluation bar that is light up to just above the middle and labelled 0.52" />
 
-The result is a ggplot object with alt text that lists the pieces. Arrows can be written in either notation, and `white` and `black` write the names of the players. `last` shades the squares of the move that led to the position, and `mark` adds its mark in a rounded badge: teal, blue and violet for good moves, yellow, orange and red for bad ones. `theme = "purple"` draws the purple board of <https://mcanzi.de> in place of the green one; the arrows take the other theme's colour. `score` adds the evaluation bar, light from White's side up to White's expected score (see below). Drawing needs ggplot2 4.0.0 or later.
+The result is a ggplot object with alt text that lists the pieces. Arrows can be written in either notation, and `white` and `black` write the names of the players. `last` shades the squares of the move that led to the position, and `mark` adds its mark in a rounded badge: teal, blue and violet for good moves, yellow, orange and red for bad ones. The Glacier board has slate and ice blue squares and salmon arrows. `score` adds the evaluation bar, light from White's side up to White's expected score (see below). Drawing needs ggplot2 4.0.0 or later.
 
 ## Animate a game
 
@@ -242,7 +242,7 @@ Each half move lasts a second by default, of which the piece slides for 0.4 seco
 
 ## Draw games
 
-`expected_score()` turns `cp` and `mate` into <span class="hl">White's expected score</span>, from 0 when Black wins to 1 when White wins, so that mates and large advantages fit on one axis. `geom_eval()` draws it over a game like the graph on the engine's page, and `scale_y_eval()` labels the axis in pawns. With a free x axis in each facet and no space added to it, each graph fills its panel. `theme_rafflesia()` puts a plot on the green of the board, or with `theme = "purple"` on the purple.
+`expected_score()` turns `cp` and `mate` into <span class="hl">White's expected score</span>, from 0 when Black wins to 1 when White wins, so that mates and large advantages fit on one axis. `geom_eval()` draws it over a game like the graph on the engine's page, and `scale_y_eval()` labels the axis in pawns. With a free x axis in each facet and no space added to it, each graph fills its panel. `theme_rafflesia()` puts a plot on the darker square of the Glacier board.
 
 ```r
 library(ggplot2)

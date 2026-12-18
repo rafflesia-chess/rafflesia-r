@@ -53,10 +53,6 @@ check_one_of <- function(x, choices, arg = rlang::caller_arg(x), call = rlang::c
   }
 }
 
-check_theme <- function(theme, call = rlang::caller_env()) {
-  check_one_of(theme, names(palette), call = call)
-}
-
 check_text <- function(x, what, arg = rlang::caller_arg(x), call = rlang::caller_env()) {
   if (!is_text(x) || x == "") {
     rlang::abort(paste0("`", arg, "` must be ", what, ", given as a string."), call = call)

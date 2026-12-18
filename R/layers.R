@@ -134,31 +134,27 @@ scale_fill_side <- function(..., aesthetics = "fill") {
 #' light colour of the pieces. The theme needs ggplot2 4.0.0 or later.
 #'
 #' @param base_size The size of the text in points.
-#' @param theme The colours: `"green"` or `"purple"`, as in
-#'   [plot_position()].
 #'
 #' @return A ggplot2 theme.
 #'
 #' @inherit scale_colour_side examples
 #'
 #' @export
-theme_rafflesia <- function(base_size = 11, theme = "green") {
+theme_rafflesia <- function(base_size = 11) {
   check_ggplot2()
   check_number(base_size, Inf)
-  check_theme(theme)
-  shown <- palette[[theme]]
-  light <- shown[["piece-white"]]
+  light <- palette[["piece-white"]]
   ink <- ggplot2::element_text(colour = light)
   ggplot2::theme_minimal(base_size = base_size) +
     ggplot2::theme(
       text = ink,
       axis.text = ink,
       strip.text = ggplot2::element_text(colour = light, face = "bold", hjust = 0),
-      plot.background = ggplot2::element_rect(fill = shown[["understory"]], colour = NA),
-      panel.background = ggplot2::element_rect(fill = shown[["board-dark"]], colour = NA),
-      panel.grid.major = ggplot2::element_line(colour = shown[["understory"]], linewidth = 0.3),
+      plot.background = ggplot2::element_rect(fill = palette[["understory"]], colour = NA),
+      panel.background = ggplot2::element_rect(fill = palette[["board-dark"]], colour = NA),
+      panel.grid.major = ggplot2::element_line(colour = palette[["understory"]], linewidth = 0.3),
       panel.grid.minor = ggplot2::element_blank(),
-      geom = ggplot2::element_geom(ink = light, paper = shown[["board-dark"]], accent = shown[["board-arrow"]]),
+      geom = ggplot2::element_geom(ink = light, paper = palette[["board-dark"]], accent = palette[["board-arrow"]]),
       legend.position = "top",
       legend.justification = "left"
     )

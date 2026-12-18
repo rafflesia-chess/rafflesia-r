@@ -15,7 +15,6 @@ animate_game(
   seconds = 1,
   fps = 25,
   size = 480,
-  theme = "green",
   background = "white"
 )
 }
@@ -48,11 +47,8 @@ pieces slide more smoothly and take longer to draw.}
 
 \item{size}{The width and height of the animation in pixels.}
 
-\item{theme}{The colours of the board: \code{"green"} or \code{"purple"}, as in
-\code{\link[=plot_position]{plot_position()}}.}
-
 \item{background}{The colour around the board, such as \code{"white"} or
-\code{"#0b110e"}. On a dark colour the score is written in the light colour
+\code{"#0e1216"}. On a dark colour the score is written in the light colour
 of the pieces.}
 }
 \value{

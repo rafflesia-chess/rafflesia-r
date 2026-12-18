@@ -4,13 +4,10 @@
 \alias{theme_rafflesia}
 \title{Theme with the colours of the board}
 \usage{
-theme_rafflesia(base_size = 11, theme = "green")
+theme_rafflesia(base_size = 11)
 }
 \arguments{
 \item{base_size}{The size of the text in points.}
-
-\item{theme}{The colours: \code{"green"} or \code{"purple"}, as in
-\code{\link[=plot_position]{plot_position()}}.}
 }
 \value{
 A ggplot2 theme.

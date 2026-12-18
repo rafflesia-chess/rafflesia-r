@@ -12,8 +12,7 @@ plot_position(
   white = NULL,
   black = NULL,
   last = NULL,
-  mark = NULL,
-  theme = "green"
+  mark = NULL
 )
 }
 \arguments{
@@ -45,11 +44,7 @@ default, writes no name.}
 \code{"??"}, drawn in a rounded badge on the corner of the square the piece
 moved to, as from \code{\link[=judge_moves]{judge_moves()}} or \code{mark_pgn} from \code{\link[=read_pgn]{read_pgn()}}. The
 good marks are teal, blue and violet, the bad ones yellow, orange and
-red, in both themes. \code{NULL} or \code{NA} draws no mark.}
-
-\item{theme}{The colours of the board: \code{"green"} or \code{"purple"}, those of
-\url{https://mcanzi.de}. The arrows take the other theme's colour; the last
-move and the marks look the same in both.}
+red. \code{NULL} or \code{NA} draws no mark.}
 }
 \value{
 A ggplot object, which can be changed with \code{+}.

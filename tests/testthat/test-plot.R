@@ -54,14 +54,14 @@ test_that("the last move is shaded and its mark drawn on the corner of its squar
     expect_equal(abs(shaded$x), c(5, 5))
     expect_equal(abs(shaded$y), c(2, 4))
     expect_equal(shaded$xmax - shaded$xmin, c(1, 1))
-    expect_equal(unique(shaded$fill), palette$green[["board-last"]])
+    expect_equal(unique(shaded$fill), palette[["board-last"]])
     glyphs <- ggplot2::layer_data(p, 7)
     expect_equal(abs(unique(glyphs$x)), 5 + palette_number("mark-shift") * if (flip) -1 else 1)
     expect_equal(abs(unique(glyphs$y)), 4 + palette_number("mark-shift") * if (flip) -1 else 1)
     expect_equal(glyphs$label, c("?", "?"))
     expect_equal(glyphs$along, palette_number("mark-blunder-at"))
-    expect_equal(unique(glyphs$fill), palette$green[["mark-blunder"]])
-    expect_equal(unique(glyphs$colour), palette$green[["mark-ink"]])
+    expect_equal(unique(glyphs$fill), palette[["mark-blunder"]])
+    expect_equal(unique(glyphs$colour), palette[["mark-ink"]])
   }
   corner <- plot_position("rnbqkbnR/ppppppp1/8/8/8/8/PPPPPPP1/RNBQKBN1 b Qq - 0 1", last = "h7h8", mark = "!")
   edge <- 8.5 - palette_number("mark-ring")
@@ -93,7 +93,7 @@ test_that("the badges and their signs grow with the board they are drawn on", {
   expect_equal(small[[2]]$gp$fontsize, palette_number("mark-size") * square)
   expect_equal(large[[2]]$gp$fontsize, 2 * small[[2]]$gp$fontsize)
   expect_equal(large[[1]]$gp$lwd, 2 * small[[1]]$gp$lwd)
-  expect_equal(small[[1]]$gp$fill, palette$green[["mark-inaccuracy"]])
+  expect_equal(small[[1]]$gp$fill, palette[["mark-inaccuracy"]])
 })
 
 test_that("the alt text tells what is shown", {
@@ -239,28 +239,23 @@ test_that("sides and results take the colours of the pieces", {
 test_that("the theme has the colours of the board and checks its size", {
   look <- theme_rafflesia(14)
   expect_s3_class(look, "theme")
-  expect_equal(look$panel.background$fill, palette$green[["board-dark"]], ignore_attr = TRUE)
-  expect_equal(look$plot.background$fill, palette$green[["understory"]], ignore_attr = TRUE)
-  expect_equal(look$geom$ink, palette$green[["piece-white"]], ignore_attr = TRUE)
+  expect_equal(look$panel.background$fill, palette[["board-dark"]], ignore_attr = TRUE)
+  expect_equal(look$plot.background$fill, palette[["understory"]], ignore_attr = TRUE)
+  expect_equal(look$geom$ink, palette[["piece-white"]], ignore_attr = TRUE)
   expect_equal(look$text$size, 14)
-  purple <- theme_rafflesia(theme = "purple")
-  expect_equal(purple$panel.background$fill, palette$purple[["board-dark"]], ignore_attr = TRUE)
-  expect_equal(purple$geom$accent, palette$purple[["board-arrow"]], ignore_attr = TRUE)
+  expect_equal(look$geom$accent, palette[["board-arrow"]], ignore_attr = TRUE)
   expect_error(theme_rafflesia(0), "`base_size` must be one number of at least 1")
-  expect_error(theme_rafflesia(theme = "red"), "`theme` must be `green` or `purple`.", fixed = TRUE)
+  expect_error(theme_rafflesia(theme = "red"), "unused argument")
 })
 
-test_that("the purple board changes the squares and the arrow, not the last move or the marks", {
-  drawn <- purrr::map(c("green", "purple"), \(theme) plot_position(after_e4, arrows = "e7e5", last = "e2e4", mark = "?", theme = theme))
-  for (i in 1:2) {
-    theme <- c("green", "purple")[i]
-    tiles <- ggplot2::layer_data(drawn[[i]], 1)
-    expect_setequal(unique(tiles$fill), unname(palette[[theme]][c("board-light", "board-dark")]))
-    expect_equal(unique(ggplot2::layer_data(drawn[[i]], 5)$fill), palette[[theme]][["board-arrow"]], ignore_attr = TRUE)
-  }
-  expect_equal(ggplot2::layer_data(drawn[[1]], 2)$fill, ggplot2::layer_data(drawn[[2]], 2)$fill)
-  expect_equal(ggplot2::layer_data(drawn[[1]], 7)$fill, ggplot2::layer_data(drawn[[2]], 7)$fill)
-  expect_error(plot_position(start, theme = c("green", "purple")), "`theme` must be `green` or `purple`.", fixed = TRUE)
+test_that("the Glacier board uses the shared squares, arrow, last move and mark", {
+  drawn <- plot_position(after_e4, arrows = "e7e5", last = "e2e4", mark = "?")
+  fills <- \(i) unique(ggplot2::layer_data(drawn, i)$fill)
+  expect_setequal(fills(1), unname(palette[c("board-light", "board-dark")]))
+  expect_equal(fills(2), palette[["board-last"]], ignore_attr = TRUE)
+  expect_equal(fills(5), palette[["board-arrow"]], ignore_attr = TRUE)
+  expect_equal(fills(7), palette[["mark-mistake"]], ignore_attr = TRUE)
+  expect_error(plot_position(start, theme = "red"), "unused argument")
 })
 
 test_that("the colours and sizes of the board are those mcanzi.de publishes", {

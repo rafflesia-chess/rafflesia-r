@@ -10,7 +10,7 @@ the light colour of the pieces. The theme needs ggplot2 4.0.0 or later.
 ## Usage
 
 ``` r
-theme_rafflesia(base_size = 11, theme = "green")
+theme_rafflesia(base_size = 11)
 ```
 
 ## Arguments
@@ -18,11 +18,6 @@ theme_rafflesia(base_size = 11, theme = "green")
 - base_size:
 
   The size of the text in points.
-
-- theme:
-
-  The colours: `"green"` or `"purple"`, as in
-  [`plot_position()`](https://rafflesia-chess.github.io/rafflesia-r/reference/plot_position.md).
 
 ## Value
 

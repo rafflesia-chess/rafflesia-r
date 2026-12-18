@@ -21,7 +21,6 @@ animate_game(
   seconds = 1,
   fps = 25,
   size = 480,
-  theme = "green",
   background = "white"
 )
 ```
@@ -84,14 +83,9 @@ animate_game(
 
   The width and height of the animation in pixels.
 
-- theme:
-
-  The colours of the board: `"green"` or `"purple"`, as in
-  [`plot_position()`](https://rafflesia-chess.github.io/rafflesia-r/reference/plot_position.md).
-
 - background:
 
-  The colour around the board, such as `"white"` or `"#0b110e"`. On a
+  The colour around the board, such as `"white"` or `"#0e1216"`. On a
   dark colour the score is written in the light colour of the pieces.
 
 ## Value

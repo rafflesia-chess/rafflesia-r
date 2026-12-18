@@ -15,8 +15,7 @@ plot_position(
   white = NULL,
   black = NULL,
   last = NULL,
-  mark = NULL,
-  theme = "green"
+  mark = NULL
 )
 ```
 
@@ -68,13 +67,7 @@ plot_position(
   or `mark_pgn` from
   [`read_pgn()`](https://rafflesia-chess.github.io/rafflesia-r/reference/read_pgn.md).
   The good marks are teal, blue and violet, the bad ones yellow, orange
-  and red, in both themes. `NULL` or `NA` draws no mark.
-
-- theme:
-
-  The colours of the board: `"green"` or `"purple"`, those of
-  <https://mcanzi.de>. The arrows take the other theme's colour; the
-  last move and the marks look the same in both.
+  and red. `NULL` or `NA` draws no mark.
 
 ## Value
 

@@ -313,11 +313,10 @@ The result is a ggplot object with alt text that lists the pieces.
 Arrows can be written in either notation, and `white` and `black` write
 the names of the players. `last` shades the squares of the move that led
 to the position, and `mark` adds its mark in a rounded badge: teal, blue
-and violet for good moves, yellow, orange and red for bad ones.
-`theme = "purple"` draws the purple board of <https://mcanzi.de> in
-place of the green one; the arrows take the other theme’s colour.
-`score` adds the evaluation bar, light from White’s side up to White’s
-expected score (see below). Drawing needs ggplot2 4.0.0 or later.
+and violet for good moves, yellow, orange and red for bad ones. The
+Glacier board has slate and ice blue squares and salmon arrows. `score`
+adds the evaluation bar, light from White’s side up to White’s expected
+score (see below). Drawing needs ggplot2 4.0.0 or later.
 
 ## Animate a game
 
@@ -364,8 +363,7 @@ draws it over a game like the graph on the engine’s page, and
 labels the axis in pawns. With a free x axis in each facet and no space
 added to it, each graph fills its panel.
 [`theme_rafflesia()`](https://rafflesia-chess.github.io/rafflesia-r/reference/theme_rafflesia.md)
-puts a plot on the green of the board, or with `theme = "purple"` on the
-purple.
+puts a plot on the darker square of the Glacier board.
 
 ``` r
 

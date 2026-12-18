@@ -1,4 +1,4 @@
-# rafflesia <img src="man/figures/logo.png" align="right" height="139" alt="rafflesia logo, a white chess knight in a forest with red rafflesia flowers" />
+# rafflesia <img src="man/figures/logo.png" align="right" height="139" alt="rafflesia logo, a photo of a green lizard on a branch" />
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/rafflesia-chess/rafflesia-r/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/rafflesia-chess/rafflesia-r/actions/workflows/R-CMD-check.yaml)

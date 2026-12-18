@@ -15,7 +15,7 @@
 * `judge_moves()` marks moves as `?!`, `?` or `??` when they lose 0.05, 0.10 or 0.15 of the expected score of the side that played them, the limits of Lichess, and gives the accuracy of each move as Lichess computes it. `game_accuracy()` gives the accuracy of each side over a game.
 * `geom_eval()` draws the evaluation over a game as the engine's page does, and `scale_y_eval()` labels its axis in pawns. `scale_fill_side()` and `scale_colour_side()` colour White, Black and results like the pieces, and `theme_rafflesia()` puts plots on the darker square of the Glacier board and draws layers without colours of their own in the light colour of the pieces. Plots need ggplot2 4.0.0 or later.
 * `position_after()` plays moves on positions as written, also moves that the rules do not allow, and gives the positions that result.
-* New hex logo: a white chess knight in a forest with red rafflesia flowers.
+* New hex logo: a photo of a green lizard on a branch.
 
 # rafflesia 0.1.0
 

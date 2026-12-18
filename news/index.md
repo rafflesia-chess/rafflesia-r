@@ -86,8 +86,7 @@
 - [`position_after()`](https://rafflesia-chess.github.io/rafflesia-r/reference/position_after.md)
   plays moves on positions as written, also moves that the rules do not
   allow, and gives the positions that result.
-- New hex logo: a white chess knight in a forest with red rafflesia
-  flowers.
+- New hex logo: a photo of a green lizard on a branch.
 
 ## rafflesia 0.1.0
 
